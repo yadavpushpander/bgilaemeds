@@ -1,3 +1,13 @@
+.columns {
+  --heading-font-family: var(--bajaj-font-family-primary);
+
+  color: var(--bajaj-color-text-primary);
+  font-family: var(--bajaj-font-family-primary);
+  font-weight: var(--bajaj-font-weight-regular);
+  font-size: var(--bajaj-font-size-mobile-body-1);
+  line-height: var(--bajaj-line-height-mobile-body-1);
+}
+
 .columns > div {
   display: flex;
   flex-direction: column;
@@ -29,5 +39,20 @@
   .columns > div > div {
     flex: 1;
     order: unset;
+  }
+}
+
+:where(.columns) a:any-link {
+  color: var(--bajaj-color-brand-blue);
+}
+
+:where(.columns) a:hover {
+  color: var(--bajaj-color-navy-243b84);
+}
+
+@media (width >= 900px) {
+  .columns {
+    font-size: var(--bajaj-font-size-desktop-body-2);
+    line-height: var(--bajaj-line-height-desktop-body-2);
   }
 }

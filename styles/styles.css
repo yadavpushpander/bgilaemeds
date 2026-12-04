@@ -38,6 +38,171 @@
 
   /* nav height */
   --nav-height: 64px;
+
+  /* Design system colors */
+  --bajaj-color-brand-blue: #005dac;
+  --bajaj-color-brand-orange: #f58220;
+  --bajaj-color-text-primary: #454545;
+  --bajaj-color-black: #000;
+  --bajaj-color-white: #fff;
+  --bajaj-color-light-blue: #b6d9f2;
+  --bajaj-color-surface-light: #f6f9fd;
+  --bajaj-color-border-gray: #d9d9d9;
+  --bajaj-color-success-green: #0a5;
+  --bajaj-color-error-red: #ff3a44;
+  --bajaj-color-red-ffedee: #ffedee;
+  --bajaj-color-red-fdc8cb: #fdc8cb;
+  --bajaj-color-red-fdadb1: #fdadb1;
+  --bajaj-color-red-fc888e: #fc888e;
+  --bajaj-color-red-fb7178: #fb7178;
+  --bajaj-color-red-fa4d56: #fa4d56;
+  --bajaj-color-green-e7f3eb: #e7f3eb;
+  --bajaj-color-green-b4dac0: #b4dac0;
+  --bajaj-color-green-8fc9a2: #8fc9a2;
+  --bajaj-color-green-5cb077: #5cb077;
+  --bajaj-color-green-3da15d: #3da15d;
+  --bajaj-color-green-0c8934: #0c8934;
+  --bajaj-color-light-orange-fff5eb: #fff5eb;
+  --bajaj-color-light-orange-fedfc2: #fedfc2;
+  --bajaj-color-light-orange-fecfa4: #fecfa4;
+  --bajaj-color-light-orange-fdb97b: #fdb97b;
+  --bajaj-color-light-orange-fdac61: #fdac61;
+  --bajaj-color-light-orange-fc973a: #fc973a;
+  --bajaj-color-neutral-f5f5f5: #f5f5f5;
+  --bajaj-color-neutral-ededed: #ededed;
+  --bajaj-color-neutral-e4e4e4: #e4e4e4;
+  --bajaj-color-neutral-d4d4d4: #d4d4d4;
+  --bajaj-color-neutral-aaaaaa: #aaa;
+  --bajaj-color-neutral-8d8882: #8d8882;
+  --bajaj-color-neutral-585653: #585653;
+  --bajaj-color-neutral-1a1004: #1a1004;
+  --bajaj-color-blue-e6eff7: #e6eff7;
+  --bajaj-color-blue-b0cde5: #b0cde5;
+  --bajaj-color-blue-8ab4d9: #8ab4d9;
+  --bajaj-color-blue-5492c7: #5492c7;
+  --bajaj-color-blue-337dbd: #337dbd;
+  --bajaj-color-blue-0074c9: #0074c9;
+  --bajaj-color-orange-fef3e9: #fef3e9;
+  --bajaj-color-orange-fcd8ba: #fcd8ba;
+  --bajaj-color-orange-fac698: #fac698;
+  --bajaj-color-orange-f8ab6a: #f8ab6a;
+  --bajaj-color-navy-e9ebf3: #e9ebf3;
+  --bajaj-color-navy-bbc2d9: #bbc2d9;
+  --bajaj-color-navy-9aa5c6: #9aa5c6;
+  --bajaj-color-navy-6c7cad: #6c7cad;
+  --bajaj-color-navy-50629d: #50629d;
+  --bajaj-color-navy-243b84: #243b84;
+  --bajaj-color-cyan-effbff: #effbff;
+  --bajaj-color-cyan-ccf1ff: #ccf1ff;
+  --bajaj-color-cyan-b4eaff: #b4eaff;
+  --bajaj-color-cyan-7ddbff: #7ddbff;
+  --bajaj-color-cyan-5cd2ff: #5cd2ff;
+  --bajaj-color-yellow-fefaef: #fefaef;
+  --bajaj-color-yellow-fdf0cc: #fdf0cc;
+  --bajaj-color-yellow-fce9b4: #fce9b4;
+  --bajaj-color-yellow-fadf92: #fadf92;
+  --bajaj-color-yellow-f9d97d: #f9d97d;
+  --bajaj-color-yellow-f8cf5c: #f8cf5c;
+  --bajaj-color-overlay-00000080: #00000080;
+  --bajaj-color-overlay-00000047: #00000047;
+  --bajaj-color-overlay-005dac1a: #005dac1a;
+
+  /* Gradients */
+  --bajaj-gradient-blue-fade: linear-gradient(180deg, rgb(0 93 172 / 0%) 0%, rgb(0 93 172 / 20%) 100%);
+  --bajaj-gradient-blue-diagonal: linear-gradient(123.12deg, #64A2D6 7.38%, #005DAC 100%);
+
+  /* Font family */
+  --bajaj-font-family-primary: rubik, sans-serif;
+
+  /* Font weights */
+  --bajaj-font-weight-regular: 400;
+  --bajaj-font-weight-medium: 500;
+  --bajaj-font-weight-semibold: 600;
+  --bajaj-font-weight-bold: 700;
+
+  /* Font sizes */
+  --bajaj-font-size-desktop-heading-1: 60px;
+  --bajaj-font-size-desktop-heading-2: 48px;
+  --bajaj-font-size-desktop-heading-3: 36px;
+  --bajaj-font-size-desktop-heading-4: 24px;
+  --bajaj-font-size-desktop-heading-5: 22px;
+  --bajaj-font-size-desktop-heading-6: 20px;
+  --bajaj-font-size-desktop-body-1: 20px;
+  --bajaj-font-size-desktop-body-2: 18px;
+  --bajaj-font-size-desktop-body-3: 16px;
+  --bajaj-font-size-desktop-body-4: 14px;
+  --bajaj-font-size-desktop-body-5: 12px;
+  --bajaj-font-size-desktop-body-6: 10px;
+  --bajaj-font-size-desktop-price-cut-1: 14px;
+  --bajaj-font-size-desktop-price-cut-2: 16px;
+  --bajaj-font-size-desktop-button-link-normal: 16px;
+  --bajaj-font-size-desktop-button-link-medium: 14px;
+  --bajaj-font-size-desktop-button-link-small: 12px;
+  --bajaj-font-size-mobile-heading-1: 24px;
+  --bajaj-font-size-mobile-heading-2: 22px;
+  --bajaj-font-size-mobile-heading-3: 20px;
+  --bajaj-font-size-mobile-heading-4: 18px;
+  --bajaj-font-size-mobile-heading-5: 16px;
+  --bajaj-font-size-mobile-heading-6: 14px;
+  --bajaj-font-size-mobile-heading-7: 12px;
+  --bajaj-font-size-mobile-body-1: 18px;
+  --bajaj-font-size-mobile-body-2: 16px;
+  --bajaj-font-size-mobile-body-3: 14px;
+  --bajaj-font-size-mobile-body-4: 12px;
+  --bajaj-font-size-mobile-body-5: 10px;
+  --bajaj-font-size-mobile-body-6: 8px;
+  --bajaj-font-size-mobile-price-cut-1: 10px;
+  --bajaj-font-size-mobile-price-cut-2: 12px;
+  --bajaj-font-size-mobile-button-link-normal: 16px;
+  --bajaj-font-size-mobile-button-link-medium: 14px;
+  --bajaj-font-size-mobile-button-link-small: 12px;
+
+  /* Line heights */
+  --bajaj-line-height-desktop-heading-1: 68px;
+  --bajaj-line-height-desktop-heading-2: 56px;
+  --bajaj-line-height-desktop-heading-3: 44px;
+  --bajaj-line-height-desktop-heading-4: 32px;
+  --bajaj-line-height-desktop-heading-5: 30px;
+  --bajaj-line-height-desktop-heading-6: 28px;
+  --bajaj-line-height-desktop-body-1: 24px;
+  --bajaj-line-height-desktop-body-2: 22px;
+  --bajaj-line-height-desktop-body-3: 20px;
+  --bajaj-line-height-desktop-body-4: 18px;
+  --bajaj-line-height-desktop-body-5: 16px;
+  --bajaj-line-height-desktop-body-6: 14px;
+  --bajaj-line-height-desktop-price-cut-1: 18px;
+  --bajaj-line-height-desktop-price-cut-2: 20px;
+  --bajaj-line-height-desktop-button-link-normal: 20px;
+  --bajaj-line-height-desktop-button-link-medium: 18px;
+  --bajaj-line-height-desktop-button-link-small: 16px;
+  --bajaj-line-height-mobile-heading-1: 28px;
+  --bajaj-line-height-mobile-heading-2: 28px;
+  --bajaj-line-height-mobile-heading-3: 24px;
+  --bajaj-line-height-mobile-heading-4: 22px;
+  --bajaj-line-height-mobile-heading-5: 20px;
+  --bajaj-line-height-mobile-heading-6: 18px;
+  --bajaj-line-height-mobile-heading-7: 16px;
+  --bajaj-line-height-mobile-body-1: 22px;
+  --bajaj-line-height-mobile-body-2: 20px;
+  --bajaj-line-height-mobile-body-3: 18px;
+  --bajaj-line-height-mobile-body-4: 16px;
+  --bajaj-line-height-mobile-body-5: 14px;
+  --bajaj-line-height-mobile-body-6: 12px;
+  --bajaj-line-height-mobile-price-cut-1: 14px;
+  --bajaj-line-height-mobile-price-cut-2: 16px;
+  --bajaj-line-height-mobile-button-link-normal: 20px;
+  --bajaj-line-height-mobile-button-link-medium: 18px;
+  --bajaj-line-height-mobile-button-link-small: 16px;
+
+  /* Reference frame dimensions */
+  --bajaj-layout-frame-390x846-width: 390px;
+  --bajaj-layout-frame-390x846-height: 846px;
+  --bajaj-layout-frame-1920x1080-width: 1920px;
+  --bajaj-layout-frame-1920x1080-height: 1080px;
+  --bajaj-layout-frame-1440x1024-width: 1440px;
+  --bajaj-layout-frame-1440x1024-height: 1024px;
+  --bajaj-layout-frame-1280x832-width: 1280px;
+  --bajaj-layout-frame-1280x832-height: 832px;
 }
 
 /* fallback fonts */

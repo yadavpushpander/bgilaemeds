@@ -1,9 +1,17 @@
+.footer {
+  --heading-font-family: var(--bajaj-font-family-primary);
+
+  color: var(--bajaj-color-text-primary);
+  font-family: var(--bajaj-font-family-primary);
+  font-weight: var(--bajaj-font-weight-regular);
+}
+
 footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+  background-color: var(--bajaj-color-surface-light);
 }
 
 footer .footer > div {
+  font-size: var(--bajaj-font-size-mobile-body-2);
   margin: auto;
   max-width: 1200px;
   padding: 40px 24px 24px;
@@ -16,5 +24,14 @@ footer .footer p {
 @media (width >= 900px) {
   footer .footer > div {
     padding: 40px 32px 24px;
+    font-size: var(--bajaj-font-size-desktop-body-4);
   }
+}
+
+:where(.footer) a:any-link {
+  color: var(--bajaj-color-brand-blue);
+}
+
+:where(.footer) a:hover {
+  color: var(--bajaj-color-navy-243b84);
 }

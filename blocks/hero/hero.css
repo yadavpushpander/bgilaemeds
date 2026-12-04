@@ -4,6 +4,13 @@
 }
 
 .hero {
+  --heading-font-family: var(--bajaj-font-family-primary);
+
+  color: var(--bajaj-color-text-primary);
+  font-family: var(--bajaj-font-family-primary);
+  font-weight: var(--bajaj-font-weight-regular);
+  font-size: var(--bajaj-font-size-mobile-body-1);
+  line-height: var(--bajaj-line-height-mobile-body-1);
   position: relative;
   padding: 40px 24px;
   min-height: 300px;
@@ -13,7 +20,10 @@
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  color: var(--background-color);
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-mobile-heading-1);
+  font-weight: var(--bajaj-font-weight-bold);
+  line-height: var(--bajaj-line-height-mobile-heading-1);
 }
 
 .hero picture {
@@ -30,8 +40,23 @@
   height: 100%;
 }
 
+:where(.hero) a:any-link {
+  color: var(--bajaj-color-brand-blue);
+}
+
+:where(.hero) a:hover {
+  color: var(--bajaj-color-navy-243b84);
+}
+
 @media (width >= 900px) {
   .hero {
     padding: 40px 32px;
+    font-size: var(--bajaj-font-size-desktop-body-2);
+    line-height: var(--bajaj-line-height-desktop-body-2);
+  }
+
+  .hero h1 {
+    font-size: var(--bajaj-font-size-desktop-heading-1);
+    line-height: var(--bajaj-line-height-desktop-heading-1);
   }
 }
