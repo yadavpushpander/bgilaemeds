@@ -11,18 +11,6 @@
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
-
-  /* fonts */
-  --body-font-family: roboto, roboto-fallback, sans-serif;
-  --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
-
   /* body sizes */
   --body-font-size-m: 22px;
   --body-font-size-s: 19px;
@@ -112,7 +100,7 @@
   --bajaj-gradient-blue-diagonal: linear-gradient(123.12deg, #64A2D6 7.38%, #005DAC 100%);
 
   /* Font family */
-  --bajaj-font-family-primary: rubik, sans-serif;
+  --bajaj-font-family-primary: 'Rubik-Regular';
 
   /* Font weights */
   --bajaj-font-weight-regular: 400;
@@ -205,19 +193,6 @@
   --bajaj-layout-frame-1280x832-height: 832px;
 }
 
-/* fallback fonts */
-@font-face {
-  font-family: roboto-condensed-fallback;
-  size-adjust: 88.82%;
-  src: local('Arial');
-}
-
-@font-face {
-  font-family: roboto-fallback;
-  size-adjust: 99.529%;
-  src: local('Arial');
-}
-
 @media (width >= 900px) {
   :root {
     /* body sizes */
@@ -238,9 +213,9 @@
 body {
   display: none;
   margin: 0;
-  background-color: var(--background-color);
-  color: var(--text-color);
-  font-family: var(--body-font-family);
+  background-color: var(--bajaj-color-white);
+  color: var(--bajaj-color-text-primary);
+  font-family: var(--bajaj-font-family-primary);
   font-size: var(--body-font-size-m);
   line-height: 1.6;
 }
@@ -271,8 +246,8 @@ h5,
 h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
-  font-family: var(--heading-font-family);
-  font-weight: 600;
+  font-family: var(--bajaj-font-family-primary);
+  font-weight: var(--bajaj-font-weight-semibold);
   line-height: 1.25;
   scroll-margin: 40px;
 }
@@ -302,7 +277,7 @@ pre {
 pre {
   padding: 16px;
   border-radius: 8px;
-  background-color: var(--light-color);
+  background-color: var(--bajaj-color-surface-light);
   overflow-x: auto;
   white-space: pre;
 }
@@ -320,13 +295,13 @@ button {
 
 /* links */
 a:any-link {
-  color: var(--link-color);
+  color: var(--bajaj-color-brand-blue);
   text-decoration: none;
   overflow-wrap: break-word;
 }
 
 a:hover {
-  color: var(--link-hover-color);
+  color: var(--bajaj-color-navy-243b84);
   text-decoration: underline;
 }
 
@@ -347,7 +322,7 @@ button.button {
   border-radius: 2.4em;
   padding: 0.5em 1.2em;
   font: inherit;
-  font-weight: 500;
+  font-weight: var(--bajaj-font-weight-medium);
   line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
@@ -364,18 +339,18 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+  border-color: var(--bajaj-color-text-primary);
+  background-color: var(--bajaj-color-text-primary);
+  color: var(--bajaj-color-white);
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  border-color: var(--bajaj-color-neutral-585653);
+  background-color: var(--bajaj-color-neutral-585653);
+  color: var(--bajaj-color-surface-light);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -384,25 +359,25 @@ a.button.primary[aria-disabled="true"]:focus-visible,
 button.button.primary:disabled,
 button.button.primary:disabled:hover,
 button.button.primary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  background-color: var(--bajaj-color-surface-light);
+  border-color: var(--bajaj-color-surface-light);
+  color: var(--bajaj-color-neutral-585653);
 }
 
 a.button.secondary,
 button.button.secondary {
-  border-color: var(--text-color);
+  border-color: var(--bajaj-color-text-primary);
   background-color: transparent;
-  color: var(--text-color);
+  color: var(--bajaj-color-text-primary);
 }
 
 a.button.secondary:hover,
 a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
+  border-color: var(--bajaj-color-neutral-585653);
+  background-color: var(--bajaj-color-surface-light);
+  color: var(--bajaj-color-neutral-585653);
 }
 
 a.button.secondary[aria-disabled="true"],
@@ -411,25 +386,25 @@ a.button.secondary[aria-disabled="true"]:focus-visible,
 button.button.secondary:disabled,
 button.button.secondary:disabled:hover,
 button.button.secondary:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  background-color: var(--bajaj-color-surface-light);
+  border-color: var(--bajaj-color-surface-light);
+  color: var(--bajaj-color-neutral-585653);
 }
 
 /* high-impact call-to-action */
 a.button.accent,
 button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
+  border-color: var(--bajaj-color-brand-blue);
+  background-color: var(--bajaj-color-brand-blue);
+  color: var(--bajaj-color-white);
 }
 
 a.button.accent:hover,
 a.button.accent:focus-visible,
 button.button.accent:hover,
 button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
+  border-color: var(--bajaj-color-navy-243b84);
+  background-color: var(--bajaj-color-navy-243b84);
 }
 
 a.button.accent[aria-disabled="true"],
@@ -438,9 +413,9 @@ a.button.accent[aria-disabled="true"]:focus-visible,
 button.button.accent:disabled,
 button.button.accent:disabled:hover,
 button.button.accent:disabled:focus-visible {
-  background-color: var(--light-color);
-  border-color: var(--light-color);
-  color: var(--dark-color);
+  background-color: var(--bajaj-color-surface-light);
+  border-color: var(--bajaj-color-surface-light);
+  color: var(--bajaj-color-neutral-585653);
 }
 
 main img {
@@ -484,7 +459,7 @@ main > .section:first-of-type {
 /* section metadata */
 main .section.light,
 main .section.highlight {
-  background-color: var(--light-color);
+  background-color: var(--bajaj-color-surface-light);
   margin: 0;
   padding: 40px 0;
 }

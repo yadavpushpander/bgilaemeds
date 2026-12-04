@@ -4,8 +4,6 @@
 }
 
 .hero {
-  --heading-font-family: var(--bajaj-font-family-primary);
-
   color: var(--bajaj-color-text-primary);
   font-family: var(--bajaj-font-family-primary);
   font-weight: var(--bajaj-font-weight-regular);
