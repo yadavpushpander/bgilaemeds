@@ -11,6 +11,22 @@ export default function normalizeFragmentMarkup(root) {
     const img = picture.querySelector('img');
     if (img) picture.replaceWith(img);
   });
+  // image-only paragraph followed by a link whose text matches the image alt:
+  // <p><img alt="X"></p><p><a href="…">X</a></p>  ->  <p><a href="…"><img alt="X"></a></p>
+  // (authors keep image and link separate because a link wrapping only an image
+  // does not survive the AEM content package)
+  const norm = (t) => (t || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  root.querySelectorAll('p').forEach((p) => {
+    const img = p.children.length === 1 && p.firstElementChild.tagName === 'IMG' ? p.firstElementChild : null;
+    if (!img || p.textContent.trim()) return;
+    const next = p.nextElementSibling;
+    const link = next && next.tagName === 'P' && next.children.length === 1
+      && next.firstElementChild.tagName === 'A' ? next.firstElementChild : null;
+    if (!link || norm(next.textContent) !== norm(link.textContent)) return;
+    if (!img.alt || norm(link.textContent) !== norm(img.alt)) return;
+    link.replaceChildren(img);
+    p.remove();
+  });
   root.querySelectorAll('li > p').forEach((p) => {
     p.replaceWith(...p.childNodes);
   });
