@@ -12,6 +12,7 @@
  */
 
 import normalizeFragmentMarkup from '../../scripts/fragment-markup.js';
+import { openCookiePreferences } from '../../scripts/martech.js';
 
 const GROUPS_PER_ROW = 4;
 const isDesktop = window.matchMedia('(width >= 1200px)');
@@ -223,7 +224,7 @@ export default async function decorate(block) {
   footer.querySelectorAll('a[href="#cookie-settings"]').forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
-      if (window.OneTrust?.ToggleInfoDisplay) window.OneTrust.ToggleInfoDisplay();
+      openCookiePreferences();
     });
   });
 

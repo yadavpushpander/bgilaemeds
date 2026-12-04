@@ -164,6 +164,12 @@ async function loadLazy(doc) {
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
+
+  // analytics data layer + cookie consent (Adobe Launch follows in delayed.js)
+  import('./martech.js').then(({ initDataLayer, loadConsent }) => {
+    initDataLayer();
+    loadConsent();
+  });
 }
 
 /**
