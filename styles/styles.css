@@ -77,6 +77,9 @@
   /* Font family */
   --bajaj-font-family-primary: 'Rubik-Regular';
 
+  /* Header (53px from 1200px up, see below) */
+  --nav-height: 63px;
+
   /* Font weights */
   --bajaj-font-weight-regular: 400;
   --bajaj-font-weight-medium: 500;
@@ -204,6 +207,12 @@ body.appear {
 
 header {
   height: var(--nav-height);
+}
+
+@media (width >= 1200px) {
+  :root {
+    --nav-height: 53px;
+  }
 }
 
 header .header,
@@ -543,7 +552,9 @@ main .section.dark .default-content-wrapper p > a:only-child:not(.button) {
 
 /* large decorative eyebrow text (e.g. "Health Insurance", "Step-by-Step Guide") */
 main .section.blue-gradient .default-content-wrapper > p:first-child,
-main .section.teal-gradient .default-content-wrapper > p:first-child {
+main .section.teal-gradient .default-content-wrapper > p:first-child,
+main .section.blue-gradient .default-content-wrapper > .prosemirror-editor:first-child p,
+main .section.teal-gradient .default-content-wrapper > .prosemirror-editor:first-child p {
   margin: 0 0 16px;
   background: linear-gradient(#fff 0%, rgb(255 255 255 / 0%) 100%);
   background-clip: text;
@@ -559,7 +570,8 @@ main .section.blue-gradient.centered .default-content-wrapper {
   text-align: center;
 }
 
-main .section.blue-gradient.centered .default-content-wrapper > p:first-child {
+main .section.blue-gradient.centered .default-content-wrapper > p:first-child,
+main .section.blue-gradient.centered .default-content-wrapper > .prosemirror-editor:first-child p {
   margin-bottom: 0;
   white-space: nowrap;
 }
@@ -661,12 +673,15 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) > a:hover {
 /* split layout: default content and blocks side by side */
 @media (width >= 900px) {
   main .section.blue-gradient .default-content-wrapper > p:first-child,
-  main .section.teal-gradient .default-content-wrapper > p:first-child {
+  main .section.teal-gradient .default-content-wrapper > p:first-child,
+  main .section.blue-gradient .default-content-wrapper > .prosemirror-editor:first-child p,
+  main .section.teal-gradient .default-content-wrapper > .prosemirror-editor:first-child p {
     font-size: 120px;
     line-height: 1;
   }
 
-  main .section.teal-gradient .default-content-wrapper > p:first-child {
+  main .section.teal-gradient .default-content-wrapper > p:first-child,
+  main .section.teal-gradient .default-content-wrapper > .prosemirror-editor:first-child p {
     font-size: 80px;
     line-height: 92px;
   }

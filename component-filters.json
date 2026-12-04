@@ -17,6 +17,7 @@
       "columns",
       "fragment",
       "hero-product",
+      "accordion",
       "accordion-features",
       "columns-text-image",
       "cards-big-number",
@@ -40,6 +41,12 @@
     "id": "accordion-features",
     "components": [
       "accordion-features-item"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
     ]
   },
   {
