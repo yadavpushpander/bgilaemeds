@@ -1,0 +1,124 @@
+/* cards-accent: soft-shadow text cards with a blue accent bar beside the heading.
+   Values from source computed styles (sliderCards > cards.swiper > info-card). */
+
+/* Mobile / tablet: one card per view, swipeable (source swiper: slide 95%, space 5%) */
+.cards-accent .cards-accent-list {
+  list-style: none;
+  margin: 0;
+  padding: 24px 0;
+  display: flex;
+  gap: 5%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.cards-accent .cards-accent-list::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-accent .cards-accent-card {
+  position: relative;
+  flex: 0 0 95%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 20px;
+  scroll-snap-align: start;
+  border: 1px solid rgb(0 93 172 / 10%);
+  border-radius: 20px;
+  background-color: var(--background-color);
+  background-image: var(--gradient-light-blue);
+  box-shadow: 5px 10px 10px 0 rgb(0 0 0 / 10%);
+  color: #000;
+}
+
+/* accent bar: absolutely positioned on the card's left edge */
+.cards-accent .cards-accent-card::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: 0;
+  width: 4px;
+  height: 40px;
+  border-radius: 20px;
+  background-color: var(--brand-primary);
+}
+
+.cards-accent .cards-accent-card-image {
+  margin-bottom: 12px;
+  line-height: 0;
+}
+
+.cards-accent .cards-accent-card-image img {
+  width: 48px;
+  height: auto;
+}
+
+.cards-accent .cards-accent-card-body h3 {
+  margin: 10px 0 12px;
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 400;
+  line-height: normal;
+  color: #000;
+}
+
+.cards-accent .cards-accent-card-body p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 25.6px;
+  color: var(--text-color);
+}
+
+/* dot pagination (mobile / tablet only) */
+.cards-accent .cards-accent-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 5%;
+}
+
+.cards-accent .cards-accent-dots button {
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: #ccc;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cards-accent .cards-accent-dots button.active {
+  width: 20px;
+  border-radius: 10px;
+  background-color: var(--brand-primary);
+}
+
+.cards-accent .cards-accent-dots button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Desktop: wrapped grid of cards, 30% wide, evenly spaced */
+@media (width >= 900px) {
+  .cards-accent .cards-accent-list {
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    gap: 0;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .cards-accent .cards-accent-card {
+    flex: 0 0 30%;
+    margin: 14px 10px;
+  }
+
+  .cards-accent .cards-accent-dots {
+    display: none;
+  }
+}

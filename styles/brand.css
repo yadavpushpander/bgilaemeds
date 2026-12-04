@@ -1,0 +1,66 @@
+/* Brand tokens extracted from bajajgeneralinsurance.com (migration-work/brand.json) */
+:root {
+  /* colors */
+  --background-color: #fff;
+  --light-color: #f6f9fd;
+  --dark-color: #454545;
+  --text-color: #454545;
+  --heading-color: #454545;
+  --link-color: #005dac;
+  --link-hover-color: #0473d1;
+  --brand-primary: #005dac;
+  --brand-primary-hover: #0473d1;
+  --brand-accent: #f58220;
+  --brand-accent-hover: rgb(245 130 32 / 60%);
+  --brand-navy: #003770;
+  --brand-blue: #047fb3;
+  --brand-teal: #4dadb9;
+  --light-cyan-color: #c7f4f5;
+  --border-color: #acacac;
+  --ink-color: #131619;
+
+  /* gradients */
+  --gradient-blue: linear-gradient(225deg, #116ea3, #4dadb9);
+  --gradient-dark-blue: linear-gradient(270deg, #003770, #047fb3, #003770);
+  --gradient-light-blue: linear-gradient(rgb(182 217 242 / 0%) 0%, rgb(182 217 242 / 20%) 100%);
+  --gradient-teal: linear-gradient(#177f96 0%, #8adaec 67%, #0d8da9 100%);
+
+  /* fonts */
+  --body-font-family: var(--bajaj-font-family-primary), rubik-fallback, sans-serif;
+  --heading-font-family: var(--bajaj-font-family-primary), rubik-fallback, sans-serif;
+
+  /* body sizes */
+  --body-font-size-m: 16px;
+  --body-font-size-s: 14px;
+  --body-font-size-xs: 12px;
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 32px;
+  --heading-font-size-xl: 22px;
+  --heading-font-size-l: 20px;
+  --heading-font-size-m: 18px;
+  --heading-font-size-s: 16px;
+  --heading-font-size-xs: 14px;
+
+  /* spacing */
+  --section-padding: 35px;
+  --content-max-width: 1120px;
+  --content-gutter: 24px;
+  --radius-m: 10px;
+  --radius-s: 8px;
+
+  /* nav height */
+  --nav-height: 64px;
+}
+
+@media (width >= 900px) {
+  :root {
+    --heading-font-size-xxl: 40px;
+    --heading-font-size-xl: 24px;
+    --heading-font-size-l: 24px;
+    --heading-font-size-m: 20px;
+    --heading-font-size-s: 18px;
+    --heading-font-size-xs: 16px;
+    --content-gutter: 32px;
+  }
+}

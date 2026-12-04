@@ -1,0 +1,33 @@
+{
+  "variantName": "tabs-guide",
+  "baseBlock": "tabs",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Step-by-step guide tabs (buy, renew, claim, port) with video thumbnail, ordered steps and CTA",
+    "description": "section-18: Full-width vertical teal gradient (#177f96 -> #8adaec -> #0d8da9); huge translucent \"Step-by-Step Guide\" title and illustration left; white rounded panel right with pill tabs, video thumbnail, numbered steps and outlined CTA.",
+    "sectionStyles": [
+      {
+        "section": "section-18",
+        "style": "teal-gradient, split"
+      }
+    ]
+  },
+  "contentPattern": {
+    "structure": "one row per tab: tab label | panel content (optional heading, image/video thumbnail, rich text with intro, ordered list and CTA)",
+    "rows": [
+      {
+        "row": "n (one per tab)",
+        "cells": [
+          "tab label",
+          "tab panel content (text, image, list, links)"
+        ]
+      }
+    ],
+    "sourceContent": "section-18 (Step-by-Step Guide): Tabs How to Buy / How to Renew / How to Claim / How to Port; each panel: intro \"To guide you through your insurance journey.\", video thumbnail, ordered list of steps, CTA (Buy Now, Renew Now, ...)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for how-to journeys split by task.",
+  "reuseGuidance": "Reuse tabs-guide wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

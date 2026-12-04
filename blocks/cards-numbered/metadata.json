@@ -1,0 +1,45 @@
+{
+  "variantName": "cards-numbered",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Three-column shadowed cards with a small circled number beside the heading",
+    "description": "section-7: White fading to light blue (rgba(182,217,242,0.2)) vertical gradient; 3-column white shadowed cards with small circled number beside H3.\nsection-8: Same faint light-blue gradient and numbered 3-column card style as Benefits.\nsection-14: Faint light-blue gradient; numbered 3-column cards.\nsection-16: Faint light-blue gradient; numbered 3-column cards.",
+    "sectionStyles": [
+      {
+        "section": "section-7",
+        "style": "light-blue-gradient"
+      },
+      {
+        "section": "section-8",
+        "style": "light-blue-gradient"
+      },
+      {
+        "section": "section-14",
+        "style": "light-blue-gradient"
+      },
+      {
+        "section": "section-16",
+        "style": "light-blue-gradient"
+      }
+    ]
+  },
+  "contentPattern": {
+    "structure": "one row per card: optional image | number paragraph, H3, paragraph",
+    "rows": [
+      {
+        "row": "n (one per card)",
+        "cells": [
+          "image or icon (optional; omitted for text-only cards)",
+          "text: number/title (heading where it is one), description, CTA link"
+        ]
+      }
+    ],
+    "sourceContent": "section-7 (Benefits of Comprehensive Health Insurance): 9 numbered benefit cards (number, H3, paragraph)\nsection-8 (Things to Consider): 6 numbered tip cards (number, H3, paragraph)\nsection-14 (How to Calculate Premiums): 6 numbered step cards\nsection-16 (How to Reduce Premiums): 7 numbered tip cards"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for benefits, tips and step lists.",
+  "reuseGuidance": "Reuse cards-numbered wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

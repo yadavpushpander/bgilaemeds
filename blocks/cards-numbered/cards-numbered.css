@@ -1,0 +1,114 @@
+/* mobile: horizontally swipeable row of cards (source swiper) */
+.cards-numbered > ul {
+  list-style: none;
+  margin: 0;
+  padding: 24px 0 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 90%;
+  column-gap: 17px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.cards-numbered > ul::-webkit-scrollbar {
+  display: none;
+}
+
+.cards-numbered > ul > li {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 10px;
+  padding: 20px 10px;
+  border-radius: 5px;
+  background-color: #fff;
+  box-shadow: rgb(0 0 0 / 16%) 0 3px 6px 0;
+  color: #000;
+  font-family: var(--body-font-family);
+  scroll-snap-align: start;
+  scroll-margin-inline-start: 10px;
+}
+
+.cards-numbered .cards-numbered-card-image {
+  margin-bottom: 12px;
+  line-height: 0;
+}
+
+.cards-numbered .cards-numbered-card-image img {
+  width: 48px;
+  height: auto;
+}
+
+.cards-numbered .cards-numbered-head {
+  display: flex;
+  align-items: center;
+}
+
+.cards-numbered .cards-numbered-card-body p.cards-numbered-number {
+  position: relative;
+  display: flex;
+  flex: 0 0 45px;
+  align-items: center;
+  justify-content: center;
+  width: 45px;
+  height: 45px;
+  margin: 0 31px 0 11px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: #f6f6f6;
+  color: var(--brand-primary);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+.cards-numbered .cards-numbered-card-body h3 {
+  flex: 1 1 auto;
+  margin: 0 0 12px;
+  color: #000;
+  font-family: var(--heading-font-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 22px;
+  text-transform: none;
+}
+
+.cards-numbered .cards-numbered-card-body p {
+  margin: 0;
+  padding: 10px 20px 0;
+  color: var(--text-color);
+  font-size: 14px;
+  line-height: 22.4px;
+}
+
+@media (width >= 900px) {
+  .cards-numbered > ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    padding: 24px;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+
+  .cards-numbered > ul > li {
+    width: calc(33.333% - 25px);
+  }
+
+  .cards-numbered .cards-numbered-card-body p.cards-numbered-number {
+    margin: 0 34px 0 14px;
+  }
+
+  .cards-numbered .cards-numbered-card-body h3 {
+    font-size: 20px;
+    line-height: 24px;
+  }
+
+  .cards-numbered .cards-numbered-card-body p {
+    font-size: 16px;
+    line-height: 25.6px;
+  }
+}

@@ -1,0 +1,95 @@
+/* hero-product: H1 title, Get Quote CTA and illustration (section gradient/split are global) */
+.hero-product {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-product .hero-product-content {
+  order: 0;
+}
+
+.hero-product .hero-product-image {
+  order: 1;
+  padding: 55px 35px 0;
+  line-height: 0;
+}
+
+.hero-product .hero-product-image p {
+  margin: 0;
+}
+
+.hero-product .hero-product-eyebrow {
+  margin: 0;
+}
+
+/* title: source .myhealth-section .discover-title (<=760px) */
+.hero-product h1 {
+  margin: 0 0 24px;
+  color: #fff;
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 32px;
+  text-align: center;
+}
+
+/* Get Quote CTA: source .ctabody a */
+.hero-product .hero-product-content p:has(a:only-child) {
+  margin: 0;
+}
+
+main .hero-product .hero-product-content a:any-link,
+main .hero-product .hero-product-content a.button:any-link {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--brand-primary);
+  padding: 20px 0;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 100%;
+  text-align: center;
+  text-decoration: none;
+  transition: 0.3s ease-in;
+}
+
+main .hero-product .hero-product-content a:hover,
+main .hero-product .hero-product-content a:focus-visible {
+  background: var(--brand-primary-hover);
+  color: #fff;
+}
+
+.hero-product .hero-product-image img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+@media (width >= 600px) {
+  .hero-product h1 {
+    font-size: 38px;
+    line-height: 40px;
+    text-align: left;
+  }
+
+  main .hero-product .hero-product-content a:any-link,
+  main .hero-product .hero-product-content a.button:any-link {
+    font-size: 20px;
+  }
+}
+
+@media (width >= 900px) {
+  .hero-product .hero-product-image {
+    padding: 50px 0 0;
+  }
+
+  .hero-product h1 {
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 45px;
+  }
+}

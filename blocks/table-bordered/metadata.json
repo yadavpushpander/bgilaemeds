@@ -1,0 +1,37 @@
+{
+  "variantName": "table-bordered",
+  "baseBlock": "table",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Bordered comparison table with a rounded header row",
+    "description": "section-6: White; centered bordered table with rounded header row (Sr. No., Features, What is it?).",
+    "sectionStyles": []
+  },
+  "contentPattern": {
+    "structure": "first row is the header (Sr. No. | Features | What is it?), then one row per entry",
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "header: Sr. No.",
+          "Features",
+          "What is it?"
+        ]
+      },
+      {
+        "row": "n",
+        "cells": [
+          "number",
+          "feature",
+          "description"
+        ]
+      }
+    ],
+    "sourceContent": "section-6 (At a Glance table): 8-row comparison table: Sr. No. | Features | What is it?"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for at-a-glance feature tables; add no-header when the first row is data.",
+  "reuseGuidance": "Reuse table-bordered wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

@@ -1,0 +1,229 @@
+/* carousel-review: values from source .reviewCards .testimonialsContent */
+
+/* track */
+.carousel-review .carousel-review-slides {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.carousel-review .carousel-review-slides::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-review .carousel-review-slides > li {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* card: title + quote, then a dashed footer row (avatar | name, city | rating, date) */
+.carousel-review .carousel-review-slide {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto auto auto auto;
+  align-content: start;
+  border: 1px solid rgb(0 93 172 / 10%);
+  border-radius: var(--radius-m);
+  background: var(--gradient-light-blue), #fff;
+  box-shadow: rgb(0 0 0 / 14%) 0 30px 90px 0;
+  color: #000;
+}
+
+.carousel-review .carousel-review-slide::before {
+  content: '';
+  grid-area: 3 / 1 / 5 / -1;
+  border-top: 1px dashed rgb(0 0 0 / 40%);
+}
+
+.carousel-review .carousel-review-slide-content {
+  display: contents;
+}
+
+.carousel-review.block .carousel-review-slide h1,
+.carousel-review.block .carousel-review-slide h2,
+.carousel-review.block .carousel-review-slide h3,
+.carousel-review.block .carousel-review-slide h4,
+.carousel-review.block .carousel-review-slide h5,
+.carousel-review.block .carousel-review-slide h6 {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  margin: 16px 16px 10px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 18.88px;
+  letter-spacing: 0.54px;
+  color: #000;
+}
+
+.carousel-review.block .carousel-review-slide p {
+  margin: 0;
+  color: #000;
+}
+
+.carousel-review.block .carousel-review-slide .carousel-review-quote {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin: 0 16px 16px;
+  font-size: 16px;
+  line-height: normal;
+}
+
+/* avatar */
+.carousel-review .carousel-review-slide-image {
+  grid-area: 3 / 1 / 5 / 2;
+  align-self: center;
+  margin: 15px 10px 15px 15px;
+  line-height: 0;
+}
+
+.carousel-review .carousel-review-slide-image img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.carousel-review.block .carousel-review-slide .carousel-review-name {
+  grid-area: 3 / 2;
+  align-self: end;
+  margin: 15px 0 6px;
+  font-size: 14px;
+  line-height: 19.6px;
+}
+
+.carousel-review .carousel-review-name strong,
+.carousel-review .carousel-review-name b {
+  font-weight: 400;
+}
+
+.carousel-review.block .carousel-review-slide .carousel-review-city {
+  grid-area: 4 / 2;
+  align-self: start;
+  margin: 0 0 15px;
+  font-size: 14px;
+  line-height: 14px;
+  color: var(--text-color);
+}
+
+.carousel-review.block .carousel-review-slide .carousel-review-rating {
+  grid-area: 3 / 3;
+  place-self: end end;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 15px 15px 10px 10px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  background-color: #0a5;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 13.2px;
+}
+
+.carousel-review .carousel-review-rating::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6l-6.4 3.5L7 14l-5.3-5 7.2-.9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.carousel-review.block .carousel-review-slide .carousel-review-date {
+  grid-area: 4 / 3;
+  place-self: start end;
+  margin: 0 15px 15px 10px;
+  font-size: 12px;
+  line-height: 8.28px;
+  color: var(--text-color);
+  white-space: nowrap;
+}
+
+/* progress bar (source: 5px white segment on 20% white track, no arrows) */
+.carousel-review .slider-controls {
+  display: flex;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.carousel-review:not([data-overflow='true']) .slider-controls {
+  display: none;
+}
+
+.carousel-review .slider-controls button {
+  display: none;
+}
+
+.carousel-review .slider-progress {
+  flex: 1;
+  height: 5px;
+  border-radius: 90px;
+  background-color: rgb(255 255 255 / 20%);
+  overflow: hidden;
+}
+
+.carousel-review .slider-progress-bar {
+  display: block;
+  height: 100%;
+  border-radius: 90px;
+  background-color: #fff;
+  transition: width 0.2s;
+}
+
+@media (width >= 600px) {
+  .carousel-review .carousel-review-slides > li {
+    flex-basis: calc((100% - 10px) / 2);
+  }
+
+  .carousel-review.block .carousel-review-slide h1,
+  .carousel-review.block .carousel-review-slide h2,
+  .carousel-review.block .carousel-review-slide h3,
+  .carousel-review.block .carousel-review-slide h4,
+  .carousel-review.block .carousel-review-slide h5,
+  .carousel-review.block .carousel-review-slide h6 {
+    margin: 24px 24px 10px;
+  }
+
+  .carousel-review.block .carousel-review-slide .carousel-review-quote {
+    margin: 0 24px 24px;
+  }
+
+  .carousel-review .carousel-review-slide-image img {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (width >= 900px) {
+  .carousel-review .carousel-review-slides > li {
+    flex-basis: calc((100% - 20px) / 3);
+  }
+
+  .carousel-review.block .carousel-review-slide h1,
+  .carousel-review.block .carousel-review-slide h2,
+  .carousel-review.block .carousel-review-slide h3,
+  .carousel-review.block .carousel-review-slide h4,
+  .carousel-review.block .carousel-review-slide h5,
+  .carousel-review.block .carousel-review-slide h6 {
+    font-size: 18px;
+    line-height: 21.24px;
+  }
+
+  .carousel-review .slider-controls {
+    margin-top: 40px;
+  }
+}
+
+@media (width >= 1200px) {
+  .carousel-review .carousel-review-slides > li {
+    flex-basis: calc((100% - 30px) / 4);
+  }
+}

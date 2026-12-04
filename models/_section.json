@@ -50,7 +50,25 @@
         "hero",
         "cards",
         "columns",
-        "fragment"
+        "fragment",
+        "hero-product",
+        "accordion-features",
+        "columns-text-image",
+        "cards-big-number",
+        "cards-text-grid",
+        "table-bordered",
+        "cards-numbered",
+        "cards-plan",
+        "cards-image",
+        "columns-promo",
+        "cards-accent",
+        "tabs-guide",
+        "cards-icon-link",
+        "tabs-faq",
+        "tabs-video",
+        "cards-product",
+        "tabs-tools",
+        "carousel-review"
       ]
     }
   ]

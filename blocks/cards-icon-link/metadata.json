@@ -1,0 +1,28 @@
+{
+  "variantName": "cards-icon-link",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Icon + linked label tiles (downloadable documents) in a slider",
+    "description": "section-19: White; H2 + subtitle left, product selector label right; 3-up white shadowed document tiles (icon + label) in a slider with progress bar.",
+    "sectionStyles": []
+  },
+  "contentPattern": {
+    "structure": "one row per tile: icon | linked label",
+    "rows": [
+      {
+        "row": "n (one per card)",
+        "cells": [
+          "image or icon (optional; omitted for text-only cards)",
+          "text: number/title (heading where it is one), description, CTA link"
+        ]
+      }
+    ],
+    "sourceContent": "section-19 (Download Policy Document): 5 document tiles (icon, linked label): Brochure, Policy Wordings, Proposal Form, Claims Form, Customer Info-Sheet"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for document download lists and quick links.",
+  "reuseGuidance": "Reuse cards-icon-link wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

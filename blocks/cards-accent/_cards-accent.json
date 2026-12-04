@@ -1,0 +1,63 @@
+{
+  "definitions": [
+    {
+      "title": "Cards Accent",
+      "id": "cards-accent",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Cards Accent",
+              "filter": "cards-accent"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Cards Accent Card",
+      "id": "cards-accent-card",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Card",
+              "model": "cards-accent-card"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cards-accent-card",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cards-accent",
+      "components": [
+        "cards-accent-card"
+      ]
+    }
+  ]
+}

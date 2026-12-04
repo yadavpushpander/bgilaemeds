@@ -1,0 +1,28 @@
+{
+  "variantName": "tabs-tools",
+  "baseBlock": "tabs",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Filter tabs (All, Health, Motor) over icon + linked label tool tiles in a slider",
+    "description": "section-24: White; H2 left, pill filter tabs All/Health/Motor right; 3-up icon tiles with labels in a slider.",
+    "sectionStyles": []
+  },
+  "contentPattern": {
+    "structure": "one row per tile: tab label | icon | linked label. Rows with the same (or an empty) tab label share a panel; repeat a tile under \"All\" to list it there too",
+    "rows": [
+      {
+        "row": "n (one per tab)",
+        "cells": [
+          "tab label",
+          "tab panel content (text, image, list, links)"
+        ]
+      }
+    ],
+    "sourceContent": "section-24 (Tools): Tabs All / Health / Motor; panels contain icon + linked label tiles (Branch Locator, Hospital Locator, Wellness, Carefit, Workshop Locator)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for tool/locator shortcuts grouped by category.",
+  "reuseGuidance": "Reuse tabs-tools wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

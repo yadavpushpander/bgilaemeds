@@ -1,0 +1,28 @@
+{
+  "variantName": "tabs-faq",
+  "baseBlock": "tabs",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "FAQ tabs whose panels hold expandable question/answer items",
+    "description": "section-21: White; pill tabs (General, Policies, Claims, Renewal) above dashed-divider question rows with chevrons.",
+    "sectionStyles": []
+  },
+  "contentPattern": {
+    "structure": "one row per question: tab label | question | answer. Rows with the same (or an empty) tab label share a panel. Alternatively tab label | rich text where each question is a heading or bold-only paragraph",
+    "rows": [
+      {
+        "row": "n (one per tab)",
+        "cells": [
+          "tab label",
+          "tab panel content (text, image, list, links)"
+        ]
+      }
+    ],
+    "sourceContent": "section-21 (FAQ): Tabs General / Policies / Claims / Renewal, each panel holding question/answer pairs that expand"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for categorised FAQs (General, Policies, Claims, Renewal).",
+  "reuseGuidance": "Reuse tabs-faq wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

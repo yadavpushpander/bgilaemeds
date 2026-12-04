@@ -1,0 +1,73 @@
+let sliderCount = 0;
+
+/**
+ * Shared horizontal slider behaviour for blocks that render a scroll-snap track.
+ * Adds previous/next buttons and a progress bar after the track, and keeps them
+ * in sync with the scroll position. Controls are hidden (via data-overflow) when
+ * every item already fits.
+ * @param {Element} block the block element the controls belong to
+ * @param {Element} track the scrollable list element
+ * @param {Object} [opts]
+ * @param {string} [opts.label] accessible label for the slider region
+ * @returns {Element} the controls element
+ */
+export default function initSlider(block, track, { label = 'Slider' } = {}) {
+  track.classList.add('slider-track');
+  track.setAttribute('tabindex', '0');
+  track.setAttribute('aria-label', label);
+
+  const controls = document.createElement('div');
+  controls.className = 'slider-controls';
+  controls.innerHTML = `
+    <button type="button" class="slider-prev" aria-label="Previous"></button>
+    <div class="slider-progress" aria-hidden="true"><span class="slider-progress-bar"></span></div>
+    <button type="button" class="slider-next" aria-label="Next"></button>
+  `;
+  track.after(controls);
+
+  sliderCount += 1;
+  track.id = track.id || `slider-track-${sliderCount}`;
+
+  const prev = controls.querySelector('.slider-prev');
+  const next = controls.querySelector('.slider-next');
+  const bar = controls.querySelector('.slider-progress-bar');
+  prev.setAttribute('aria-controls', track.id);
+  next.setAttribute('aria-controls', track.id);
+
+  const step = () => {
+    const item = track.firstElementChild;
+    if (!item) return track.clientWidth;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return item.getBoundingClientRect().width + gap;
+  };
+
+  // progress is page based: one segment per "page" of fully visible items,
+  // filled up to the current page (e.g. 1/3 at the start of a 3-page slider)
+  const update = () => {
+    const max = track.scrollWidth - track.clientWidth;
+    const overflow = max > 1;
+    block.dataset.overflow = overflow;
+    const size = step();
+    const count = track.children.length;
+    const perPage = size > 0 ? Math.max(1, Math.floor((track.clientWidth + 1) / size)) : count;
+    const pages = overflow ? Math.max(1, Math.ceil(count / Math.max(perPage, 1))) : 1;
+    let page = pages - 1;
+    if (overflow && track.scrollLeft < max - 1) {
+      const first = size > 0 ? Math.round(track.scrollLeft / size) : 0;
+      page = Math.min(pages - 1, Math.floor(first / perPage));
+    }
+    bar.style.width = `${((page + 1) / pages) * 100}%`;
+    controls.dataset.pages = pages;
+    controls.dataset.page = page + 1;
+    prev.disabled = !overflow || track.scrollLeft <= 1;
+    next.disabled = !overflow || track.scrollLeft >= max - 1;
+  };
+
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  track.addEventListener('scroll', update, { passive: true });
+  if (window.ResizeObserver) new ResizeObserver(update).observe(track);
+  update();
+
+  return controls;
+}

@@ -1,0 +1,28 @@
+{
+  "variantName": "cards-image",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Tall illustration cards with title and short text in a horizontal slider",
+    "description": "section-11: White; H2 left with outlined Buy Now button right; 4-up image cards (tall illustration, title, short text) in a horizontal slider.\nsection-27: White; H2 with outlined Awards button; 4-up image cards linking to awards page.",
+    "sectionStyles": []
+  },
+  "contentPattern": {
+    "structure": "one row per card: image | title (optionally linked) + short text",
+    "rows": [
+      {
+        "row": "n (one per card)",
+        "cells": [
+          "image or icon (optional; omitted for text-only cards)",
+          "text: number/title (heading where it is one), description, CTA link"
+        ]
+      }
+    ],
+    "sourceContent": "section-11 (Why Insure Your Health with Bajaj General): 7 image cards (illustration, title, description)\nsection-27 (Award and Accolades): 4 award cards (image, linked title)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for illustrated reasons or award lists.",
+  "reuseGuidance": "Reuse cards-image wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

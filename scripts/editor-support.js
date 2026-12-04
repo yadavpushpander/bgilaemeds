@@ -115,6 +115,16 @@ function attachEventListeners(main) {
 
 attachEventListeners(document.querySelector('main'));
 
+// when an item inside a hidden tab panel is selected in the editor, show that panel
+document.querySelector('main')?.addEventListener('aue:ui-select', (event) => {
+  const { selected, resource } = event.detail || {};
+  if (!selected || !resource) return;
+  const element = document.querySelector(`[data-aue-resource="${resource}"]`);
+  const panel = element?.closest('[role="tabpanel"][aria-hidden="true"]');
+  const tab = panel && document.getElementById(panel.getAttribute('aria-labelledby'));
+  if (tab) tab.click();
+});
+
 // decorate rich text
 // this has to happen after decorateMain(), and everythime decorateBlocks() is called
 decorateRichtext();

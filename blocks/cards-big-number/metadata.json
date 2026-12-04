@@ -1,0 +1,45 @@
+{
+  "variantName": "cards-big-number",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Text cards led by a large number and a bold lead-in, in two columns",
+    "description": "section-4: Full-width light cyan background; white rounded cards in 2 columns, each with a large blue number and bold lead-in text. Read More toggle hidden on desktop.\nsection-10: Light cyan; same 2-column big-number white cards as Quick Overview.\nsection-13: Light cyan; 2-column big-number cards.\nsection-20: Light cyan; 2-column big-number cards.",
+    "sectionStyles": [
+      {
+        "section": "section-4",
+        "style": "light-cyan"
+      },
+      {
+        "section": "section-10",
+        "style": "light-cyan"
+      },
+      {
+        "section": "section-13",
+        "style": "light-cyan"
+      },
+      {
+        "section": "section-20",
+        "style": "light-cyan"
+      }
+    ]
+  },
+  "contentPattern": {
+    "structure": "one row per card: optional image | number paragraph (e.g. \"01\"), bold lead-in, description",
+    "rows": [
+      {
+        "row": "n (one per card)",
+        "cells": [
+          "image or icon (optional; omitted for text-only cards)",
+          "text: number/title (heading where it is one), description, CTA link"
+        ]
+      }
+    ],
+    "sourceContent": "section-4 (Quick Overview): 6 numbered items (number, bold label, description) in a 2-column grid\nsection-10 (What Does Health Insurance Extensively Cover): 10 numbered coverage items\nsection-13 (Why Invest Right Now): 9 numbered reason items\nsection-20 (Health Insurance Terms): 10 numbered term definitions"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for numbered overviews, coverage lists, reasons and term definitions.",
+  "reuseGuidance": "Reuse cards-big-number wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}
