@@ -1,0 +1,29 @@
+.quote-cta {
+  color: var(--bajaj-color-text-primary);
+  font-family: var(--bajaj-font-family-primary);
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-regular);
+  line-height: var(--bajaj-line-height-mobile-body-2);
+  padding: 20px;
+  border: 1px solid var(--bajaj-color-border-gray);
+  border-radius: 16px;
+  background: var(--bajaj-color-white);
+}
+
+.quote-cta a.quote-cta-action:any-link {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--bajaj-color-brand-blue);
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-mobile-button-link-normal);
+  font-weight: var(--bajaj-font-weight-bold);
+  line-height: var(--bajaj-line-height-mobile-button-link-normal);
+  text-decoration: none;
+  white-space: normal;
+}
+
+.quote-cta a.quote-cta-action:is(:hover, :focus-visible) {
+  background: var(--bajaj-color-navy-243b84);
+}

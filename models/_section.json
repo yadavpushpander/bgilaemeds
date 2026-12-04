@@ -50,7 +50,13 @@
         "hero",
         "cards",
         "columns",
-        "fragment"
+        "fragment",
+        "breadcrumb",
+        "quote-cta",
+        "text-banner",
+        "accordion",
+        "comparison-table",
+        "carousel"
       ]
     }
   ]

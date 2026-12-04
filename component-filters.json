@@ -15,11 +15,29 @@
       "hero",
       "cards",
       "columns",
-      "fragment"
+      "fragment",
+      "breadcrumb",
+      "quote-cta",
+      "text-banner",
+      "accordion",
+      "comparison-table",
+      "carousel"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
     ]
   },
   {
     "id": "cards",
+    "components": [
+      "card"
+    ]
+  },
+  {
+    "id": "carousel",
     "components": [
       "card"
     ]
@@ -37,6 +55,12 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "comparison-table",
+    "components": [
+      "comparison-row"
     ]
   }
 ]

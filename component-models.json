@@ -142,6 +142,36 @@
     ]
   },
   {
+    "id": "accordion-item",
+    "fields": [
+      {
+        "component": "text",
+        "name": "title",
+        "label": "Question or panel title",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "richtext",
+        "name": "content",
+        "label": "Answer or panel content",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "breadcrumb",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "trail",
+        "label": "Breadcrumb trail",
+        "description": "Add one list item per page, in order. Link the parent pages and put the current page last.",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "card",
     "fields": [
       {
@@ -180,6 +210,37 @@
     ]
   },
   {
+    "id": "comparison-row",
+    "fields": [
+      {
+        "component": "text",
+        "name": "label",
+        "label": "Row label",
+        "description": "Add a header row first, with the plan names in the plan fields.",
+        "valueType": "string",
+        "required": true
+      },
+      {
+        "component": "richtext",
+        "name": "planOne",
+        "label": "First plan",
+        "valueType": "string"
+      },
+      {
+        "component": "richtext",
+        "name": "planTwo",
+        "label": "Second plan",
+        "valueType": "string"
+      },
+      {
+        "component": "richtext",
+        "name": "planThree",
+        "label": "Third plan",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
     "id": "fragment",
     "fields": [
       {
@@ -211,6 +272,29 @@
         "name": "text",
         "value": "",
         "label": "Text",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "quote-cta",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "content",
+        "label": "Quote content",
+        "valueType": "string",
+        "description": "Add the quote details and one link to the quote journey."
+      }
+    ]
+  },
+  {
+    "id": "text-banner",
+    "fields": [
+      {
+        "component": "richtext",
+        "name": "content",
+        "label": "Banner content",
         "valueType": "string"
       }
     ]

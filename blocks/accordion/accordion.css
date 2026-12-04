@@ -1,0 +1,24 @@
+.accordion {
+  color: var(--bajaj-color-text-primary);
+  font-family: var(--bajaj-font-family-primary);
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-regular);
+  line-height: var(--bajaj-line-height-mobile-body-2);
+}
+
+.accordion details {
+  border-block-end: 1px solid var(--bajaj-color-border-gray);
+}
+
+.accordion summary {
+  padding: 16px;
+  background: var(--bajaj-color-surface-light);
+  color: var(--bajaj-color-brand-blue);
+  font-weight: var(--bajaj-font-weight-semibold);
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.accordion details > div {
+  padding: 4px 16px 16px;
+}

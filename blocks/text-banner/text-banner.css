@@ -1,0 +1,23 @@
+.text-banner {
+  color: var(--bajaj-color-text-primary);
+  font-family: var(--bajaj-font-family-primary);
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-regular);
+  line-height: var(--bajaj-line-height-mobile-body-2);
+}
+
+.text-banner aside {
+  padding: 20px;
+  border-inline-start: 4px solid var(--bajaj-color-brand-blue);
+  border-radius: 8px;
+  background: var(--bajaj-color-surface-light);
+  overflow-wrap: anywhere;
+}
+
+.text-banner aside > :first-child {
+  margin-block-start: 0;
+}
+
+.text-banner aside > :last-child {
+  margin-block-end: 0;
+}
