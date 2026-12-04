@@ -240,7 +240,8 @@ header .nav-tool-button img[src*='icon-search'] {
   margin: -5px -8px -11px;
 }
 
-header .nav-tool-button img[src*='translate'] {
+header .nav-tool-button img[src*='translate'],
+header .nav-tool-button img[src*='transalate'] {
   width: 23px;
   height: 23px;
   margin: -1px -1px 0;
@@ -592,7 +593,8 @@ body.nav-drawer-open {
     margin: -4px -6px -8px;
   }
 
-  header .nav-tool-button img[src*='translate'] {
+  header .nav-tool-button img[src*='translate'],
+  header .nav-tool-button img[src*='transalate'] {
     width: 25px;
     height: 25px;
     margin: 0;

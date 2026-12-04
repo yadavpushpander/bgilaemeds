@@ -11,6 +11,8 @@
  *  n. copyright
  */
 
+import normalizeFragmentMarkup from '../../scripts/fragment-markup.js';
+
 const GROUPS_PER_ROW = 4;
 const isDesktop = window.matchMedia('(width >= 1200px)');
 
@@ -25,6 +27,7 @@ async function fetchFooter() {
   if (!resp.ok) return null;
   const tpl = document.createElement('div');
   tpl.innerHTML = await resp.text();
+  normalizeFragmentMarkup(tpl);
   const base = new URL(url, window.location.href);
   tpl.querySelectorAll('img[src]').forEach((img) => {
     img.src = new URL(img.getAttribute('src'), base).href;
@@ -53,8 +56,10 @@ function openInNewTab(scope, selector) {
 
 function buildTop(section) {
   const brand = el('div', 'footer-brand');
-  const logo = section.querySelector('a:has(img)') || section.querySelector('img');
-  if (logo) brand.append(logo.closest('a') || logo);
+  // the logo is the link/image in the paragraph before the social list
+  const logoPara = [...section.children].find((c) => c.tagName === 'P');
+  const logo = logoPara && (logoPara.querySelector('a') || logoPara.querySelector('img'));
+  if (logo) brand.append(logo);
   const social = el('div', 'footer-social');
   const title = section.querySelector('h2');
   const list = section.querySelector('ul');

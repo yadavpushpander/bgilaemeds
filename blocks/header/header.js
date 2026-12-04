@@ -15,6 +15,8 @@
  *  drawer (last section): <h2> group labels + <ul> links, <p> app badges
  */
 
+import normalizeFragmentMarkup from '../../scripts/fragment-markup.js';
+
 const isDesktop = window.matchMedia('(width >= 1200px)');
 
 async function fetchNav() {
@@ -28,6 +30,7 @@ async function fetchNav() {
   if (!resp.ok) return null;
   const tpl = document.createElement('div');
   tpl.innerHTML = await resp.text();
+  normalizeFragmentMarkup(tpl);
   const base = new URL(url, window.location.href);
   tpl.querySelectorAll('img[src]').forEach((img) => {
     img.src = new URL(img.getAttribute('src'), base).href;
