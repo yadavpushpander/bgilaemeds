@@ -85,7 +85,7 @@
 
 /* a cell holding only a link shows it as a button (e.g. Buy Now) */
 .table-bordered td > a:only-child,
-.table-bordered td > p > a:only-child {
+.table-bordered td p > a:only-child {
   display: inline-block;
   padding: 7px 16px;
   border-radius: 10px;
@@ -99,7 +99,7 @@
 }
 
 .table-bordered td > a:only-child:hover,
-.table-bordered td > p > a:only-child:hover {
+.table-bordered td p > a:only-child:hover {
   background-color: #004a8a;
 }
 

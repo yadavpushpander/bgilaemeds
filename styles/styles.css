@@ -537,8 +537,8 @@ main .section.wide .default-content-wrapper p {
   line-height: normal;
 }
 
-main .section.wide .default-content-wrapper p:last-child {
-  margin-bottom: 20px;
+main .section.wide > .default-content-wrapper + div {
+  margin-top: 20px;
 }
 
 main .section.wide > div + .default-content-wrapper {
