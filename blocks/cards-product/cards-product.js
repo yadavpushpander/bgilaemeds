@@ -50,7 +50,7 @@ export default function decorate(block) {
   ul.querySelectorAll('picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);
     if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;
-    const optimized = createOptimizedPicture(img.src, img.alt, false, [{ width: '750' }]);
+    const optimized = createOptimizedPicture(img.src, img.alt, false, [{ width: isCarousel ? '320' : '750' }]);
     moveInstrumentation(img, optimized.querySelector('img'));
     img.closest('picture').replaceWith(optimized);
   });
