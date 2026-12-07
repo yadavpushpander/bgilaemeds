@@ -477,7 +477,7 @@ body.nav-drawer-open {
   header .nav-sections {
     position: relative;
     flex-direction: row;
-    gap: 20wpx;
+    gap: 20px;
     margin-right: auto;
     margin-left: auto;
   }
