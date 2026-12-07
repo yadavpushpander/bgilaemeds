@@ -51,6 +51,22 @@ export default async function decorate(block) {
   tablist.className = 'tabs-guide-list';
   tablist.setAttribute('role', 'tablist');
 
+  // optional card title: a single-cell row (block "title" field); tab rows have 2+ cells
+  let title;
+  const titleRow = [...block.children].find((row) => row.children.length === 1);
+  if (titleRow && titleRow.textContent.trim()) {
+    const cell = titleRow.firstElementChild;
+    title = cell.querySelector('h1, h2, h3, h4, h5, h6');
+    if (!title) {
+      title = document.createElement('h3');
+      title.append(...(cell.querySelector('p') || cell).childNodes);
+    }
+    title.className = 'tabs-guide-title';
+    moveInstrumentation(cell, title);
+    moveInstrumentation(titleRow, title);
+    titleRow.remove();
+  }
+
   const panels = [];
   [...block.children].forEach((row) => {
     const [label, ...content] = [...row.children];
@@ -111,5 +127,6 @@ export default async function decorate(block) {
   });
 
   block.prepend(tablist);
+  if (title) block.prepend(title);
   if (panels.length) selectTab(tablist, panels, 0);
 }
