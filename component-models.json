@@ -136,6 +136,10 @@
           {
             "name": "Highlight",
             "value": "highlight"
+          },
+          {
+            "name": "Product Card Carousel",
+            "value": "product-card-carousel"
           }
         ]
       }

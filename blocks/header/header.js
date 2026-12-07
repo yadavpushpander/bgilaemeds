@@ -23,8 +23,8 @@ const isDesktop = window.matchMedia('(width >= 1200px)');
 
 async function fetchNav() {
   // metadata-independent: /content first (local preview), then root (DA/EDS)
-  let url = '/content/nav.plain.html';
-  let resp = await fetch('/content/nav.plain.html');
+  let url = '/nav.plain.html';
+  let resp = await fetch('/nav.plain.html');
   if (!resp.ok) {
     url = '/nav.plain.html';
     resp = await fetch('/nav.plain.html');

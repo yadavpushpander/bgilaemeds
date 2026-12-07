@@ -21,6 +21,16 @@ export default function decorate(block) {
     }
   });
 
+  const wrapper = block.parentElement;
+  const section = wrapper?.parentElement;
+  if (section?.matches('.blue-gradient.split')
+    && wrapper.nextElementSibling?.matches('.accordion-features-wrapper')) {
+    const background = wrapper.previousElementSibling;
+    if (background?.matches('.default-content-wrapper') && background.textContent.trim()) {
+      background.classList.add('hero-product-background');
+    }
+  }
+
   block.querySelectorAll('.hero-product-image picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);
     if (url.origin !== window.location.origin || /\.svg$/i.test(url.pathname)) return;

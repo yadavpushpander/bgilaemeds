@@ -7,6 +7,29 @@
   line-height: normal;
 }
 
+.accordion-features .accordion-features-cta {
+  margin: 0 0 26px;
+}
+
+main .accordion-features .accordion-features-cta a:any-link {
+  display: block;
+  margin: 0;
+  border: 0;
+  border-radius: 10px;
+  background: var(--brand-primary);
+  padding: 20px 12px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
+  background: var(--brand-primary-hover);
+}
+
 /* paragraphs inside expanded content */
 .accordion-features .accordion-features-item-body p {
   margin: 0 0 25px;

@@ -94,7 +94,7 @@ footer .footer-social-list {
   justify-content: space-evenly;
 }
 
-footer .footer-social-list a {
+footer .footer-social-list :is(a, .footer-social-icon) {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -428,7 +428,7 @@ footer .footer-copyright p {
     gap: 20px;
   }
 
-  footer .footer-social-list a {
+  footer .footer-social-list :is(a, .footer-social-icon) {
     width: 48px;
     height: 48px;
   }

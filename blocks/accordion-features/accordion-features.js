@@ -58,4 +58,12 @@ export default function decorate(block) {
     details.append(summary, body);
     row.replaceWith(details);
   });
+
+  const hero = block.parentElement?.previousElementSibling?.querySelector(':scope > .hero-product');
+  const heading = hero?.querySelector('h1');
+  const cta = heading?.nextElementSibling;
+  if (cta?.matches('p:has(> a:only-child)')) {
+    cta.classList.add('accordion-features-cta');
+    block.prepend(cta);
+  }
 }

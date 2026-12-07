@@ -140,8 +140,7 @@ export function sheetToFragment(rows) {
  * @returns {Promise<object[]|null>} rows, or null when no sheet is published
  */
 export async function fetchNavSheet() {
-  let resp = await fetch('/content/nav/nav-data.json');
-  if (!resp.ok) resp = await fetch('/nav/nav-data.json');
+  let resp = await fetch('/nav/nav-data.json');
   if (!resp.ok) return null;
   try {
     const json = await resp.json();

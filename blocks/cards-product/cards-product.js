@@ -7,6 +7,7 @@ import initSlider from '../../scripts/slider.js';
  * @param {Element} block the block element
  */
 export default function decorate(block) {
+  const isCarousel = Boolean(block.closest('.product-card-carousel'));
   const ul = document.createElement('ul');
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
@@ -20,6 +21,16 @@ export default function decorate(block) {
       } else {
         div.className = 'cards-product-card-body';
         div.querySelectorAll(':scope > ul').forEach((list) => list.classList.add('cards-product-features'));
+        if (isCarousel) {
+          const links = [...div.querySelectorAll(':scope > p > a')]
+            .filter((link) => link.textContent.trim() === link.parentElement.textContent.trim());
+          if (links.length) {
+            const actions = document.createElement('div');
+            actions.className = 'cards-product-card-actions';
+            links.forEach((link) => actions.append(link.parentElement));
+            div.append(actions);
+          }
+        }
       }
     });
     ul.append(li);
@@ -34,6 +45,7 @@ export default function decorate(block) {
   });
   block.replaceChildren(ul);
   initSlider(block, ul, { label: 'Products' });
+  if (isCarousel) return;
 
   // mark fully visible cards as active (the source scales the others down on mobile)
   const items = [...ul.children];

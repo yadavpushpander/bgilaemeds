@@ -10,7 +10,12 @@ Repeating rows — one row per item. Each item: one row per product: image | H3,
 
 ## Supported variations
 
-No variations.
+Apply the **Product Card Carousel** style to the section that contains the block
+for centered cards with arrow navigation. In Universal Editor, add a Title above
+the **Cards Product** block. For each card, add an image and use the Text field
+for an H3, descriptive copy, and one link per paragraph. Put the primary link
+first and the secondary link second. The carousel shows one, two, or three cards
+depending on the viewport and shows arrows when more cards are available.
 
 ## Universal Editor fields
 

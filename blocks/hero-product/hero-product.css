@@ -69,6 +69,14 @@ main .hero-product .hero-product-content a:focus-visible {
   height: auto;
 }
 
+main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-features-wrapper) {
+  box-sizing: border-box;
+  min-height: calc(100svh - var(--nav-height, 63px));
+  background:
+    linear-gradient(to bottom, transparent 51%, rgb(255 255 255 / 32%) 53%, transparent 86%),
+    linear-gradient(65deg, #14a0bb, #04729e);
+}
+
 @media (width >= 600px) {
   .hero-product h1 {
     font-size: 38px;
@@ -91,5 +99,71 @@ main .hero-product .hero-product-content a:focus-visible {
     font-size: 40px;
     font-weight: 400;
     line-height: 45px;
+  }
+
+  main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-features-wrapper) {
+    position: relative;
+    isolation: isolate;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: start;
+    padding: 44px max(var(--content-gutter), calc((100% - 1380px) / 2)) 64px;
+  }
+
+  main .section.blue-gradient.split > .hero-product-background {
+    --hero-product-motion-start: -40vw;
+    --hero-product-motion-end: calc(60vw + 100%);
+
+    position: absolute;
+    top: 37%;
+    right: 60%;
+    width: max-content;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .hero-product-wrapper:has(+ .accordion-features-wrapper),
+  .hero-product-wrapper + .accordion-features-wrapper {
+    z-index: 1;
+  }
+
+  .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product {
+    position: relative;
+    min-height: 650px;
+    justify-content: space-between;
+  }
+
+  .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product-content {
+    padding-inline: 12% 6%;
+  }
+
+  .hero-product-wrapper:has(+ .accordion-features-wrapper) h1 {
+    max-width: 12ch;
+    font-size: clamp(34px, 3vw, 48px);
+    line-height: 1.05;
+  }
+
+  .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product-image {
+    width: min(80%, 400px);
+    align-self: center;
+    padding: 32px 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .section.blue-gradient.split > .hero-product-background {
+    width: max-content;
+    white-space: nowrap;
+    animation: hero-product-background-scroll 12s linear infinite reverse;
+  }
+
+}
+
+@keyframes hero-product-background-scroll {
+  from {
+    transform: translateX(var(--hero-product-motion-start, -100%));
+  }
+
+  to {
+    transform: translateX(var(--hero-product-motion-end, 100vw));
   }
 }

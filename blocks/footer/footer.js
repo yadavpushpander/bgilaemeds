@@ -3,7 +3,8 @@
  * Builds the footer from the footer fragment (content/footer.plain.html).
  *
  * Fragment contract (top-level sections, in order):
- *  1. top: logo link, <h2> social title, <ul> of social icon links
+ *  1. top: logo link, <h2> social title, one Image component per social icon
+ *       - a <ul> of social icon links is also supported
  *  2..n-2. expandable bands shown by the "View More" toggle:
  *       - a band with <h3> headings becomes accordion rows (groups of 4)
  *       - any other band is laid out as columns, split at each <h2> / list boundary
@@ -19,8 +20,8 @@ const isDesktop = window.matchMedia('(width >= 1200px)');
 
 async function fetchFooter() {
   // metadata-independent: /content first (local preview), then root (DA/EDS)
-  let url = '/content/footer.plain.html';
-  let resp = await fetch('/content/footer.plain.html');
+  let url = '/footer.plain.html';
+  let resp = await fetch('/footer.plain.html');
   if (!resp.ok) {
     url = '/footer.plain.html';
     resp = await fetch('/footer.plain.html');
@@ -57,19 +58,28 @@ function openInNewTab(scope, selector) {
 
 function buildTop(section) {
   const brand = el('div', 'footer-brand');
-  // the logo is the link/image in the paragraph before the social list
-  const logoPara = [...section.children].find((c) => c.tagName === 'P');
+  const children = [...section.children];
+  const title = section.querySelector('h2');
+  const titleIndex = children.findIndex((child) => child.contains(title));
+  const logoPara = children.slice(0, titleIndex < 0 ? children.length : titleIndex)
+    .find((child) => child.tagName === 'P');
   const logo = logoPara && (logoPara.querySelector('a') || logoPara.querySelector('img'));
   if (logo) brand.append(logo);
   const social = el('div', 'footer-social');
-  const title = section.querySelector('h2');
-  const list = section.querySelector('ul');
+  const icons = title ? children.slice(titleIndex + 1)
+    .map((child) => (child.matches('img') ? child : child.querySelector('img')))
+    .filter((img) => img && !img.closest('ul')) : [];
+  const list = icons.length ? el('ul') : section.querySelector('ul');
+  icons.forEach((img) => {
+    const icon = img.closest('a[href]') || el('span', 'footer-social-icon', img);
+    list.append(el('li', '', icon));
+  });
   if (title) social.append(title);
   if (list) {
     list.className = 'footer-social-list';
     list.querySelectorAll('a').forEach((a) => {
       const img = a.querySelector('img');
-      if (img) a.setAttribute('aria-label', img.alt);
+      if (img?.alt && !a.hasAttribute('aria-label')) a.setAttribute('aria-label', img.alt);
     });
     social.append(list);
   }
