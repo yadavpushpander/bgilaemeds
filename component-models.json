@@ -663,6 +663,24 @@
     ]
   },
   {
+    "id": "tabs-guide",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Options",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Coverage Grid",
+            "value": "coverage-grid"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "tabs-guide-item",
     "fields": [
       {

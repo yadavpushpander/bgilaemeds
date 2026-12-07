@@ -273,17 +273,18 @@ main > .section:has(.cards-product.product-card-carousel) {
 
 .cards-product.product-card-carousel .cards-product-card-body {
   align-items: stretch;
-  gap: 16px;
-  padding: 12px 0 0;
+  gap: 24px;
+  padding: 14px 0 0;
   text-align: center;
 }
 
 .cards-product.product-card-carousel .cards-product-card-body h3 {
-  font-weight: 500;
+  font-weight: 400;
   line-height: 1.25;
 }
 
 .cards-product.product-card-carousel .cards-product-card-body p {
+  padding-inline: 8px;
   color: var(--text-color);
   font-size: var(--body-font-size-s);
   line-height: 1.5;
@@ -298,11 +299,13 @@ main > .section:has(.cards-product.product-card-carousel) {
   display: grid;
   gap: 10px;
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 8px;
 }
 
 .cards-product.product-card-carousel .cards-product-card-actions a:any-link {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 0;
   box-sizing: border-box;
   width: 100%;

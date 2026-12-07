@@ -5,19 +5,18 @@ import initSlider from '../../scripts/slider.js';
 function groupCardActions(body) {
   const actions = document.createElement('div');
   actions.className = 'cards-product-card-actions';
-  body.querySelectorAll('p, :scope > a[href]').forEach((element) => {
-    if (element.matches('a')) {
-      actions.append(element);
-      return;
+  body.querySelectorAll('a[href]').forEach((link) => {
+    const paragraph = link.closest('p');
+    const label = link.textContent.replace(/\s+/g, ' ').trim();
+    const isButton = link.matches('.button') || /^(view plans|know more)$/i.test(label);
+    const standalone = link.parentElement === body
+      || (paragraph && paragraph.textContent.trim() === link.textContent.trim());
+    if ((!isButton && !standalone) || link.querySelector('img')) return;
+    actions.append(link);
+    if (paragraph && !paragraph.textContent.trim() && !paragraph.querySelector('a, img')) {
+      moveInstrumentation(paragraph, link);
+      paragraph.remove();
     }
-    const links = [...element.querySelectorAll('a[href]')];
-    if (!links.length || element.querySelector('img')) return;
-    const copy = element.cloneNode(true);
-    copy.querySelectorAll('a[href]').forEach((link) => link.remove());
-    if (copy.textContent.trim()) return;
-    links.forEach((link) => actions.append(link));
-    moveInstrumentation(element, links[0]);
-    element.remove();
   });
   if (actions.children.length) body.append(actions);
 }
