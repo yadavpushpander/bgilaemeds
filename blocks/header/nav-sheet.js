@@ -1,5 +1,5 @@
 /*
- * Header data from a spreadsheet (nav-data.json) instead of the rich-text nav page.
+ * Header data from a spreadsheet (/nav/nav-data.json) instead of the rich-text nav page.
  *
  * One row per item; columns: type, menu, tab, column, group, list, label, link, image, style
  *   brand         label, link, image                 logo
@@ -135,12 +135,13 @@ export function sheetToFragment(rows) {
 }
 
 /**
- * Fetches the header sheet: /content/nav-data.json locally, /nav-data.json on Edge Delivery.
+ * Fetches the header sheet: /content/nav/nav-data.json locally,
+ * /nav/nav-data.json on Edge Delivery.
  * @returns {Promise<object[]|null>} rows, or null when no sheet is published
  */
 export async function fetchNavSheet() {
-  let resp = await fetch('/content/nav-data.json');
-  if (!resp.ok) resp = await fetch('/nav-data.json');
+  let resp = await fetch('/content/nav/nav-data.json');
+  if (!resp.ok) resp = await fetch('/nav/nav-data.json');
   if (!resp.ok) return null;
   try {
     const json = await resp.json();
