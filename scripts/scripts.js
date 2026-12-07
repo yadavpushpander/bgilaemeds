@@ -165,7 +165,7 @@ async function loadLazy(doc) {
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
 
-  // analytics data layer + cookie consent (Adobe Launch follows in delayed.js)
+  // Initialize the data layer and cookie consent during page startup.
   import('./martech.js').then(({ initDataLayer, loadConsent }) => {
     initDataLayer();
     loadConsent();
@@ -182,10 +182,29 @@ function loadDelayed() {
   // load anything that can be postponed to the latest here
 }
 
+function loadAnalyticsOnInteraction() {
+  const controller = new AbortController();
+  const load = (event) => {
+    if (!event.isTrusted) return;
+    controller.abort();
+    import('./martech.js').then(({ loadLaunch }) => loadLaunch());
+  };
+  // Listen for scroll input so restoring the scroll position or following a hash
+  // on startup does not trigger Launch.
+  ['wheel', 'touchmove', 'click', 'keydown'].forEach((type) => {
+    window.addEventListener(type, load, {
+      capture: true,
+      passive: true,
+      signal: controller.signal,
+    });
+  });
+}
+
 async function loadPage() {
   await loadEager(document);
   await loadLazy(document);
   loadDelayed();
 }
 
+loadAnalyticsOnInteraction();
 loadPage();
