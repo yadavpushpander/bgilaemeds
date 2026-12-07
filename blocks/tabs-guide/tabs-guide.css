@@ -298,7 +298,7 @@ main > .section:has(.tabs-guide.coverage-grid) {
 .tabs-guide.coverage-grid .tabs-guide-panel li strong,
 .tabs-guide.coverage-grid .tabs-guide-coverage-entry > :first-child,
 .tabs-guide.coverage-grid .tabs-guide-coverage-entry > p:first-child :is(strong, b),
-.tabs-guide.coverage-grid .tabs-guide-coverage-entry > .prosemirror-editor:first-child p:first-child :is(strong, b) {
+.tabs-guide.coverage-grid .tabs-guide-coverage-entry > .prosemirror-editor:first-child p :is(strong, b) {
   color: #14171a;
   font-weight: 500;
 }
