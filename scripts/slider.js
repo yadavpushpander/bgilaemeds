@@ -38,24 +38,19 @@ export default function initSlider(block, track, { label = 'Slider', dots = fals
   pagination.className = 'slider-pagination';
   if (dots) controls.replaceChildren(pagination);
 
-  const step = () => {
-    const item = track.firstElementChild;
-    if (!item) return track.clientWidth;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    return item.getBoundingClientRect().width + gap;
-  };
+  let width;
+  let size;
+  let max;
+  let stride;
+  let activeDot;
 
   // progress is page based: one segment per "page" of fully visible items,
   // filled up to the current page (e.g. 1/3 at the start of a 3-page slider)
   const update = () => {
-    const max = track.scrollWidth - track.clientWidth;
     const overflow = max > 1;
-    block.dataset.overflow = overflow;
-    const size = step();
+    const { scrollLeft } = track;
     const count = track.children.length;
     if (dots) {
-      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      const stride = size * Math.max(1, Math.floor((track.clientWidth + gap + 1) / size));
       const pages = overflow && stride > 0 ? Math.ceil(max / stride) + 1 : 1;
       if (pagination.children.length !== pages) {
         pagination.replaceChildren(...Array.from({ length: pages }, (_, index) => {
@@ -63,6 +58,12 @@ export default function initSlider(block, track, { label = 'Slider', dots = fals
           button.type = 'button';
           button.setAttribute('aria-label', `Page ${index + 1} of ${pages}`);
           button.setAttribute('aria-controls', track.id);
+          button.addEventListener('click', () => {
+            track.scrollTo({
+              left: index ? Math.min(max, index * stride) : 0,
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+            });
+          });
           return button;
         }));
       }
@@ -70,41 +71,52 @@ export default function initSlider(block, track, { label = 'Slider', dots = fals
       let distance = Infinity;
       [...pagination.children].forEach((button, index) => {
         const left = index ? Math.min(max, index * stride) : 0;
-        const delta = Math.abs(track.scrollLeft - left);
+        const delta = Math.abs(scrollLeft - left);
         if (delta < distance) {
           closest = index;
           distance = delta;
         }
-        button.onclick = () => track.scrollTo({
-          left,
-          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-        });
       });
-      [...pagination.children].forEach((button, index) => {
-        if (index === closest) button.setAttribute('aria-current', 'page');
-        else button.removeAttribute('aria-current');
-      });
+      const currentDot = pagination.children[closest];
+      if (activeDot !== currentDot) {
+        activeDot?.removeAttribute('aria-current');
+        currentDot.setAttribute('aria-current', 'page');
+        activeDot = currentDot;
+      }
       return;
     }
-    const perPage = size > 0 ? Math.max(1, Math.floor((track.clientWidth + 1) / size)) : count;
+    const perPage = size > 0 ? Math.max(1, Math.floor((width + 1) / size)) : count;
     const pages = overflow ? Math.max(1, Math.ceil(count / Math.max(perPage, 1))) : 1;
     let page = pages - 1;
-    if (overflow && track.scrollLeft < max - 1) {
-      const first = size > 0 ? Math.round(track.scrollLeft / size) : 0;
+    if (overflow && scrollLeft < max - 1) {
+      const first = size > 0 ? Math.round(scrollLeft / size) : 0;
       page = Math.min(pages - 1, Math.floor(first / perPage));
     }
-    bar.style.width = `${((page + 1) / pages) * 100}%`;
-    controls.dataset.pages = pages;
-    controls.dataset.page = page + 1;
-    prev.disabled = !overflow || track.scrollLeft <= 1;
-    next.disabled = !overflow || track.scrollLeft >= max - 1;
+    if (controls.dataset.page !== String(page + 1) || controls.dataset.pages !== String(pages)) {
+      bar.style.width = `${((page + 1) / pages) * 100}%`;
+      controls.dataset.pages = pages;
+      controls.dataset.page = page + 1;
+    }
+    prev.disabled = !overflow || scrollLeft <= 1;
+    next.disabled = !overflow || scrollLeft >= max - 1;
   };
 
-  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
-  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+  const measure = () => {
+    width = track.clientWidth;
+    max = track.scrollWidth - width;
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    const item = track.firstElementChild;
+    size = item ? item.getBoundingClientRect().width + gap : width;
+    stride = size > 0 ? size * Math.max(1, Math.floor((width + gap + 1) / size)) : 0;
+    block.dataset.overflow = max > 1;
+    update();
+  };
+
+  prev.addEventListener('click', () => track.scrollBy({ left: -size, behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: size, behavior: 'smooth' }));
   track.addEventListener('scroll', update, { passive: true });
-  if (window.ResizeObserver) new ResizeObserver(update).observe(track);
-  update();
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(track);
+  measure();
 
   return controls;
 }

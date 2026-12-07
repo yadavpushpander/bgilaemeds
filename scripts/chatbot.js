@@ -23,45 +23,17 @@ function urlParam(name) {
 
 function whenBotReady(callback, attempts = 50) {
   if (window.YellowMessengerPlugin?.openBot) {
-    callback();
+    callback(true);
   } else if (attempts > 0) {
     setTimeout(() => whenBotReady(callback, attempts - 1), 200);
+  } else {
+    callback(false);
   }
 }
 
-function createLauncher() {
-  const launcher = document.createElement('button');
-  launcher.type = 'button';
-  launcher.className = 'chatbot-launcher';
-  launcher.setAttribute('aria-label', CHATBOT_CONFIG.launcherLabel);
-  const img = document.createElement('img');
-  img.src = `${window.hlx?.codeBasePath || ''}${CHATBOT_CONFIG.launcherImage}`;
-  img.alt = '';
-  img.width = 40;
-  img.height = 40;
-  launcher.append(img);
-  launcher.addEventListener('click', () => {
-    launcher.hidden = true;
-    whenBotReady(() => window.YellowMessengerPlugin.openBot());
-  });
-  // the widget posts "ym-bot-closed" when the visitor closes the chat
-  window.addEventListener('message', (e) => {
-    try {
-      const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
-      if (data && data.event_code === 'ym-bot-closed') launcher.hidden = false;
-    } catch (err) {
-      // ignore messages that are not from the widget
-    }
-  });
-  document.body.append(launcher);
-}
-
-/**
- * Loads the Yellow.ai widget and adds the chat launcher.
- */
-export default function loadChatbot() {
-  if (window.ymConfig) return;
-  window.ymConfig = {
+function loadWidget() {
+  if (window.YellowMessengerPlugin?.openBot) return null;
+  window.ymConfig = window.ymConfig || {
     bot: CHATBOT_CONFIG.bot,
     host: CHATBOT_CONFIG.host,
     hideChatButton: true,
@@ -79,6 +51,54 @@ export default function loadChatbot() {
   script.async = true;
   const nonce = scriptNonce();
   if (nonce) script.nonce = nonce;
-  document.head.append(script);
-  createLauncher();
+  return script;
+}
+
+function createLauncher() {
+  const launcher = document.createElement('button');
+  launcher.type = 'button';
+  launcher.className = 'chatbot-launcher';
+  launcher.setAttribute('aria-label', CHATBOT_CONFIG.launcherLabel);
+  const img = document.createElement('img');
+  img.src = `${window.hlx?.codeBasePath || ''}${CHATBOT_CONFIG.launcherImage}`;
+  img.alt = '';
+  img.width = 40;
+  img.height = 40;
+  launcher.append(img);
+  launcher.addEventListener('click', () => {
+    if (launcher.hasAttribute('aria-busy')) return;
+    launcher.setAttribute('aria-busy', 'true');
+    const script = loadWidget();
+    const finish = (ready) => {
+      launcher.removeAttribute('aria-busy');
+      if (ready) {
+        window.YellowMessengerPlugin.openBot();
+        launcher.hidden = true;
+      } else {
+        script?.remove();
+      }
+    };
+    if (script) {
+      script.addEventListener('load', () => whenBotReady(finish), { once: true });
+      script.addEventListener('error', () => finish(false), { once: true });
+      document.head.append(script);
+    } else {
+      whenBotReady(finish);
+    }
+  });
+  // the widget posts "ym-bot-closed" when the visitor closes the chat
+  window.addEventListener('message', (e) => {
+    try {
+      const data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data;
+      if (data && data.event_code === 'ym-bot-closed') launcher.hidden = false;
+    } catch (err) {
+      // ignore messages that are not from the widget
+    }
+  });
+  document.body.append(launcher);
+}
+
+/** Mounts the launcher. The vendor widget loads when the visitor opens chat. */
+export default function loadChatbot() {
+  if (!window.ymConfig && !document.querySelector('.chatbot-launcher')) createLauncher();
 }
