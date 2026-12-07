@@ -136,10 +136,6 @@
           {
             "name": "Highlight",
             "value": "highlight"
-          },
-          {
-            "name": "Product Card Carousel",
-            "value": "product-card-carousel"
           }
         ]
       }
@@ -294,6 +290,24 @@
         "value": "",
         "label": "Text",
         "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "cards-product",
+    "fields": [
+      {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Options",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Product Card Carousel",
+            "value": "product-card-carousel"
+          }
+        ]
       }
     ]
   },

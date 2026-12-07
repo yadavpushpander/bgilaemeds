@@ -241,121 +241,129 @@
   }
 }
 
-.product-card-carousel:has(.cards-product) {
+main > .section:has(.cards-product.product-card-carousel) {
   background: var(--gradient-light-blue), #fff;
 }
 
-.product-card-carousel .cards-product {
+.cards-product.product-card-carousel {
   position: relative;
   padding-block: 12px;
 }
 
-.product-card-carousel .cards-product .slider-track {
+.cards-product.product-card-carousel .slider-track {
   margin-inline: 0;
   padding: 4px 0 12px;
   gap: 20px;
 }
 
-.product-card-carousel .cards-product .slider-track > li {
+.cards-product.product-card-carousel .slider-track > li {
   flex-basis: 100%;
-  padding: 20px;
+  padding: 24px clamp(16px, 2vw, 27px);
   border: 0;
   border-radius: 12px;
   transform: none;
 }
 
-.product-card-carousel .cards-product .cards-product-card-image img {
+.cards-product.product-card-carousel .cards-product-card-image img {
   width: 160px;
   height: 120px;
   margin-inline: auto;
   object-fit: contain;
 }
 
-.product-card-carousel .cards-product .cards-product-card-body {
+.cards-product.product-card-carousel .cards-product-card-body {
   align-items: stretch;
   gap: 16px;
   padding: 12px 0 0;
   text-align: center;
 }
 
-.product-card-carousel .cards-product .cards-product-card-body h3 {
+.cards-product.product-card-carousel .cards-product-card-body h3 {
   font-weight: 500;
   line-height: 1.25;
 }
 
-.product-card-carousel .cards-product .cards-product-card-body p {
+.cards-product.product-card-carousel .cards-product-card-body p {
   color: var(--text-color);
   font-size: var(--body-font-size-s);
   line-height: 1.5;
 }
 
-.product-card-carousel .cards-product .cards-product-card-body ul {
+.cards-product.product-card-carousel .cards-product-card-body ul {
   height: auto;
   text-align: start;
 }
 
-.product-card-carousel .cards-product .cards-product-card-actions {
+.cards-product.product-card-carousel .cards-product-card-actions {
   display: grid;
   gap: 10px;
   margin-top: auto;
   padding-top: 12px;
 }
 
-.product-card-carousel .cards-product .cards-product-card-actions a:any-link {
+.cards-product.product-card-carousel .cards-product-card-actions a:any-link {
   display: block;
   margin: 0;
+  box-sizing: border-box;
+  width: 100%;
   padding: 12px 8px;
+  min-height: 44px;
   border: 1px solid var(--brand-primary);
   border-radius: 6px;
+  background-color: #fff;
   color: var(--brand-primary);
+  font-size: 14px;
+  font-weight: 500;
   line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
   letter-spacing: normal;
   text-transform: uppercase;
   white-space: normal;
 }
 
-.product-card-carousel .cards-product .cards-product-card-actions > :first-child a:any-link {
+.cards-product.product-card-carousel .cards-product-card-actions > a:first-child:any-link {
   background-color: var(--brand-primary);
   color: #fff;
 }
 
-.product-card-carousel .cards-product .cards-product-card-actions a:is(:hover, :focus-visible) {
+.cards-product.product-card-carousel .cards-product-card-actions a:is(:hover, :focus-visible) {
   border-color: var(--brand-primary-hover);
   background-color: var(--brand-primary-hover);
   color: #fff;
 }
 
-.product-card-carousel .cards-product .slider-controls {
+.cards-product.product-card-carousel .slider-controls {
   justify-content: center;
   margin-top: 12px;
 }
 
-.product-card-carousel .cards-product .slider-progress {
+.cards-product.product-card-carousel .slider-progress {
   display: none;
 }
 
-.product-card-carousel .cards-product .slider-controls button {
+.cards-product.product-card-carousel .slider-controls button {
   display: block;
   background-color: var(--brand-primary);
   color: #fff;
 }
 
 @media (width >= 600px) {
-  .product-card-carousel .cards-product .slider-track > li {
+  .cards-product.product-card-carousel .slider-track > li {
     flex-basis: calc((100% - 20px) / 2);
   }
 }
 
 @media (width >= 900px) {
-  .product-card-carousel .cards-product {
+  .cards-product.product-card-carousel {
     padding-inline: 52px;
   }
 
-  .product-card-carousel .cards-product .slider-track > li {
+  .cards-product.product-card-carousel .slider-track > li {
     flex-basis: calc((100% - 40px) / 3);
   }
 
-  .product-card-carousel .cards-product .slider-controls {
+  .cards-product.product-card-carousel .slider-controls {
     position: absolute;
     inset: 50% 0 auto;
     justify-content: space-between;
@@ -364,7 +372,7 @@
     transform: translateY(-50%);
   }
 
-  .product-card-carousel .cards-product .slider-controls button {
+  .cards-product.product-card-carousel .slider-controls button {
     pointer-events: auto;
   }
 }

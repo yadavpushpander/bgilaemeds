@@ -2,12 +2,33 @@ import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
 
+function groupCardActions(body) {
+  const actions = document.createElement('div');
+  actions.className = 'cards-product-card-actions';
+  body.querySelectorAll('p, :scope > a[href]').forEach((element) => {
+    if (element.matches('a')) {
+      actions.append(element);
+      return;
+    }
+    const links = [...element.querySelectorAll('a[href]')];
+    if (!links.length || element.querySelector('img')) return;
+    const copy = element.cloneNode(true);
+    copy.querySelectorAll('a[href]').forEach((link) => link.remove());
+    if (copy.textContent.trim()) return;
+    links.forEach((link) => actions.append(link));
+    moveInstrumentation(element, links[0]);
+    element.remove();
+  });
+  if (actions.children.length) body.append(actions);
+}
+
 /**
  * Product cards (illustration, heading, bullet list, CTA) in a horizontal slider.
  * @param {Element} block the block element
  */
 export default function decorate(block) {
   const isCarousel = Boolean(block.closest('.product-card-carousel'));
+  if (isCarousel) block.classList.add('product-card-carousel');
   const ul = document.createElement('ul');
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
@@ -21,16 +42,7 @@ export default function decorate(block) {
       } else {
         div.className = 'cards-product-card-body';
         div.querySelectorAll(':scope > ul').forEach((list) => list.classList.add('cards-product-features'));
-        if (isCarousel) {
-          const links = [...div.querySelectorAll(':scope > p > a')]
-            .filter((link) => link.textContent.trim() === link.parentElement.textContent.trim());
-          if (links.length) {
-            const actions = document.createElement('div');
-            actions.className = 'cards-product-card-actions';
-            links.forEach((link) => actions.append(link.parentElement));
-            div.append(actions);
-          }
-        }
+        if (isCarousel) groupCardActions(div);
       }
     });
     ul.append(li);

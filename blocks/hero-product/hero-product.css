@@ -71,10 +71,14 @@ main .hero-product .hero-product-content a:focus-visible {
 
 main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-features-wrapper) {
   box-sizing: border-box;
-  min-height: calc(100svh - var(--nav-height, 63px));
   background:
     linear-gradient(to bottom, transparent 51%, rgb(255 255 255 / 32%) 53%, transparent 86%),
     linear-gradient(65deg, #14a0bb, #04729e);
+}
+
+/* Universal Editor adds data-aue-resource to the editable hero block. */
+main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-features-wrapper):not(:has(> .hero-product-wrapper > .hero-product[data-aue-resource])) {
+  min-height: calc(100svh - var(--nav-height, 63px));
 }
 
 @media (width >= 600px) {
@@ -128,8 +132,11 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
 
   .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product {
     position: relative;
-    min-height: 650px;
     justify-content: space-between;
+  }
+
+  .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product:not([data-aue-resource]) {
+    min-height: 650px;
   }
 
   .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product-content {
