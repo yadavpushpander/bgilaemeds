@@ -1,6 +1,7 @@
 /*
  * Header block
- * Builds the site header from the nav fragment (content/nav.plain.html).
+ * Builds the site header from the nav-data sheet (see nav-sheet.js), falling back to
+ * the rich-text nav fragment (content/nav.plain.html) when no sheet is published.
  *
  * Fragment contract (top-level sections, in order):
  *  1. brand: logo link
@@ -16,6 +17,7 @@
  */
 
 import normalizeFragmentMarkup from '../../scripts/fragment-markup.js';
+import { fetchNavSheet, sheetToFragment } from './nav-sheet.js';
 
 const isDesktop = window.matchMedia('(width >= 1200px)');
 
@@ -307,7 +309,9 @@ function buildDrawer(section) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  const fragment = await fetchNav();
+  // header data comes from the nav-data sheet; the rich-text nav page is the fallback
+  const sheetRows = await fetchNavSheet();
+  const fragment = sheetRows ? sheetToFragment(sheetRows) : await fetchNav();
   if (!fragment) return;
   block.textContent = '';
 
