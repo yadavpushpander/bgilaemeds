@@ -34,7 +34,8 @@
       "tabs-video",
       "cards-product",
       "tabs-tools",
-      "carousel-review"
+      "carousel-review",
+      "cards-list"
     ]
   },
   {
@@ -71,6 +72,12 @@
     "id": "cards-image",
     "components": [
       "cards-image-card"
+    ]
+  },
+  {
+    "id": "cards-list",
+    "components": [
+      "cards-list-card"
     ]
   },
   {
@@ -158,6 +165,12 @@
     "id": "table-bordered-4-columns",
     "components": [
       "table-bordered-col-4"
+    ]
+  },
+  {
+    "id": "table-bordered-5-columns",
+    "components": [
+      "table-bordered-col-5"
     ]
   },
   {

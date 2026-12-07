@@ -136,6 +136,58 @@
           {
             "name": "Highlight",
             "value": "highlight"
+          },
+          {
+            "name": "Light",
+            "value": "light"
+          },
+          {
+            "name": "Light Grey",
+            "value": "light-grey"
+          },
+          {
+            "name": "Grey",
+            "value": "grey"
+          },
+          {
+            "name": "Light Cyan",
+            "value": "light-cyan"
+          },
+          {
+            "name": "Light Blue",
+            "value": "light-blue"
+          },
+          {
+            "name": "Light Blue Gradient",
+            "value": "light-blue-gradient"
+          },
+          {
+            "name": "Blue Gradient",
+            "value": "blue-gradient"
+          },
+          {
+            "name": "Dark Blue Gradient",
+            "value": "dark-blue-gradient"
+          },
+          {
+            "name": "Teal Gradient",
+            "value": "teal-gradient"
+          },
+          {
+            "name": "Dark",
+            "value": "dark"
+          },
+          {
+            "name": "Split (content beside blocks)",
+            "value": "split"
+          },
+          {
+            "name": "Centered",
+            "value": "centered"
+          },
+          {
+            "name": "Wide",
+            "value": "wide"
           }
         ]
       }
@@ -251,6 +303,25 @@
         "name": "text",
         "value": "",
         "label": "Text",
+        "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "cards-list-card",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "title",
+        "label": "Card Title",
+        "value": ""
+      },
+      {
+        "component": "richtext",
+        "name": "text",
+        "value": "",
+        "label": "List (numbered list shows circled numbers, bulleted list shows dots)",
         "valueType": "string"
       }
     ]
@@ -534,7 +605,7 @@
         "name": "filter",
         "label": "Columns",
         "valueType": "string",
-        "value": "table-bordered-3-columns",
+        "value": "table-bordered-5-columns",
         "options": [
           {
             "name": "1 Column",
@@ -551,6 +622,10 @@
           {
             "name": "4 Columns",
             "value": "table-bordered-4-columns"
+          },
+          {
+            "name": "5 Columns",
+            "value": "table-bordered-5-columns"
           }
         ]
       }
@@ -633,6 +708,41 @@
         "valueType": "string",
         "name": "column4text",
         "label": "Column4"
+      }
+    ]
+  },
+  {
+    "id": "table-bordered-col-5",
+    "fields": [
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "column1text",
+        "label": "Column1"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "column2text",
+        "label": "Column2"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "column3text",
+        "label": "Column3"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "column4text",
+        "label": "Column4"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "column5text",
+        "label": "Column5"
       }
     ]
   },

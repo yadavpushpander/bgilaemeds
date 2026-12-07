@@ -65,6 +65,44 @@
   font-weight: 700;
 }
 
+/* ✔ / ✖ cells: green tick, red cross */
+.table-bordered .table-bordered-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #2fc809;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.table-bordered .table-bordered-mark.no {
+  background-color: #f52727;
+}
+
+/* a cell holding only a link shows it as a button (e.g. Buy Now) */
+.table-bordered td > a:only-child,
+.table-bordered td > p > a:only-child {
+  display: inline-block;
+  padding: 7px 16px;
+  border-radius: 10px;
+  background-color: var(--bajaj-color-brand-blue);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.table-bordered td > a:only-child:hover,
+.table-bordered td > p > a:only-child:hover {
+  background-color: #004a8a;
+}
+
 @media (width >= 600px) {
   .table-bordered th,
   .table-bordered td {

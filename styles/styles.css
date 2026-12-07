@@ -503,6 +503,53 @@ main .section.light-blue-gradient {
   background: var(--gradient-light-blue), #fff;
 }
 
+main .section.light-blue {
+  background-color: #82b5e0;
+}
+
+main .section.grey {
+  background-color: #f1f1f1;
+}
+
+/* wide band: wider content, large dark heading with a muted intro (list cards) */
+main .section.wide {
+  padding: 40px 0;
+}
+
+main .section.wide > div {
+  max-width: 1400px;
+  padding: 0 20px;
+}
+
+main .section.wide .default-content-wrapper h2 {
+  margin: 0 0 12px;
+  color: #131619;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: none;
+}
+
+main .section.wide .default-content-wrapper p {
+  margin: 0;
+  color: rgb(19 22 25 / 69%);
+  font-size: 18px;
+  line-height: normal;
+}
+
+main .section.wide .default-content-wrapper p:last-child {
+  margin-bottom: 20px;
+}
+
+main .section.wide > div + .default-content-wrapper {
+  margin-top: 20px;
+}
+
+main .section.wide > div + .default-content-wrapper p {
+  color: #000;
+  font-size: 13px;
+}
+
 main .section.blue-gradient {
   background: var(--gradient-blue);
   color: #fff;
@@ -668,6 +715,12 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) > a:any-link {
 main .section.light-grey .default-content-wrapper p:has(> a + a) > a:hover {
   border-color: var(--brand-primary);
   color: var(--brand-primary);
+}
+
+@media (width >= 900px) {
+  main .section.wide .default-content-wrapper h2 {
+    font-size: 32px;
+  }
 }
 
 /* split layout: default content and blocks side by side */
