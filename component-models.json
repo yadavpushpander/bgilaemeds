@@ -507,6 +507,23 @@
     "id": "columns",
     "fields": [
       {
+        "component": "multiselect",
+        "name": "classes",
+        "label": "Options",
+        "valueType": "string",
+        "value": "",
+        "options": [
+          {
+            "name": "Promo Banner",
+            "value": "promo"
+          },
+          {
+            "name": "Text and Image",
+            "value": "illustration"
+          }
+        ]
+      },
+      {
         "component": "text",
         "valueType": "number",
         "name": "columns",

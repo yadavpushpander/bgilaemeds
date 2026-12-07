@@ -95,12 +95,7 @@
             "resourceType": "core/franklin/components/block/v1/block/item",
             "template": {
               "name": "Row",
-              "model": "table-bordered-col-5",
-              "column1text": "Column1",
-              "column2text": "Column2",
-              "column3text": "Column3",
-              "column4text": "Column4",
-              "column5text": "Column5"
+              "model": "table-bordered-col-5"
             }
           }
         }

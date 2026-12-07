@@ -17,6 +17,12 @@ export default async function decorate(block) {
   // rows can have more fields than the table uses: drop columns that are empty in every row
   const rows = [...block.children];
   const width = Math.max(0, ...rows.map((row) => row.children.length));
+  // clear untouched row-template placeholders ("Column4" in column 4)
+  rows.forEach((row) => [...row.children].forEach((cell, col) => {
+    if (!cell.querySelector('img, picture') && cell.textContent.trim() === `Column${col + 1}`) {
+      cell.replaceChildren();
+    }
+  }));
   const isEmpty = (cell) => !cell || (!cell.textContent.trim() && !cell.querySelector('img, picture'));
   for (let col = width - 1; col >= 0; col -= 1) {
     if (rows.every((row) => isEmpty(row.children[col]))) {
