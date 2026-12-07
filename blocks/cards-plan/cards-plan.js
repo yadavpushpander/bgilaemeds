@@ -22,13 +22,22 @@ export default function decorate(block) {
         div.className = 'cards-plan-card-body';
         div.querySelectorAll(':scope > p').forEach((p) => {
           const only = p.children.length === 1 ? p.firstElementChild : null;
-          if (only && only.tagName === 'EM' && only.textContent.trim() === p.textContent.trim()) {
+          if (only?.matches('em') && only.textContent.trim()
+            && only.textContent.trim() === p.textContent.trim()) {
             p.classList.add('cards-plan-badge');
           }
         });
         div.querySelectorAll(':scope > ul').forEach((list) => list.classList.add('cards-plan-features'));
       }
     });
+    const image = li.querySelector('.cards-plan-card-image');
+    const heading = li.querySelector('.cards-plan-card-body h3');
+    if (image && heading) {
+      const header = document.createElement('div');
+      header.className = 'cards-plan-card-header';
+      heading.before(header);
+      header.append(image, heading);
+    }
     ul.append(li);
   });
 
@@ -40,5 +49,5 @@ export default function decorate(block) {
     img.closest('picture').replaceWith(optimized);
   });
   block.replaceChildren(ul);
-  initSlider(block, ul, { label: 'Plans' });
+  initSlider(block, ul, { label: 'Plans', dots: true });
 }

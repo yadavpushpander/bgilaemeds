@@ -3,6 +3,33 @@ import { moveInstrumentation } from '../../scripts/scripts.js';
 
 let blockCount = 0;
 
+function groupCoverageEntries(panel) {
+  const titles = 'h3, h4, h5, h6, p:has(> :is(strong, b):only-child)';
+  const containers = new Set([...panel.querySelectorAll(titles)]
+    .filter((title) => !title.closest('ul, ol'))
+    .map((title) => title.parentElement));
+  containers.forEach((container) => {
+    let grid;
+    let entry;
+    [...container.children].forEach((child) => {
+      const bold = child.firstElementChild;
+      const isTitle = child.matches(titles)
+        && (child.tagName !== 'P' || child.textContent.trim() === bold.textContent.trim());
+      if (isTitle) {
+        if (!grid) {
+          grid = document.createElement('div');
+          grid.className = 'tabs-guide-coverage-entries';
+          child.before(grid);
+        }
+        entry = document.createElement('div');
+        entry.className = 'tabs-guide-coverage-entry';
+        grid.append(entry);
+      }
+      if (entry) entry.append(child);
+    });
+  });
+}
+
 function selectTab(tablist, panels, index, focus = false) {
   [...tablist.children].forEach((btn, i) => {
     const active = i === index;
@@ -56,6 +83,7 @@ export default async function decorate(block) {
       if (p.querySelector('picture')) p.classList.add('tabs-guide-media');
     });
     row.querySelectorAll('ol').forEach((ol) => ol.classList.add('tabs-guide-steps'));
+    if (block.classList.contains('coverage-grid')) groupCoverageEntries(row);
     panels.push(row);
   });
 

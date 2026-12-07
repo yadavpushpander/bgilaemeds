@@ -111,4 +111,25 @@
     font-size: 16px;
     line-height: 25.6px;
   }
+
+  /* Align the benefits introduction and card grid to the same wider section. */
+  main > .section:has(> .default-content-wrapper [id^='what-are-the-benefits-of-comprehensive-health-insurance'], > .default-content-wrapper #what-are-the-top-benefits-of-buying-health-insurance-plans)
+    > :is(.default-content-wrapper, .cards-numbered-wrapper) {
+    max-width: 1296px;
+  }
+
+  main > .section:has(> .default-content-wrapper [id^='what-are-the-benefits-of-comprehensive-health-insurance'], > .default-content-wrapper #what-are-the-top-benefits-of-buying-health-insurance-plans)
+    .cards-numbered > ul {
+    display: grid;
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 20px;
+    padding: 20px 24px;
+  }
+
+  main > .section:has(> .default-content-wrapper [id^='what-are-the-benefits-of-comprehensive-health-insurance'], > .default-content-wrapper #what-are-the-top-benefits-of-buying-health-insurance-plans)
+    .cards-numbered > ul > li {
+    width: auto;
+    margin: 0;
+  }
 }

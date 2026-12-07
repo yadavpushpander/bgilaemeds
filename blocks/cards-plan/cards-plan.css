@@ -22,6 +22,8 @@
 
 .cards-plan .slider-track > li {
   position: relative;
+  display: flex;
+  flex-direction: column;
   box-sizing: border-box;
   flex: 0 0 calc(100% - 24px);
   margin: 0;
@@ -35,7 +37,7 @@
 
 /* source weights 700/500 render as synthetic bold/regular of Rubik-Regular; 500/400 match visually */
 
-/* icon sits top-left; the title is offset beside it (source: icon box has no height) */
+/* Fallback position for cards with an icon and no heading. */
 .cards-plan .cards-plan-card-image {
   position: absolute;
   top: 32px;
@@ -132,67 +134,39 @@ main .cards-plan .cards-plan-card-body a:any-link {
   text-decoration: none;
 }
 
-/* slider controls (shared scripts/slider.js) */
+/* Page buttons track the visible set of plans. */
 .cards-plan .slider-controls {
+  margin-top: 20px;
+}
+
+.cards-plan .slider-pagination {
   display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 17px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
 }
 
-.cards-plan:not([data-overflow='true']) .slider-controls {
-  display: none;
-}
-
-.cards-plan .slider-progress {
-  flex: 1;
-  height: 4px;
-  border-radius: 2px;
-  background-color: rgb(0 0 0 / 15%);
-  overflow: hidden;
-}
-
-.cards-plan .slider-progress-bar {
-  display: block;
-  height: 100%;
-  background-color: currentcolor;
-  transition: width 0.2s;
-}
-
-.cards-plan .slider-controls button {
-  position: relative;
-  flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
-  margin: 0;
-  padding: 0;
-  border: 1px solid currentcolor;
-  border-radius: 50%;
+.cards-plan .slider-pagination button {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 0;
   background: transparent;
-  color: inherit;
+  padding: 0;
   cursor: pointer;
 }
 
-.cards-plan .slider-controls button::after {
+.cards-plan .slider-pagination button::after {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 45%);
   content: '';
-  position: absolute;
-  top: 50%;
-  left: calc(50% + 2px);
-  width: 8px;
-  height: 8px;
-  border: 2px solid;
-  border-width: 0 0 2px 2px;
-  transform: translate(-50%, -50%) rotate(45deg);
 }
 
-.cards-plan .slider-controls .slider-next::after {
-  left: calc(50% - 2px);
-  transform: translate(-50%, -50%) rotate(-135deg);
-}
-
-.cards-plan .slider-controls button:disabled {
-  opacity: 0.4;
-  cursor: default;
+.cards-plan .slider-pagination button[aria-current='page']::after {
+  background: #fff;
 }
 
 @media (width >= 600px) {
@@ -227,5 +201,125 @@ main .cards-plan .cards-plan-card-body a:any-link {
 
   .cards-plan .cards-plan-card-body p {
     margin-top: 24px;
+  }
+}
+
+main .section.blue-gradient.centered > .cards-plan-wrapper {
+  max-width: none;
+}
+
+.cards-plan .cards-plan-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cards-plan .cards-plan-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.cards-plan .cards-plan-card-header .cards-plan-card-image {
+  position: static;
+  flex: 0 0 48px;
+}
+
+.cards-plan .cards-plan-card-header .cards-plan-card-image img {
+  width: 100%;
+  height: 48px;
+  object-fit: contain;
+}
+
+.cards-plan .cards-plan-card-header h3 {
+  margin: 0;
+  padding: 0;
+}
+
+.cards-plan .cards-plan-card-body p:last-child:has(a):not(.cards-plan-badge) {
+  margin-top: auto;
+  padding-top: 22px;
+}
+
+@media (width >= 900px) {
+  .cards-plan .slider-track {
+    gap: 8px;
+  }
+
+  .cards-plan .slider-track > li {
+    flex-basis: calc((100% - 16px) / 3);
+    padding-inline: clamp(18px, 2vw, 26px);
+  }
+
+  .cards-plan .cards-plan-card-header h3 {
+    font-size: 20px;
+    line-height: 1.2;
+  }
+
+  .cards-plan .cards-plan-features li {
+    margin-top: 22px;
+    font-size: 16px;
+    line-height: 1.35;
+  }
+}
+
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
+  --plan-illustration-height: clamp(240px, 32vw, 410px);
+
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(1420px, calc(100% - 2 * var(--content-gutter)));
+  margin: 20px auto 0;
+  padding-top: 16px;
+  border-radius: 20px;
+  background: linear-gradient(
+    to bottom,
+    #1993b3,
+    #438f9b calc(0.53 * var(--plan-illustration-height)),
+    #88b6bc calc(0.61 * var(--plan-illustration-height)),
+    #96a69a calc(var(--plan-illustration-height) + 32px),
+    #c89463
+  );
+}
+
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper)
+  :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
+  position: absolute;
+  z-index: -1;
+  inset: clamp(65px, 8vw, 122px) auto auto 0;
+  width: max-content;
+  max-width: none;
+  font-size: clamp(56px, 9vw, 120px);
+}
+
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .default-content-wrapper picture img {
+  width: min(100%, 760px);
+  height: var(--plan-illustration-height);
+  object-fit: contain;
+}
+
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .default-content-wrapper h2 {
+  color: var(--text-color);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .section.blue-gradient.centered:has(> .cards-plan-wrapper)
+    :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
+    animation: cards-plan-background-scroll 16s linear infinite;
+  }
+}
+
+@keyframes cards-plan-background-scroll {
+  from {
+    transform: translateX(100vw);
+  }
+
+  to {
+    transform: translateX(-100%);
   }
 }

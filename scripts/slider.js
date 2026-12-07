@@ -9,9 +9,10 @@ let sliderCount = 0;
  * @param {Element} track the scrollable list element
  * @param {Object} [opts]
  * @param {string} [opts.label] accessible label for the slider region
+ * @param {boolean} [opts.dots] use page buttons instead of arrows and a progress bar
  * @returns {Element} the controls element
  */
-export default function initSlider(block, track, { label = 'Slider' } = {}) {
+export default function initSlider(block, track, { label = 'Slider', dots = false } = {}) {
   track.classList.add('slider-track');
   track.setAttribute('tabindex', '0');
   track.setAttribute('aria-label', label);
@@ -33,6 +34,9 @@ export default function initSlider(block, track, { label = 'Slider' } = {}) {
   const bar = controls.querySelector('.slider-progress-bar');
   prev.setAttribute('aria-controls', track.id);
   next.setAttribute('aria-controls', track.id);
+  const pagination = document.createElement('div');
+  pagination.className = 'slider-pagination';
+  if (dots) controls.replaceChildren(pagination);
 
   const step = () => {
     const item = track.firstElementChild;
@@ -49,6 +53,39 @@ export default function initSlider(block, track, { label = 'Slider' } = {}) {
     block.dataset.overflow = overflow;
     const size = step();
     const count = track.children.length;
+    if (dots) {
+      const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      const stride = size * Math.max(1, Math.floor((track.clientWidth + gap + 1) / size));
+      const pages = overflow && stride > 0 ? Math.ceil(max / stride) + 1 : 1;
+      if (pagination.children.length !== pages) {
+        pagination.replaceChildren(...Array.from({ length: pages }, (_, index) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.setAttribute('aria-label', `Page ${index + 1} of ${pages}`);
+          button.setAttribute('aria-controls', track.id);
+          return button;
+        }));
+      }
+      let closest = 0;
+      let distance = Infinity;
+      [...pagination.children].forEach((button, index) => {
+        const left = index ? Math.min(max, index * stride) : 0;
+        const delta = Math.abs(track.scrollLeft - left);
+        if (delta < distance) {
+          closest = index;
+          distance = delta;
+        }
+        button.onclick = () => track.scrollTo({
+          left,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+        });
+      });
+      [...pagination.children].forEach((button, index) => {
+        if (index === closest) button.setAttribute('aria-current', 'page');
+        else button.removeAttribute('aria-current');
+      });
+      return;
+    }
     const perPage = size > 0 ? Math.max(1, Math.floor((track.clientWidth + 1) / size)) : count;
     const pages = overflow ? Math.max(1, Math.ceil(count / Math.max(perPage, 1))) : 1;
     let page = pages - 1;

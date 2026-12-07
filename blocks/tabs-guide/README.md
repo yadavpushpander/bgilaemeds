@@ -15,7 +15,9 @@ tabs and a responsive text grid. Add a section heading above the block, then
 add one item per tab (for example, **What's Covered** and **What's Not Covered?**).
 In each item's **Content** field, use a bulleted list with one entry per coverage
 item. Start each entry with its title in bold, followed by a line break and its
-description. Leave the optional heading and image fields empty for this layout.
+description. You can also write each title as a bold paragraph or heading,
+followed by its description in a separate paragraph. Leave the optional heading
+and image fields empty for this layout.
 
 ## Universal Editor fields
 
