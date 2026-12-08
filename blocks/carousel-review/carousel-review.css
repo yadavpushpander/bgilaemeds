@@ -31,9 +31,9 @@
   align-content: start;
   border: 1px solid rgb(0 93 172 / 10%);
   border-radius: var(--radius-m);
-  background: var(--gradient-light-blue), #fff;
+  background: var(--gradient-light-blue), var(--bajaj-color-white);
   box-shadow: rgb(0 0 0 / 14%) 0 30px 90px 0;
-  color: #000;
+  color: var(--bajaj-color-black);
 }
 
 .carousel-review .carousel-review-slide::before {
@@ -55,23 +55,23 @@
   grid-column: 1 / -1;
   grid-row: 1;
   margin: 16px 16px 10px;
-  font-size: 16px;
-  font-weight: 400;
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 18.88px;
   letter-spacing: 0.54px;
-  color: #000;
+  color: var(--bajaj-color-black);
 }
 
 .carousel-review.block .carousel-review-slide p {
   margin: 0;
-  color: #000;
+  color: var(--bajaj-color-black);
 }
 
 .carousel-review.block .carousel-review-slide .carousel-review-quote {
   grid-column: 1 / -1;
   grid-row: 2;
   margin: 0 16px 16px;
-  font-size: 16px;
+  font-size: var(--bajaj-font-size-mobile-body-2);
   line-height: normal;
 }
 
@@ -95,20 +95,20 @@
   grid-area: 3 / 2;
   align-self: end;
   margin: 15px 0 6px;
-  font-size: 14px;
+  font-size: var(--bajaj-font-size-mobile-body-3);
   line-height: 19.6px;
 }
 
 .carousel-review .carousel-review-name strong,
 .carousel-review .carousel-review-name b {
-  font-weight: 400;
+  font-weight: var(--bajaj-font-weight-regular);
 }
 
 .carousel-review.block .carousel-review-slide .carousel-review-city {
   grid-area: 4 / 2;
   align-self: start;
   margin: 0 0 15px;
-  font-size: 14px;
+  font-size: var(--bajaj-font-size-mobile-body-3);
   line-height: 14px;
   color: var(--text-color);
 }
@@ -121,11 +121,11 @@
   gap: 4px;
   margin: 15px 15px 10px 10px;
   padding: 2px 8px;
-  border-radius: 10px;
-  background-color: #0a5;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 500;
+  border-radius: var(--radius-m);
+  background-color: var(--bajaj-color-success-green);
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-mobile-body-4);
+  font-weight: var(--bajaj-font-weight-medium);
   line-height: 13.2px;
 }
 
@@ -141,7 +141,7 @@
   grid-area: 4 / 3;
   place-self: start end;
   margin: 0 15px 15px 10px;
-  font-size: 12px;
+  font-size: var(--bajaj-font-size-mobile-body-4);
   line-height: 8.28px;
   color: var(--text-color);
   white-space: nowrap;
@@ -174,7 +174,7 @@
   display: block;
   height: 100%;
   border-radius: 90px;
-  background-color: #fff;
+  background-color: var(--bajaj-color-white);
   transition: width 0.2s;
 }
 
@@ -213,7 +213,7 @@
   .carousel-review.block .carousel-review-slide h4,
   .carousel-review.block .carousel-review-slide h5,
   .carousel-review.block .carousel-review-slide h6 {
-    font-size: 18px;
+    font-size: var(--bajaj-font-size-desktop-body-2);
     line-height: 21.24px;
   }
 

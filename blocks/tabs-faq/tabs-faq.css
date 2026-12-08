@@ -25,8 +25,8 @@
   background-color: transparent;
   color: var(--text-color);
   font-family: var(--body-font-family);
-  font-size: var(--body-font-size-s);
-  font-weight: 400;
+  font-size: var(--bajaj-font-size-mobile-body-3);
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: normal;
   white-space: nowrap;
   cursor: pointer;
@@ -41,7 +41,7 @@
 .tabs-faq .tabs-faq-tab[aria-selected='true'] {
   background-color: var(--brand-primary);
   color: var(--background-color);
-  font-weight: 500;
+  font-weight: var(--bajaj-font-weight-medium);
   cursor: default;
 }
 
@@ -64,10 +64,10 @@
   position: relative;
   display: block;
   padding-right: 46px;
-  color: #131313;
+  color: var(--bajaj-color-text-strong);
   font-family: var(--body-font-family);
-  font-size: var(--body-font-size-m);
-  font-weight: 400;
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 19px;
   cursor: pointer;
   list-style: none;
@@ -100,24 +100,24 @@
   margin-top: 16px;
   padding: 0;
   color: var(--text-color);
-  font-size: var(--body-font-size-s);
+  font-size: var(--bajaj-font-size-mobile-body-3);
   line-height: 19px;
 }
 
 .tabs-faq .tabs-faq-answer p {
   margin: 0;
   color: var(--text-color);
-  font-size: var(--body-font-size-s);
+  font-size: var(--bajaj-font-size-mobile-body-3);
   line-height: 19px;
 }
 
 .tabs-faq .tabs-faq-answer a:any-link {
-  color: #00e;
-  font-weight: 400;
+  color: var(--bajaj-color-link-default);
+  font-weight: var(--bajaj-font-weight-regular);
   text-decoration: none;
 }
 
-@media (width >= 900px) {
+@media (width > 760px) {
   .tabs-faq .tabs-faq-list {
     gap: 29px;
     margin-bottom: 32px;
@@ -125,11 +125,7 @@
 
   .tabs-faq .tabs-faq-tab {
     padding: 11.5px 18.5px;
-    font-size: 18px;
-  }
-
-  .tabs-faq .tabs-faq-tab[aria-selected='true'] {
-    font-weight: 600;
+    font-size: var(--bajaj-font-size-desktop-body-2);
   }
 
   .tabs-faq .tabs-faq-item {
@@ -137,13 +133,38 @@
   }
 
   .tabs-faq .tabs-faq-question {
-    font-size: 20px;
+    font-size: var(--bajaj-font-size-desktop-heading-6);
     line-height: 23px;
   }
 
   .tabs-faq .tabs-faq-answer,
   .tabs-faq .tabs-faq-answer p {
-    font-size: var(--body-font-size-m);
-    line-height: 20px;
+    font-size: var(--bajaj-font-size-desktop-body-3);
+    line-height: var(--bajaj-line-height-desktop-body-3);
+  }
+
+  .tabs-faq .tabs-faq-tab[aria-selected='true'] {
+    font-weight: var(--bajaj-font-weight-semibold);
+  }
+}
+
+@media (width > 1600px) {
+  .tabs-faq .tabs-faq-question {
+    font-size: var(--bajaj-font-size-desktop-heading-4);
+    line-height: var(--bajaj-line-height-desktop-heading-6);
+  }
+
+  .tabs-faq .tabs-faq-answer,
+  .tabs-faq .tabs-faq-answer p {
+    font-size: var(--bajaj-font-size-desktop-body-1);
+    line-height: 26px;
+  }
+
+  .tabs-faq .tabs-faq-tab {
+    font-size: var(--bajaj-font-size-desktop-body-1);
+  }
+
+  .tabs-faq .tabs-faq-tab[aria-selected='true'] {
+    font-weight: var(--bajaj-font-weight-bold);
   }
 }

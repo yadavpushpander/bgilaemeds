@@ -21,7 +21,7 @@
   width: 100%;
   padding: 32px 16px;
   border-radius: 14px;
-  background-color: #fff;
+  background-color: var(--bajaj-color-white);
 }
 
 .cards-big-number .cards-big-number-card-image {
@@ -49,7 +49,7 @@
 }
 
 .cards-big-number .cards-big-number-card-body strong {
-  font-weight: 700;
+  font-weight: var(--bajaj-font-weight-bold);
 }
 
 .cards-big-number .cards-big-number-number,
@@ -59,7 +59,7 @@
   margin: 0;
   color: var(--brand-primary);
   font-size: 50px;
-  font-weight: 700;
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: normal;
   text-align: center;
 }
@@ -77,12 +77,12 @@
   margin: 32px auto 0;
   padding: 8px 12px;
   border: 1px solid var(--brand-primary);
-  border-radius: 8px;
-  background-color: #fff;
+  border-radius: var(--radius-s);
+  background-color: var(--bajaj-color-white);
   color: var(--brand-primary);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
-  font-weight: 700;
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 16px;
   text-align: start;
   cursor: pointer;

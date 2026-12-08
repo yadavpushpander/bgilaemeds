@@ -32,8 +32,8 @@
   margin: 0;
   padding: 12px;
   border: 1px solid rgb(0 93 172 / 10%);
-  border-radius: 10px;
-  background: var(--gradient-light-blue), #fff;
+  border-radius: var(--radius-m);
+  background: var(--gradient-light-blue), var(--bajaj-color-white);
   box-shadow: 5px 10px 10px 0 rgb(0 0 0 / 10%);
   text-align: center;
   scroll-snap-align: start;
@@ -63,7 +63,7 @@
 
 .cards-icon-link .cards-icon-link-card-body p {
   margin: 0.8px 0 0;
-  font-size: 14px;
+  font-size: var(--bajaj-font-size-mobile-body-3);
   line-height: 18.2px;
   color: var(--text-color);
 }
@@ -71,7 +71,7 @@
 .cards-icon-link .cards-icon-link-link:any-link,
 .cards-icon-link .cards-icon-link-link:hover {
   color: var(--text-color);
-  font-weight: 400;
+  font-weight: var(--bajaj-font-weight-regular);
   text-decoration: none;
 }
 
@@ -132,7 +132,7 @@
   }
 
   .cards-icon-link .cards-icon-link-card-body p {
-    font-size: 18px;
+    font-size: var(--bajaj-font-size-mobile-body-1);
     line-height: 23.4px;
   }
 }

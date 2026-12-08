@@ -6,7 +6,7 @@
 /* source: 36px (mobile) from heading row to cards; 16px comes from the section's div + div margin */
 .cards-product {
   padding: 20px 0 30px;
-  color: rgb(0 0 0);
+  color: var(--bajaj-color-black);
 }
 
 /* track: bleeds to the viewport's right edge on mobile like the source .slick-list */
@@ -35,7 +35,7 @@
   padding: 10px 8px 0;
   border: 1px solid rgb(0 93 172 / 10%);
   border-radius: var(--radius-m);
-  background-color: rgb(255 255 255);
+  background-color: var(--bajaj-color-white);
   box-shadow: 5px 10px 10px 0 rgb(0 0 0 / 10%);
   scroll-snap-align: start;
   transition: transform 0.3s ease;
@@ -77,11 +77,11 @@
 .cards-product .cards-product-card-body h3 {
   margin: 0;
   font-family: var(--body-font-family);
-  font-size: 16px;
-  font-weight: 400;
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 18.88px;
   letter-spacing: normal;
-  color: rgb(0 0 0);
+  color: var(--bajaj-color-black);
 }
 
 /* bullet list: fixed 120px height, clipped like the source */
@@ -113,8 +113,8 @@
   border-radius: var(--radius-s);
   background-color: transparent;
   color: var(--dark-color);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: var(--bajaj-font-size-mobile-body-3);
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 14px;
   letter-spacing: -0.54px;
   text-align: center;
@@ -124,7 +124,7 @@
 .cards-product .cards-product-card-body p a:any-link:hover,
 .cards-product .cards-product-card-body p a:any-link:focus-visible {
   border-color: var(--dark-color);
-  background-color: rgb(255 255 255);
+  background-color: var(--bajaj-color-white);
   color: var(--dark-color);
 }
 
@@ -166,7 +166,7 @@
   padding: 0;
   border: 1px solid rgb(0 93 172 / 10%);
   border-radius: 50%;
-  background-color: rgb(255 255 255);
+  background-color: var(--bajaj-color-white);
   color: var(--brand-primary);
   cursor: pointer;
 }
@@ -218,7 +218,7 @@
   }
 
   .cards-product .cards-product-card-body h3 {
-    font-size: 18px;
+    font-size: var(--bajaj-font-size-desktop-body-2);
     line-height: 21.24px;
   }
 
@@ -242,7 +242,7 @@
 }
 
 main > .section:has(.cards-product.product-card-carousel) {
-  background: var(--gradient-light-blue), #fff;
+  background: var(--gradient-light-blue), var(--bajaj-color-white);
 }
 
 .cards-product.product-card-carousel {
@@ -279,7 +279,7 @@ main > .section:has(.cards-product.product-card-carousel) {
 }
 
 .cards-product.product-card-carousel .cards-product-card-body h3 {
-  font-weight: 400;
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 1.25;
 }
 
@@ -313,10 +313,10 @@ main > .section:has(.cards-product.product-card-carousel) {
   min-height: 44px;
   border: 1px solid var(--brand-primary);
   border-radius: 6px;
-  background-color: #fff;
+  background-color: var(--bajaj-color-white);
   color: var(--brand-primary);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--bajaj-font-size-mobile-body-3);
+  font-weight: var(--bajaj-font-weight-medium);
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
@@ -327,13 +327,13 @@ main > .section:has(.cards-product.product-card-carousel) {
 
 .cards-product.product-card-carousel .cards-product-card-actions > a:first-child:any-link {
   background-color: var(--brand-primary);
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
 
 .cards-product.product-card-carousel .cards-product-card-actions a:is(:hover, :focus-visible) {
   border-color: var(--brand-primary-hover);
   background-color: var(--brand-primary-hover);
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
 
 .cards-product.product-card-carousel .slider-controls {
@@ -348,7 +348,26 @@ main > .section:has(.cards-product.product-card-carousel) {
 .cards-product.product-card-carousel .slider-controls button {
   display: block;
   background-color: var(--brand-primary);
-  color: #fff;
+  color: var(--bajaj-color-white);
+}
+
+@media (width < 600px) {
+  main > .section:has(.cards-product.product-card-carousel) > .cards-product-wrapper {
+    padding-inline: 18px;
+  }
+
+  .cards-product.product-card-carousel {
+    padding-inline: clamp(46px, 14vw, 72px);
+  }
+
+  .cards-product.product-card-carousel .slider-track {
+    padding-block: 0;
+  }
+
+  .cards-product.product-card-carousel .slider-track > li {
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
 @media (width >= 600px) {
@@ -365,7 +384,9 @@ main > .section:has(.cards-product.product-card-carousel) {
   .cards-product.product-card-carousel .slider-track > li {
     flex-basis: calc((100% - 40px) / 3);
   }
+}
 
+@media (width < 600px), (width >= 900px) {
   .cards-product.product-card-carousel .slider-controls {
     position: absolute;
     inset: 50% 0 auto;

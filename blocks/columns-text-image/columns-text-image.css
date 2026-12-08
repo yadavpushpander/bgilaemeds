@@ -19,14 +19,14 @@
 .columns-text-image .columns-text-image-text-col p {
   margin: 0;
   font-size: var(--body-font-size-s);
-  font-weight: 400;
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 1.6;
   color: var(--text-color);
 }
 
 .columns-text-image .columns-text-image-text-col strong,
 .columns-text-image .columns-text-image-text-col b {
-  font-weight: 700;
+  font-weight: var(--bajaj-font-weight-bold);
 }
 
 .columns-text-image .columns-text-image-img-col {

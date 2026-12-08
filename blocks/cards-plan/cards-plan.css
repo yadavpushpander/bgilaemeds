@@ -30,7 +30,7 @@
   padding: 32px 18px 26px;
   border: 1px solid rgb(0 93 172 / 10%);
   border-radius: var(--radius-m);
-  background: linear-gradient(rgb(0 93 172 / 0%) 0, rgb(0 93 172 / 20%) 100%), #fff;
+  background: var(--bajaj-gradient-blue-fade), var(--bajaj-color-white);
   box-shadow: 0 10px 30px 0 rgb(0 0 0 / 14%);
   scroll-snap-align: start;
 }
@@ -61,8 +61,8 @@
   margin: 10px 0 0 60px;
   padding-left: 10px;
   color: var(--text-color);
-  font-size: 18px;
-  font-weight: 500;
+  font-size: var(--bajaj-font-size-mobile-body-1);
+  font-weight: var(--bajaj-font-weight-medium);
   line-height: 20px;
 }
 
@@ -77,9 +77,9 @@
   padding: 5px 10px;
   border-radius: 0 10px;
   background-color: rgb(255 104 167);
-  color: #fff;
-  font-size: 16px;
-  font-weight: 400;
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 12px;
   letter-spacing: 0.1px;
 }
@@ -102,7 +102,7 @@
   display: flex;
   margin-top: 15px;
   color: var(--text-color);
-  font-size: 14px;
+  font-size: var(--bajaj-font-size-mobile-body-3);
   line-height: 18.2px;
 }
 
@@ -126,8 +126,8 @@ main .cards-plan .cards-plan-card-body a:any-link {
   border-radius: var(--radius-s);
   background: none;
   color: var(--text-color);
-  font-size: 14px;
-  font-weight: 500;
+  font-size: var(--bajaj-font-size-mobile-body-3);
+  font-weight: var(--bajaj-font-weight-medium);
   line-height: 14px;
   letter-spacing: -0.54px;
   text-align: center;
@@ -166,7 +166,7 @@ main .cards-plan .cards-plan-card-body a:any-link {
 }
 
 .cards-plan .slider-pagination button[aria-current='page']::after {
-  background: #fff;
+  background: var(--bajaj-color-white);
 }
 
 @media (width >= 600px) {
@@ -185,13 +185,13 @@ main .cards-plan .cards-plan-card-body a:any-link {
   }
 
   .cards-plan .cards-plan-card-body h3 {
-    font-size: 24px;
+    font-size: var(--bajaj-font-size-desktop-heading-4);
     line-height: 30px;
   }
 
   .cards-plan .cards-plan-features li {
     margin-top: 28px;
-    font-size: 18px;
+    font-size: var(--bajaj-font-size-desktop-body-2);
     line-height: 19.98px;
   }
 
@@ -206,6 +206,7 @@ main .cards-plan .cards-plan-card-body a:any-link {
 
 main .section.blue-gradient.centered > .cards-plan-wrapper {
   max-width: none;
+  padding-inline: min(var(--content-gutter), 32px);
 }
 
 .cards-plan .cards-plan-card-body {
@@ -254,13 +255,13 @@ main .section.blue-gradient.centered > .cards-plan-wrapper {
   }
 
   .cards-plan .cards-plan-card-header h3 {
-    font-size: 20px;
+    font-size: var(--bajaj-font-size-desktop-body-1);
     line-height: 1.2;
   }
 
   .cards-plan .cards-plan-features li {
     margin-top: 22px;
-    font-size: 16px;
+    font-size: var(--bajaj-font-size-desktop-body-3);
     line-height: 1.35;
   }
 }
@@ -271,7 +272,7 @@ main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
   position: relative;
   isolation: isolate;
   box-sizing: border-box;
-  width: min(1420px, calc(100% - 2 * var(--content-gutter)));
+  width: min(1420px, calc(100% - 2 * min(var(--content-gutter), 32px)));
   margin: 20px auto 0;
   padding-top: 16px;
   border-radius: 20px;
@@ -303,7 +304,7 @@ main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .default-content
 
 main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .default-content-wrapper h2 {
   color: var(--text-color);
-  font-weight: 500;
+  font-weight: var(--bajaj-font-weight-medium);
   letter-spacing: 0.1em;
 }
 

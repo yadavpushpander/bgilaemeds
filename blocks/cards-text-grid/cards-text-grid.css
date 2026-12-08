@@ -1,7 +1,7 @@
 /* Block: cards-text-grid -- values from source computed styles
    (.inclusionExclusion .only-one-inclusion .incExcTabCon) */
 .cards-text-grid {
-  color: rgb(0 0 0);
+  color: var(--bajaj-color-black);
   padding: 0 0 30px;
   margin: 0 0 20px;
   border-bottom: 2px solid rgb(217 217 217);
@@ -40,16 +40,16 @@
 .cards-text-grid .cards-text-grid-card-body h3 {
   margin: 0 0 10px;
   font-family: var(--heading-font-family);
-  font-size: 18px;
-  font-weight: 700;
+  font-size: var(--bajaj-font-size-mobile-body-1);
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: normal;
-  color: rgb(0 0 0);
+  color: var(--bajaj-color-black);
 }
 
 .cards-text-grid .cards-text-grid-card-body p {
   margin: 0;
   font-family: var(--body-font-family);
-  font-size: 14px;
+  font-size: var(--bajaj-font-size-mobile-body-3);
   line-height: 21px;
   color: rgb(19 22 25 / 69%);
 }
@@ -60,7 +60,7 @@
   }
 
   .cards-text-grid .cards-text-grid-card-body p {
-    font-size: 18px;
+    font-size: var(--bajaj-font-size-desktop-body-2);
     line-height: 27px;
   }
 }

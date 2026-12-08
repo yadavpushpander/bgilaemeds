@@ -22,10 +22,10 @@
   border: 1px solid transparent;
   border-radius: 90px;
   background-color: rgb(205 205 205 / 27%);
-  color: #fff;
+  color: var(--bajaj-color-white);
   font-family: var(--body-font-family);
   font-size: var(--body-font-size-s);
-  font-weight: 400;
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: normal;
   white-space: nowrap;
   cursor: pointer;
@@ -124,7 +124,7 @@
   height: 0;
   border-style: solid;
   border-width: 11px 0 11px 18px;
-  border-color: transparent transparent transparent #fff;
+  border-color: transparent transparent transparent var(--bajaj-color-white);
   transform: translate(-40%, -50%);
   pointer-events: none;
 }
@@ -137,9 +137,9 @@
   display: -webkit-box;
   margin: 0;
   overflow: hidden;
-  color: #fff;
+  color: var(--bajaj-color-white);
   font-size: var(--body-font-size-s);
-  font-weight: 400;
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 135%;
   text-align: center;
   text-overflow: ellipsis;
@@ -181,7 +181,7 @@
   display: block;
   height: 100%;
   border-radius: 90px;
-  background-color: #fff;
+  background-color: var(--bajaj-color-white);
   transition: width 0.3s ease-in;
 }
 
