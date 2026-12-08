@@ -351,6 +351,25 @@ main > .section:has(.cards-product.product-card-carousel) {
   color: var(--bajaj-color-white);
 }
 
+@media (width < 600px) {
+  main > .section:has(.cards-product.product-card-carousel) > .cards-product-wrapper {
+    padding-inline: 18px;
+  }
+
+  .cards-product.product-card-carousel {
+    padding-inline: clamp(46px, 14vw, 72px);
+  }
+
+  .cards-product.product-card-carousel .slider-track {
+    padding-block: 0;
+  }
+
+  .cards-product.product-card-carousel .slider-track > li {
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
 @media (width >= 600px) {
   .cards-product.product-card-carousel .slider-track > li {
     flex-basis: calc((100% - 20px) / 2);
@@ -365,7 +384,9 @@ main > .section:has(.cards-product.product-card-carousel) {
   .cards-product.product-card-carousel .slider-track > li {
     flex-basis: calc((100% - 40px) / 3);
   }
+}
 
+@media (width < 600px), (width >= 900px) {
   .cards-product.product-card-carousel .slider-controls {
     position: absolute;
     inset: 50% 0 auto;

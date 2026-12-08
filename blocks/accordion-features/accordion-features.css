@@ -45,14 +45,7 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
 
 .accordion-features .accordion-features-intro p {
   margin: 0;
-  color: var(--text-color);
-  font-size: var(--body-font-size-m);
   line-height: normal;
-}
-
-.accordion-features .accordion-features-intro p:has(strong) {
-  margin: 0 0 17px;
-  font-size: var(--bajaj-font-size-mobile-heading-3);
 }
 
 .accordion-features .accordion-features-intro strong {
@@ -97,15 +90,21 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
   transform: translateY(-25%) rotate(-45deg);
 }
 
-.accordion-features .accordion-features-item-title {
+.accordion-features .accordion-features-item-title,
+.accordion-features .accordion-features-intro > div > p:first-child {
   color: var(--text-color);
   font-size: var(--bajaj-font-size-mobile-heading-3);
   font-weight: var(--bajaj-font-weight-regular);
 }
 
-.accordion-features .accordion-features-item-subtitle {
+.accordion-features .accordion-features-item-subtitle,
+.accordion-features .accordion-features-intro > div > p:not(:first-child) {
   color: var(--text-color);
   font-size: var(--body-font-size-s);
+}
+
+.accordion-features .accordion-features-intro > div > p:first-child + p {
+  margin-top: 10px;
 }
 
 /* expanded content */
@@ -165,20 +164,13 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
     font-size: var(--body-font-size-m);
   }
 
-  .accordion-features .accordion-features-intro p {
-    font-size: var(--bajaj-font-size-desktop-body-1);
-  }
-
-  .accordion-features .accordion-features-intro p:has(strong) {
-    margin: 0 0 12px;
+  .accordion-features .accordion-features-item-title,
+  .accordion-features .accordion-features-intro > div > p:first-child {
     font-size: 28px;
   }
 
-  .accordion-features .accordion-features-item-title {
-    font-size: 28px;
-  }
-
-  .accordion-features .accordion-features-item-subtitle {
+  .accordion-features .accordion-features-item-subtitle,
+  .accordion-features .accordion-features-intro > div > p:not(:first-child) {
     font-size: var(--bajaj-font-size-desktop-body-1);
   }
 

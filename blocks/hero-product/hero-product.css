@@ -94,6 +94,53 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
   }
 }
 
+@media (width < 900px) {
+  main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-features-wrapper) {
+    position: relative;
+    isolation: isolate;
+    padding-top: 56px;
+  }
+
+  main .section.blue-gradient.split > .hero-product-background {
+    --hero-product-motion-start: -100%;
+    --hero-product-motion-end: 100vw;
+
+    position: absolute;
+    top: 166px;
+    left: 0;
+    width: max-content;
+    padding-inline: 0;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  main .section.blue-gradient.split > .hero-product-background > p:first-child,
+  main .section.blue-gradient.split > .hero-product-background > .prosemirror-editor:first-child p {
+    margin: 0;
+    font-size: 36px;
+  }
+
+  main .section.blue-gradient.split > .hero-product-wrapper:has(+ .accordion-features-wrapper) {
+    position: relative;
+    margin-top: 0;
+  }
+
+  .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product h1 {
+    text-align: center;
+  }
+
+  .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product-image {
+    max-width: 400px;
+    align-self: center;
+    padding: 16px 35px 0;
+  }
+
+  main .section.blue-gradient.split > .hero-product-wrapper + .accordion-features-wrapper {
+    margin-top: 12px;
+    padding-inline: 10px;
+  }
+}
+
 @media (width >= 900px) {
   .hero-product .hero-product-image {
     padding: 50px 0 0;
