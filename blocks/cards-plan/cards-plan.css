@@ -20,6 +20,37 @@
   display: none;
 }
 
+.cards-plan .cards-plan-wishlist {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  margin-inline-start: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #a5a5a5;
+  cursor: pointer;
+}
+
+.cards-plan .cards-plan-wishlist svg {
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.cards-plan .cards-plan-wishlist[aria-pressed='true'] svg {
+  color: #8c0c0c;
+  fill: currentcolor;
+}
+
+.cards-plan .cards-plan-wishlist-status:empty {
+  display: none;
+}
+
 .cards-plan .slider-track > li {
   position: relative;
   display: flex;
@@ -220,6 +251,7 @@ main .section.blue-gradient.centered > .cards-plan-wrapper {
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   min-height: 44px;
 }
 

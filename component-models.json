@@ -553,6 +553,14 @@
     "id": "hero-product",
     "fields": [
       {
+        "component": "boolean",
+        "name": "key-value",
+        "label": "Render named fields",
+        "valueType": "boolean",
+        "value": true,
+        "hidden": true
+      },
+      {
         "component": "reference",
         "valueType": "string",
         "name": "image",
@@ -570,8 +578,93 @@
         "component": "richtext",
         "name": "text",
         "value": "",
-        "label": "Text",
+        "label": "Hero text (optional Terms & Conditions link)",
         "valueType": "string"
+      },
+      {
+        "component": "aem-content",
+        "name": "quoteLink",
+        "label": "Get Quote link (leave blank to show the form)",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "quoteLinkText",
+        "label": "Get Quote button label",
+        "valueType": "string",
+        "value": "Get Quote"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-redirect-url",
+        "label": "Quote form redirect URL"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-name-label",
+        "label": "Quote form name label"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-name-placeholder",
+        "label": "Quote form name placeholder"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-mobile-label",
+        "label": "Quote form mobile label"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-mobile-placeholder",
+        "label": "Quote form mobile placeholder"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-pincode-label",
+        "label": "Quote form PIN code label"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-pincode-placeholder",
+        "label": "Quote form PIN code placeholder"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-consent-label",
+        "label": "Quote form consent label"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-terms-label",
+        "label": "Quote form terms link label"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-submit-label",
+        "label": "Quote form submit button label"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-success-message",
+        "label": "Quote form success message"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "quote-error-message",
+        "label": "Quote form error message"
       }
     ]
   },
@@ -812,6 +905,38 @@
             "value": "coverage-grid"
           }
         ]
+      },
+      {
+        "component": "boolean",
+        "name": "key-value",
+        "label": "Render named fields",
+        "valueType": "boolean",
+        "value": true,
+        "hidden": true
+      },
+      {
+        "component": "text",
+        "name": "consent-heading",
+        "label": "Consent popup heading",
+        "valueType": "string"
+      },
+      {
+        "component": "text-area",
+        "name": "consent-message",
+        "label": "Consent popup message",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "consent-accept-label",
+        "label": "Accept and load button label",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "consent-settings-label",
+        "label": "Cookie settings button label",
+        "valueType": "string"
       }
     ]
   },
@@ -870,6 +995,13 @@
         "value": "",
         "label": "Content",
         "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "videoLink",
+        "label": "Video Link",
+        "description": "Optional YouTube URL or direct MP4/WebM URL for the Image poster."
       }
     ]
   },
@@ -903,6 +1035,43 @@
         "name": "text",
         "value": "",
         "label": "Label"
+      }
+    ]
+  },
+  {
+    "id": "tabs-video",
+    "fields": [
+      {
+        "component": "boolean",
+        "name": "key-value",
+        "label": "Render named fields",
+        "valueType": "boolean",
+        "value": true,
+        "hidden": true
+      },
+      {
+        "component": "text",
+        "name": "consent-heading",
+        "label": "Consent popup heading",
+        "valueType": "string"
+      },
+      {
+        "component": "text-area",
+        "name": "consent-message",
+        "label": "Consent popup message",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "consent-accept-label",
+        "label": "Accept and load button label",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "consent-settings-label",
+        "label": "Cookie settings button label",
+        "valueType": "string"
       }
     ]
   },

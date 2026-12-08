@@ -1,6 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
+import { bindVideo, readVideoConsentCopy } from '../../scripts/video-player.js';
 
 let blockCount = 0;
 
@@ -90,6 +91,7 @@ export default async function decorate(block) {
 
   const panels = [];
   const byLabel = new Map();
+  const consentCopy = readVideoConsentCopy(block);
   let lastLabel = null;
 
   const panelFor = (labelText, labelCell) => {
@@ -165,6 +167,7 @@ export default async function decorate(block) {
   });
 
   block.replaceChildren(tablist, ...panels);
+  block.querySelectorAll('.tabs-video-item-link').forEach((link) => bindVideo(link, block, consentCopy));
 
   block.querySelectorAll('picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);

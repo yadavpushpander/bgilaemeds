@@ -387,6 +387,51 @@ header .nav-search-close::after {
   transform: rotate(-45deg);
 }
 
+header .nav-search-submit,
+header .nav-search-results button,
+header .nav-popup-wishlist button {
+  color: var(--brand-primary);
+  text-decoration: underline;
+}
+
+header .nav-search-results,
+header .nav-popup-wishlist {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+header .nav-search-results li,
+header .nav-popup-wishlist li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgb(0 93 172 / 12%);
+}
+
+header .nav-search-results li p {
+  margin: 4px 0 0;
+  font-size: var(--bajaj-font-size-mobile-body-3);
+}
+
+header .nav-search-results p:empty,
+header .nav-popup-wishlist p:empty {
+  margin: 0;
+}
+
+header .nav-popup-wishlist {
+  padding: 24px;
+}
+
+header .nav-wishlist-title {
+  margin: 0;
+  font-weight: var(--bajaj-font-weight-bold);
+}
+
+header .nav-popup-wishlist li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 /* ===== Menu panel: full screen below the bar on mobile, side drawer on desktop ===== */
 header .nav-drawer-backdrop {
   position: fixed;
@@ -477,7 +522,7 @@ body.nav-drawer-open {
   header .nav-sections {
     position: relative;
     flex-direction: row;
-    gap: 20px;
+    gap: 10px;
     margin-right: auto;
     margin-left: auto;
   }
@@ -493,7 +538,7 @@ body.nav-drawer-open {
     font-size: var(--bajaj-font-size-desktop-body-3);
     line-height: 19px;
     color: var(--bajaj-color-text-primary);
-    font-weight: var(--bajaj-font-weight-regular);
+    font-weight: var(--bajaj-font-weight-semi-bold);
   }
 
   header .nav-drop-trigger::after,
@@ -503,13 +548,14 @@ body.nav-drawer-open {
 
   header .nav-drop-trigger[aria-expanded='true'] {
     color: var(--bajaj-color-black);
+    font-weight: var(--bajaj-font-weight-bold);
   }
 
   header .nav-drop-trigger[aria-expanded='true']::after {
-    transform: rotate(180deg);
+    transform: scaleY(-1);
   }
 
-  header .nav-drop-trigger[aria-expanded='true'] + .nav-panel {
+  header .nav-panel {
     position: absolute;
     top: 57px;
     left: -120px;
@@ -519,6 +565,23 @@ body.nav-drawer-open {
     padding: 10px;
     border-radius: 20px;
     box-shadow: 0 0 40px 0 rgb(0 0 0 / 15%);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    header .nav-panel {
+      clip-path: inset(0 -40px 100%);
+      transition: clip-path 250ms ease, display 250ms allow-discrete;
+    }
+
+    header .nav-drop-trigger[aria-expanded='true'] + .nav-panel {
+      clip-path: inset(-40px);
+    }
+
+    @starting-style {
+      header .nav-drop-trigger[aria-expanded='true'] + .nav-panel {
+        clip-path: inset(0 -40px 100%);
+      }
+    }
   }
 
   header .nav-panel-tabs {
@@ -574,7 +637,7 @@ body.nav-drawer-open {
 
   /* icons */
   header .nav-tools {
-    gap: 20px;
+    gap: 10px;
   }
 
   header .nav-tool-button {
@@ -614,6 +677,10 @@ body.nav-drawer-open {
 
   header .nav-popup-choices {
     width: 400px;
+  }
+
+  header .nav-popup-wishlist {
+    width: 360px;
   }
 
   header .nav-popup-search {

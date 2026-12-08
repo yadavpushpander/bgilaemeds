@@ -1,6 +1,6 @@
 /*
  * Header block
- * Builds the site header from the nav-data sheet (see nav-sheet.js), falling back to
+ * Builds the site header from the nav-data sheet, falling back to
  * the rich-text nav fragment (content/nav.plain.html) when no sheet is published.
  *
  * Fragment contract (top-level sections, in order):
@@ -17,9 +17,164 @@
  */
 
 import normalizeFragmentMarkup from '../../scripts/fragment-markup.js';
-import { fetchNavSheet, sheetToFragment } from './nav-sheet.js';
+import { productUrl } from '../../scripts/wishlist.js';
+import bindSearch from './site-search.js';
+import bindWishlist from './wishlist-panel.js';
 
 const isDesktop = window.matchMedia('(width >= 1200px)');
+
+/*
+ * Header data from a spreadsheet (/nav/nav-data.json) instead of the rich-text nav page.
+ *
+ * One row per item; columns: type, menu, tab, column, group, list, label, link, image, style
+ *   brand         label, link, image                 logo
+ *   menu          label                              top-level dropdown (order = sheet order)
+ *   tab           menu, label                        tab inside a dropdown (optional)
+ *   group         menu, [tab], column, label, [link], [image]   icon-headed group
+ *   link          menu, [tab], column, group, list, label, link, [style=bold]
+ *   tool-link     label, link, image                 header icon that navigates
+ *   tool-popup    label, image                       header icon that opens a popup
+ *   popup-item    menu (= tool-popup label), label, [link], [image]
+ *   drawer-toggle label, image                       icon that opens the side menu
+ *   drawer-group  label                              side menu heading
+ *   drawer-link   group, label, link
+ *   drawer-app    label, link, image                 app store badges
+ *
+ * The rows are turned into the same fragment structure the header block decorates,
+ * so header.js works the same with the sheet or the nav page.
+ */
+
+function sheetElement(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (v !== undefined && v !== null && v !== '') node.setAttribute(k, v);
+  });
+  children.forEach((c) => {
+    if (c === null || c === undefined || c === '') return;
+    node.append(typeof c === 'string' ? document.createTextNode(c) : c);
+  });
+  return node;
+}
+
+function image(src, alt = '') {
+  return src ? sheetElement('img', { src, alt, loading: 'lazy' }) : null;
+}
+
+function linkOrText(label, href, inner) {
+  return href ? sheetElement('a', { href }, inner || label) : (inner || label);
+}
+
+const val = (row, key) => String(row[key] ?? '').trim();
+const ordered = (rows, key) => [...new Set(rows.map((r) => val(r, key)).filter(Boolean))];
+
+function buildGroups(menuRows, tab) {
+  const groups = menuRows.filter((r) => val(r, 'type') === 'group' && val(r, 'tab') === tab);
+  const links = menuRows.filter((r) => val(r, 'type') === 'link' && val(r, 'tab') === tab);
+  const columns = ordered(groups, 'column');
+  return columns.map((col) => sheetElement('ul', {}, ...groups.filter((g) => val(g, 'column') === col).map((g) => {
+    const label = val(g, 'label');
+    const li = sheetElement('li', {}, image(val(g, 'image')), linkOrText(label, val(g, 'link')));
+    const groupLinks = links.filter((l) => val(l, 'column') === col && val(l, 'group') === label);
+    ordered(groupLinks, 'list').forEach((list) => {
+      li.append(sheetElement('ul', {}, ...groupLinks.filter((l) => val(l, 'list') === list).map((l) => {
+        const text = val(l, 'style') === 'bold' ? sheetElement('strong', {}, val(l, 'label')) : val(l, 'label');
+        return sheetElement('li', {}, linkOrText(val(l, 'label'), val(l, 'link'), text));
+      })));
+    });
+    return li;
+  })));
+}
+
+/**
+ * Converts sheet rows into a nav fragment.
+ * @param {object[]} rows sheet rows
+ * @returns {HTMLElement} fragment root with one <div> per section
+ */
+function sheetToFragment(rows) {
+  const root = document.createElement('div');
+  const of = (type) => rows.filter((r) => val(r, 'type') === type);
+
+  // brand
+  const brand = of('brand')[0];
+  root.append(sheetElement('div', {}, sheetElement('p', {}, brand
+    ? linkOrText(val(brand, 'label'), val(brand, 'link') || '/', image(val(brand, 'image'), val(brand, 'label')) || val(brand, 'label'))
+    : '')));
+
+  // dropdown menus
+  of('menu').forEach((m) => {
+    const menu = val(m, 'label');
+    const menuRows = rows.filter((r) => val(r, 'menu') === menu);
+    const section = sheetElement('div', {}, sheetElement('h2', {}, menu));
+    const tabs = menuRows.filter((r) => val(r, 'type') === 'tab').map((t) => val(t, 'label'));
+    if (tabs.length) {
+      section.append(sheetElement('ul', {}, ...tabs.map((tab) => sheetElement('li', {}, sheetElement('a', { href: '#' }, tab), ...buildGroups(menuRows, tab)))));
+    } else {
+      section.append(...buildGroups(menuRows, ''));
+    }
+    root.append(section);
+  });
+
+  // header icons
+  const toolTypes = ['tool-link', 'tool-popup', 'drawer-toggle'];
+  const tools = rows.filter((r) => toolTypes.includes(val(r, 'type')));
+  if (tools.length) {
+    const ul = sheetElement('ul');
+    tools.forEach((t) => {
+      const type = val(t, 'type');
+      const icon = image(val(t, 'image'), val(t, 'label'));
+      if (type === 'tool-link') {
+        ul.append(sheetElement('li', {}, sheetElement('a', { href: val(t, 'link') }, icon)));
+      } else if (type === 'tool-popup') {
+        const items = rows.filter((r) => val(r, 'type') === 'popup-item' && val(r, 'menu') === val(t, 'label'));
+        ul.append(sheetElement('li', {}, icon, sheetElement('ul', {}, ...items.map((i) => {
+          if (val(i, 'link')) return sheetElement('li', {}, sheetElement('a', { href: val(i, 'link') }, val(i, 'label')));
+          if (val(i, 'image')) return sheetElement('li', {}, image(val(i, 'image'), ''));
+          return sheetElement('li', {}, val(i, 'label'));
+        }))));
+      } else {
+        ul.append(sheetElement('li', {}, icon));
+      }
+    });
+    root.append(sheetElement('div', {}, ul));
+  }
+
+  // side menu
+  const drawer = sheetElement('div');
+  of('drawer-group').forEach((g) => {
+    const label = val(g, 'label');
+    drawer.append(sheetElement('h2', {}, label), sheetElement('ul', {}, ...of('drawer-link')
+      .filter((l) => val(l, 'group') === label)
+      .map((l) => sheetElement('li', {}, sheetElement('a', { href: val(l, 'link') }, val(l, 'label'))))));
+  });
+  const apps = of('drawer-app');
+  if (apps.length) {
+    const p = sheetElement('p');
+    apps.forEach((a, i) => {
+      if (i) p.append(' ');
+      p.append(sheetElement('a', { href: val(a, 'link') }, image(val(a, 'image'), val(a, 'label'))));
+    });
+    drawer.append(p);
+  }
+  root.append(drawer);
+  return root;
+}
+
+/**
+ * Fetches the header sheet: /content/nav/nav-data.json locally,
+ * /nav/nav-data.json on Edge Delivery.
+ * @returns {Promise<object[]|null>} rows, or null when no sheet is published
+ */
+async function fetchNavSheet() {
+  const resp = await fetch('/nav/nav-data.json');
+  if (!resp.ok) return null;
+  try {
+    const json = await resp.json();
+    const rows = json.data || json.default?.data || [];
+    return rows.length ? rows : null;
+  } catch (e) {
+    return null;
+  }
+}
 
 async function fetchNav() {
   // metadata-independent: /content first (local preview), then root (DA/EDS)
@@ -162,10 +317,9 @@ function buildMenus(menuSections, state) {
 /* ---------- tools ---------- */
 
 function buildSearchPopup(nested, trigger) {
-  const placeholder = nested.textContent.trim();
+  const placeholder = nested?.textContent.trim() || 'Search the site';
   const form = el('form', 'nav-search-form');
   form.setAttribute('role', 'search');
-  form.action = '/search-results';
   const input = el('input');
   input.type = 'search';
   input.name = 'q';
@@ -178,8 +332,12 @@ function buildSearchPopup(nested, trigger) {
     trigger.setAttribute('aria-expanded', 'false');
     trigger.focus();
   });
-  form.append(input, close);
-  return form;
+  const submit = el('button', 'nav-search-submit', document.createTextNode('Search'));
+  submit.type = 'submit';
+  form.append(input, submit, close);
+  const results = el('div', 'nav-search-results');
+  bindSearch(form, input, results);
+  return el('div', '', form, results);
 }
 
 function buildChoicePopup(nested) {
@@ -217,37 +375,50 @@ function buildTools(section, state, openDrawer) {
   childrenOfType(ul, 'li').forEach((li, i) => {
     const item = el('li', 'nav-tool');
     const directLink = childrenOfType(li, 'a')[0];
-    const img = childrenOfType(li, 'img')[0];
+    const img = childrenOfType(li, 'img')[0] || directLink?.querySelector('img');
     const nested = childrenOfType(li, 'ul')[0];
-    if (directLink) {
+    const label = img?.alt || directLink?.textContent.trim() || '';
+    const isSearch = /search/i.test(`${label} ${img?.src || ''} ${directLink?.getAttribute('href') || ''}`);
+    const isWishlist = /wish[ -]?list|heart/i.test(`${label} ${img?.src || ''} ${directLink?.getAttribute('href') || ''}`);
+    if (!isWishlist && !isSearch && directLink) {
       const icon = directLink.querySelector('img');
       if (icon) directLink.setAttribute('aria-label', icon.alt);
       directLink.classList.add('nav-tool-button');
+      if (/login|log in|profile|account/i.test(label)) directLink.dataset.loginTool = '';
       item.append(directLink);
-    } else if (img) {
-      const btn = el('button', 'nav-tool-button', img);
+    } else if (img || isSearch || isWishlist) {
+      const btn = el('button', 'nav-tool-button', img || document.createTextNode(label));
       btn.type = 'button';
-      btn.setAttribute('aria-label', img.alt);
-      img.alt = '';
+      btn.setAttribute('aria-label', isWishlist ? 'Wishlist' : label);
+      if (/login|log in|profile|account/i.test(label)) btn.dataset.loginTool = '';
+      if (img) img.alt = '';
       item.append(btn);
-      if (nested) {
+      if (nested || isSearch || isWishlist) {
         const popup = el('div', 'nav-popup');
         popup.id = `nav-popup-${i}`;
-        const isSearch = /search/i.test(btn.getAttribute('aria-label'));
-        const liCount = childrenOfType(nested, 'li').length;
-        const plainText = childrenOfType(nested, 'li').every((n) => !n.querySelector('a, img'));
+        const nestedItems = nested ? childrenOfType(nested, 'li') : [];
+        const plainText = nestedItems.every((n) => !n.querySelector('a, img'));
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', popup.id);
+        item.append(popup);
+        if (isWishlist) {
+          popup.classList.add('nav-popup-wishlist');
+          const login = [...(nested?.querySelectorAll('a[href]') || [])]
+            .find((link) => /log\s*in|sign\s*in/i.test(link.textContent));
+          bindWishlist(btn, popup, tools, state, productUrl(login?.getAttribute('href')));
+          tools.append(item);
+          return;
+        }
         if (isSearch) {
           popup.classList.add('nav-popup-search');
           popup.append(buildSearchPopup(nested, btn));
-        } else if (plainText && liCount > 2) {
+        } else if (plainText && nestedItems.length > 2) {
           popup.classList.add('nav-popup-choices');
           popup.append(buildChoicePopup(nested));
         } else {
           popup.classList.add('nav-popup-card');
           popup.append(buildCardPopup(nested));
         }
-        btn.setAttribute('aria-expanded', 'false');
-        btn.setAttribute('aria-controls', popup.id);
         btn.addEventListener('click', (e) => {
           e.stopPropagation();
           const open = btn.getAttribute('aria-expanded') === 'true';
@@ -256,7 +427,6 @@ function buildTools(section, state, openDrawer) {
           if (!open && isSearch) popup.querySelector('input')?.focus();
         });
         popup.addEventListener('click', (e) => e.stopPropagation());
-        item.append(popup);
         if (isSearch) item.classList.add('nav-tool-search');
       } else {
         btn.classList.add('nav-drawer-toggle');

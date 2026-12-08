@@ -9,7 +9,8 @@
             "resourceType": "core/franklin/components/block/v1/block",
             "template": {
               "name": "Hero Product",
-              "model": "hero-product"
+              "model": "hero-product",
+              "key-value": true
             }
           }
         }
@@ -20,6 +21,14 @@
     {
       "id": "hero-product",
       "fields": [
+        {
+          "component": "boolean",
+          "name": "key-value",
+          "label": "Render named fields",
+          "valueType": "boolean",
+          "value": true,
+          "hidden": true
+        },
         {
           "component": "reference",
           "valueType": "string",
@@ -38,8 +47,93 @@
           "component": "richtext",
           "name": "text",
           "value": "",
-          "label": "Text",
+          "label": "Hero text (optional Terms & Conditions link)",
           "valueType": "string"
+        },
+        {
+          "component": "aem-content",
+          "name": "quoteLink",
+          "label": "Get Quote link (leave blank to show the form)",
+          "valueType": "string"
+        },
+        {
+          "component": "text",
+          "name": "quoteLinkText",
+          "label": "Get Quote button label",
+          "valueType": "string",
+          "value": "Get Quote"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-redirect-url",
+          "label": "Quote form redirect URL"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-name-label",
+          "label": "Quote form name label"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-name-placeholder",
+          "label": "Quote form name placeholder"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-mobile-label",
+          "label": "Quote form mobile label"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-mobile-placeholder",
+          "label": "Quote form mobile placeholder"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-pincode-label",
+          "label": "Quote form PIN code label"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-pincode-placeholder",
+          "label": "Quote form PIN code placeholder"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-consent-label",
+          "label": "Quote form consent label"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-terms-label",
+          "label": "Quote form terms link label"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-submit-label",
+          "label": "Quote form submit button label"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-success-message",
+          "label": "Quote form success message"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-error-message",
+          "label": "Quote form error message"
         }
       ]
     }
