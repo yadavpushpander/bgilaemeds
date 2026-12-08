@@ -4,6 +4,8 @@
   --bajaj-color-brand-blue: #005dac;
   --bajaj-color-brand-orange: #f58220;
   --bajaj-color-text-primary: #454545;
+  --bajaj-color-text-strong: #131313;
+  --bajaj-color-link-default: #00e;
   --bajaj-color-black: #000;
   --bajaj-color-white: #fff;
   --bajaj-color-light-blue: #b6d9f2;
@@ -74,6 +76,7 @@
 
   /* Font family */
   --bajaj-font-family-primary: 'Rubik-Regular';
+  --content-gutter: 24px;
 
   /* Header (53px from 1200px up, see below) */
   --nav-height: 63px;
@@ -167,6 +170,76 @@
   --bajaj-layout-frame-1440x1024-height: 1024px;
   --bajaj-layout-frame-1280x832-width: 1280px;
   --bajaj-layout-frame-1280x832-height: 832px;
+
+  /* Shared site color aliases */
+  --background-color: var(--bajaj-color-white);
+  --light-color: var(--bajaj-color-surface-light);
+  --dark-color: var(--bajaj-color-text-primary);
+  --text-color: var(--bajaj-color-text-primary);
+  --heading-color: var(--bajaj-color-text-primary);
+  --link-color: var(--bajaj-color-brand-blue);
+  --link-hover-color: var(--brand-primary-hover);
+  --brand-primary: var(--bajaj-color-brand-blue);
+  --brand-primary-hover: #0473d1;
+  --brand-accent: var(--bajaj-color-brand-orange);
+  --brand-accent-hover: rgb(245 130 32 / 60%);
+  --brand-navy: #003770;
+  --brand-blue: #047fb3;
+  --brand-teal: #4dadb9;
+  --light-cyan-color: #c7f4f5;
+  --border-color: #acacac;
+  --ink-color: #131619;
+
+  /* gradients */
+  --gradient-blue: linear-gradient(225deg, #116ea3, #4dadb9);
+  --gradient-dark-blue: linear-gradient(270deg, #003770, #047fb3, #003770);
+  --gradient-light-blue: linear-gradient(rgb(182 217 242 / 0%) 0%, rgb(182 217 242 / 20%) 100%);
+  --gradient-teal: linear-gradient(#177f96 0%, #8adaec 67%, #0d8da9 100%);
+
+  /* fonts */
+  --body-font-family: var(--bajaj-font-family-primary);
+  --heading-font-family: var(--bajaj-font-family-primary);
+
+  /* body sizes */
+  --body-font-size-m: var(--bajaj-font-size-mobile-body-2);
+  --body-font-size-s: var(--bajaj-font-size-mobile-body-3);
+  --body-font-size-xs: var(--bajaj-font-size-mobile-body-4);
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 32px;
+  --heading-font-size-xl: var(--bajaj-font-size-mobile-heading-2);
+  --heading-font-size-l: var(--bajaj-font-size-mobile-heading-3);
+  --heading-font-size-m: var(--bajaj-font-size-mobile-heading-4);
+  --heading-font-size-s: var(--bajaj-font-size-mobile-heading-5);
+  --heading-font-size-xs: var(--bajaj-font-size-mobile-heading-6);
+
+  /* spacing */
+  --section-padding: 35px;
+  --radius-m: 10px;
+  --radius-s: 8px;
+}
+
+@media (width > 760px) {
+  :root { --content-gutter: 32px; }
+}
+
+@media (width >= 900px) {
+  :root {
+    --heading-font-size-xxl: 40px;
+    --heading-font-size-xl: var(--bajaj-font-size-desktop-heading-4);
+    --heading-font-size-l: var(--bajaj-font-size-desktop-heading-4);
+    --heading-font-size-m: var(--bajaj-font-size-desktop-heading-6);
+    --heading-font-size-s: var(--bajaj-font-size-desktop-body-2);
+    --heading-font-size-xs: var(--bajaj-font-size-desktop-body-3);
+  }
+}
+
+@media (width > 1280px) {
+  :root { --content-gutter: 80px; }
+}
+
+@media (width > 1366px) {
+  :root { --content-gutter: 160px; }
 }
 
 /*
@@ -181,12 +254,12 @@
  * governing permissions and limitations under the License.
  */
 
-/* fallback fonts */
+/* fallback fonts
 @font-face {
   font-family: rubik-fallback;
   size-adjust: 104%;
   src: local('Arial');
-}
+} */
 
 body {
   display: none;
@@ -456,9 +529,8 @@ main > .section {
 }
 
 main > .section > div {
-  max-width: var(--content-max-width);
   margin: 0 auto;
-  padding: 0 var(--content-gutter);
+  padding-inline: var(--content-gutter);
   box-sizing: content-box;
 }
 
@@ -742,8 +814,7 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) > a:hover {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: 40px;
     max-width: none;
-    padding-left: max(var(--content-gutter), calc((100% - var(--content-max-width)) / 2));
-    padding-right: max(var(--content-gutter), calc((100% - var(--content-max-width)) / 2));
+    padding-inline: var(--content-gutter);
   }
 
   main .section.split > div {

@@ -3,7 +3,7 @@
 /* source: 29px from heading row to cards; 16px comes from the section's div + div margin */
 .cards-image {
   padding: 13px 0 20px;
-  color: rgb(0 0 0);
+  color: var(--bajaj-color-black);
 }
 
 /* track (source .slick-list padding 0 15px on mobile, 10px slide gutter) */
@@ -33,7 +33,7 @@
   padding: 16px 12px;
   border: 1px solid rgb(0 93 172 / 10%);
   border-radius: 20px;
-  background-color: rgb(255 255 255);
+  background-color: var(--bajaj-color-white);
   box-shadow: 5px 10px 10px 0 rgb(0 0 0 / 10%);
   scroll-snap-align: start;
 }
@@ -66,11 +66,11 @@
   width: calc(100% - 24px);
   margin: 0 0 8px;
   font-family: var(--body-font-family);
-  font-size: 18px;
-  font-weight: 400;
+  font-size: var(--bajaj-font-size-mobile-body-1);
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 21.24px;
   letter-spacing: normal;
-  color: rgb(0 0 0);
+  color: var(--bajaj-color-black);
 }
 
 .cards-image .cards-image-card-body h3 a:any-link {
@@ -122,7 +122,7 @@
   padding: 0;
   border: 1px solid rgb(0 93 172 / 10%);
   border-radius: 50%;
-  background-color: rgb(255 255 255);
+  background-color: var(--bajaj-color-white);
   color: var(--brand-primary);
   cursor: pointer;
 }

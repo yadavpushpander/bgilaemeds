@@ -25,9 +25,9 @@
 /* title: source .myhealth-section .discover-title (<=760px) */
 .hero-product h1 {
   margin: 0 0 24px;
-  color: #fff;
+  color: var(--bajaj-color-white);
   font-size: 30px;
-  font-weight: 500;
+  font-weight: var(--bajaj-font-weight-medium);
   line-height: 32px;
   text-align: center;
 }
@@ -44,12 +44,12 @@ main .hero-product .hero-product-content a.button:any-link {
   width: 100%;
   margin: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-m);
   background: var(--brand-primary);
   padding: 20px 0;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 700;
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 100%;
   text-align: center;
   text-decoration: none;
@@ -59,7 +59,7 @@ main .hero-product .hero-product-content a.button:any-link {
 main .hero-product .hero-product-content a:hover,
 main .hero-product .hero-product-content a:focus-visible {
   background: var(--brand-primary-hover);
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
 
 .hero-product .hero-product-image img {
@@ -90,7 +90,7 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
 
   main .hero-product .hero-product-content a:any-link,
   main .hero-product .hero-product-content a.button:any-link {
-    font-size: 20px;
+    font-size: var(--bajaj-font-size-mobile-heading-3);
   }
 }
 
@@ -101,7 +101,7 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
 
   .hero-product h1 {
     font-size: 40px;
-    font-weight: 400;
+    font-weight: var(--bajaj-font-weight-regular);
     line-height: 45px;
   }
 

@@ -1,7 +1,7 @@
 /* Key features panel: white rounded card with dashed-divider accordion items */
 .accordion-features {
   border-radius: 25px;
-  background-color: #fff;
+  background-color: var(--bajaj-color-white);
   padding: 30px 24px;
   color: var(--text-color);
   line-height: normal;
@@ -15,12 +15,12 @@ main .accordion-features .accordion-features-cta a:any-link {
   display: block;
   margin: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-m);
   background: var(--brand-primary);
   padding: 20px 12px;
-  color: #fff;
-  font-size: 20px;
-  font-weight: 500;
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-mobile-heading-3);
+  font-weight: var(--bajaj-font-weight-medium);
   line-height: 1;
   text-align: center;
   text-decoration: none;
@@ -52,11 +52,11 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
 
 .accordion-features .accordion-features-intro p:has(strong) {
   margin: 0 0 17px;
-  font-size: 20px;
+  font-size: var(--bajaj-font-size-mobile-heading-3);
 }
 
 .accordion-features .accordion-features-intro strong {
-  font-weight: 400;
+  font-weight: var(--bajaj-font-weight-regular);
 }
 
 /* items */
@@ -99,8 +99,8 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
 
 .accordion-features .accordion-features-item-title {
   color: var(--text-color);
-  font-size: 20px;
-  font-weight: 400;
+  font-size: var(--bajaj-font-size-mobile-heading-3);
+  font-weight: var(--bajaj-font-weight-regular);
 }
 
 .accordion-features .accordion-features-item-subtitle {
@@ -145,9 +145,9 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
 .accordion-features .accordion-features-item-body li strong {
   display: block;
   margin: 0 0 10px -2px;
-  color: #000;
+  color: var(--bajaj-color-black);
   font-size: var(--body-font-size-s);
-  font-weight: 700;
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 22px;
 }
 
@@ -166,7 +166,7 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
   }
 
   .accordion-features .accordion-features-intro p {
-    font-size: 20px;
+    font-size: var(--bajaj-font-size-desktop-body-1);
   }
 
   .accordion-features .accordion-features-intro p:has(strong) {
@@ -179,10 +179,10 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
   }
 
   .accordion-features .accordion-features-item-subtitle {
-    font-size: 20px;
+    font-size: var(--bajaj-font-size-desktop-body-1);
   }
 
   .accordion-features .accordion-features-item-body li strong {
-    font-size: 18px;
+    font-size: var(--bajaj-font-size-desktop-body-2);
   }
 }

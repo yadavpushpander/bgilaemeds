@@ -30,7 +30,7 @@
   background-color: var(--background-color);
   background-image: var(--gradient-light-blue);
   box-shadow: 5px 10px 10px 0 rgb(0 0 0 / 10%);
-  color: #000;
+  color: var(--bajaj-color-black);
 }
 
 /* accent bar: absolutely positioned on the card's left edge */
@@ -58,15 +58,15 @@
 .cards-accent .cards-accent-card-body h3 {
   margin: 10px 0 12px;
   font-family: var(--heading-font-family);
-  font-size: 20px;
-  font-weight: 400;
+  font-size: var(--bajaj-font-size-mobile-heading-3);
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: normal;
-  color: #000;
+  color: var(--bajaj-color-black);
 }
 
 .cards-accent .cards-accent-card-body p {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--bajaj-font-size-mobile-body-2);
   line-height: 25.6px;
   color: var(--text-color);
 }
@@ -94,7 +94,7 @@
 
 .cards-accent .cards-accent-dots button.active {
   width: 20px;
-  border-radius: 10px;
+  border-radius: var(--radius-m);
   background-color: var(--brand-primary);
 }
 

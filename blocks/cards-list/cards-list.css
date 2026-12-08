@@ -22,19 +22,19 @@
   margin: 0;
   padding: 25px 30px;
   border-radius: 16px;
-  background-color: #fff;
+  background-color: var(--bajaj-color-white);
   box-shadow: 0 4px 15px 0 rgb(0 0 0 / 10%);
-  color: #000;
+  color: var(--bajaj-color-black);
   font-family: var(--body-font-family);
   scroll-snap-align: start;
 }
 
 .cards-list .cards-list-title {
   margin: 0 0 20px;
-  color: #000;
+  color: var(--bajaj-color-black);
   font-family: var(--body-font-family);
-  font-size: 20px;
-  font-weight: 400;
+  font-size: var(--bajaj-font-size-mobile-heading-3);
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: normal;
   text-transform: none;
 }
@@ -86,7 +86,7 @@
   border-radius: 50%;
   background-color: var(--cards-list-accent, #82b5e0);
   font-size: 13px;
-  font-weight: 700;
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 20.8px;
 }
 
@@ -106,11 +106,11 @@
 }
 
 .cards-list .cards-list-body :is(strong, b) {
-  font-weight: 700;
+  font-weight: var(--bajaj-font-weight-bold);
 }
 
 .cards-list .cards-list-body a:any-link {
-  color: #00e;
+  color: var(--bajaj-color-link-default);
   text-decoration: none;
 }
 
