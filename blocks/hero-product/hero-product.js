@@ -1,12 +1,126 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
+import submitQuote, { quoteFields } from './mock-quote-api.js';
+
+function buildQuoteRedirect(configuredUrl, payload) {
+  const url = new URL(configuredUrl, window.location.href);
+  if (!['https:', 'http:'].includes(url.protocol)) throw new Error('Invalid quote redirect URL');
+
+  // Temporary query parameter and JSON format until the Angular contract is available.
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  url.searchParams.set('data', btoa(String.fromCharCode(...bytes)));
+  return url.href;
+}
+
+function buildQuoteForm(termsLink, settings) {
+  const copy = (key, fallback) => settings.get(`quote-${key}`) || fallback;
+  const form = document.createElement('form');
+  form.className = 'hero-product-quote-form';
+  form.setAttribute('aria-label', 'Get Quote');
+  form.innerHTML = `
+    <label>
+      <span></span>
+      <input name="name" autocomplete="name" maxlength="80" required>
+    </label>
+    <label>
+      <span></span>
+      <input name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national"
+        maxlength="10">
+    </label>
+    <label>
+      <span></span>
+      <input name="pincode" inputmode="numeric" autocomplete="postal-code"
+        maxlength="6" required>
+    </label>
+    <label class="hero-product-quote-consent">
+      <input name="consent" type="checkbox" required>
+      <span></span>
+    </label>
+    <button type="submit"></button>
+    <p role="status"></p>`;
+
+  [
+    ['name', 'Your Name', 'Name as per PAN card'],
+    ['mobile', 'Your Mobile Number (optional)', 'Enter Registered Mobile Number'],
+    ['pincode', 'Your Pincode', 'Enter Your Pincode Number'],
+  ].forEach(([key, label, placeholder]) => {
+    const input = form.elements.namedItem(key);
+    input.closest('label').querySelector('span').textContent = copy(`${key}-label`, label);
+    input.placeholder = copy(`${key}-placeholder`, placeholder);
+  });
+
+  const consent = form.querySelector('.hero-product-quote-consent');
+  consent.querySelector('span').textContent = copy('consent-label', 'I consent to sharing my details to get a quote.');
+  const button = form.querySelector('button');
+  button.textContent = copy('submit-label', 'Submit');
+  const status = form.querySelector('[role="status"]');
+  if (termsLink) {
+    termsLink.textContent = copy('terms-label', termsLink.textContent);
+    consent.before(termsLink);
+  }
+
+  form.addEventListener('input', ({ target }) => {
+    target.setCustomValidity('');
+    status.textContent = '';
+  });
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const payload = Object.fromEntries(Object.keys(quoteFields).map((key) => (
+      [key, form.elements.namedItem(key).value.trim()]
+    )));
+    payload.consent = form.elements.namedItem('consent').checked;
+    Object.entries(quoteFields).forEach(([key, { pattern, error }]) => {
+      form.elements.namedItem(key).setCustomValidity(pattern.test(payload[key]) ? '' : error);
+    });
+    if (!form.reportValidity()) return;
+    if (!payload.mobile) delete payload.mobile;
+
+    button.disabled = true;
+    status.textContent = '';
+    try {
+      const response = await submitQuote(payload);
+      if (!response.ok) throw new Error('Quote submission rejected');
+      const redirect = settings.get('quote-redirect-url');
+      if (redirect) {
+        window.location.assign(buildQuoteRedirect(redirect, payload));
+      } else {
+        form.reset();
+        status.textContent = copy('success-message', 'Test submission received.');
+      }
+    } catch {
+      status.textContent = copy('error-message', 'Unable to submit your details. Please try again.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  return form;
+}
 
 /**
  * Product hero: an illustration row and a content row (eyebrow, H1, CTA).
  * @param {Element} block the block element
  */
 export default function decorate(block) {
+  const settings = new Map();
   [...block.children].forEach((row) => {
+    const [keyCell, valueCell] = row.children;
+    if (row.children.length === 2) {
+      const key = keyCell.textContent.trim();
+      if (key.startsWith('quote-')) {
+        const href = key === 'quote-redirect-url' && valueCell.querySelector('a[href]')?.href;
+        settings.set(key, href || valueCell.textContent.trim());
+        row.remove();
+        return;
+      }
+      if (['key-value', 'imageAlt', 'quoteLinkText'].includes(key)) {
+        row.remove();
+        return;
+      }
+      if (['image', 'text', 'quoteLink'].includes(key)) keyCell.remove();
+    }
     const hasPicture = !!row.querySelector('picture');
     const hasText = row.textContent.trim() !== '';
     if (hasPicture && !hasText) {
@@ -20,6 +134,25 @@ export default function decorate(block) {
       eyebrow.classList.add('hero-product-eyebrow');
     }
   });
+
+  const contentRows = [...block.querySelectorAll(':scope > .hero-product-content')];
+  const links = contentRows.flatMap((row) => [...row.querySelectorAll('a[href]')]);
+  const termsLink = links.find((link) => /^terms\s*(?:&|and)\s*conditions$/i.test(link.textContent.trim()));
+  const hasQuoteLink = links.some((link) => link !== termsLink && link.getAttribute('href').trim());
+  if (termsLink) {
+    const paragraph = termsLink.closest('p');
+    termsLink.remove();
+    if (paragraph && !paragraph.textContent.trim() && !paragraph.children.length) {
+      paragraph.remove();
+    }
+  }
+  if (!hasQuoteLink) {
+    const form = buildQuoteForm(termsLink, settings);
+    const content = contentRows.find((row) => row.querySelector('h1, h2, h3, h4, h5, h6'))
+      || contentRows[0];
+    if (content?.firstElementChild) content.firstElementChild.append(form);
+    else block.prepend(form);
+  }
 
   const wrapper = block.parentElement;
   const section = wrapper?.parentElement;

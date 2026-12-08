@@ -69,6 +69,80 @@ main .hero-product .hero-product-content a:focus-visible {
   height: auto;
 }
 
+.hero-product .hero-product-quote-form {
+  display: grid;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(18px, 3vw, 34px);
+  border-radius: 24px;
+  background: var(--bajaj-color-white);
+  color: var(--bajaj-color-black);
+}
+
+.hero-product .hero-product-quote-form label {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+
+.hero-product .hero-product-quote-form input:not([type='checkbox']),
+.hero-product .hero-product-quote-form button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #bdbdbd;
+  border-radius: 10px;
+  font: inherit;
+}
+
+.hero-product .hero-product-quote-form .hero-product-quote-consent {
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 8px;
+}
+
+.hero-product .hero-product-quote-consent input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  accent-color: var(--brand-primary);
+}
+
+main .hero-product .hero-product-content .hero-product-quote-form a:any-link {
+  justify-self: start;
+  width: auto;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--brand-primary);
+  font-size: 14px;
+  line-height: normal;
+  text-decoration: underline;
+}
+
+.hero-product .hero-product-quote-form button {
+  border: 0;
+  background: var(--brand-primary);
+  color: var(--bajaj-color-white);
+  font-weight: var(--bajaj-font-weight-bold);
+  cursor: pointer;
+}
+
+.hero-product .hero-product-quote-form button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.hero-product .hero-product-quote-form [role='status'] {
+  margin: 0;
+}
+
+.hero-product .hero-product-quote-form [role='status']:empty {
+  margin-top: -16px;
+}
+
 main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-features-wrapper) {
   box-sizing: border-box;
   background:
