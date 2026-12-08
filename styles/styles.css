@@ -843,4 +843,10 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) > a:hover {
   main .section.dark {
     box-shadow: inset 0 0 188px 150px #000;
   }
+
+  /* main>.section>div {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+} */
 }
