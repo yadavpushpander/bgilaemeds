@@ -522,7 +522,7 @@ body.nav-drawer-open {
   header .nav-sections {
     position: relative;
     flex-direction: row;
-    gap: 10px;
+    gap: 25px;
     margin-right: auto;
     margin-left: auto;
   }
@@ -637,7 +637,7 @@ body.nav-drawer-open {
 
   /* icons */
   header .nav-tools {
-    gap: 10px;
+    gap: 25px;
   }
 
   header .nav-tool-button {
