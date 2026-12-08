@@ -19,8 +19,8 @@ main .accordion-features .accordion-features-cta a:any-link {
   background: var(--brand-primary);
   padding: 20px 12px;
   color: var(--bajaj-color-white);
-  font-size: var(--bajaj-font-size-mobile-heading-3);
-  font-weight: var(--bajaj-font-weight-medium);
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 1;
   text-align: center;
   text-decoration: none;
@@ -43,8 +43,11 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
   padding: 0 0 26px;
 }
 
+/* intro lines after the title (the title rule below is more specific) */
 .accordion-features .accordion-features-intro p {
   margin: 0;
+  color: var(--text-color);
+  font-size: var(--bajaj-font-size-mobile-body-2);
   line-height: normal;
 }
 
@@ -90,20 +93,23 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
   transform: translateY(-25%) rotate(-45deg);
 }
 
+/* intro title vs. following lines target different paragraphs; editor twins reach through .prosemirror-editor */
+/* stylelint-disable no-descending-specificity */
 .accordion-features .accordion-features-item-title,
-.accordion-features .accordion-features-intro > div > p:first-child {
+.accordion-features .accordion-features-intro > div > p:first-child,
+.accordion-features .accordion-features-intro > div > .prosemirror-editor:first-child p {
   color: var(--text-color);
   font-size: var(--bajaj-font-size-mobile-heading-3);
   font-weight: var(--bajaj-font-weight-regular);
 }
 
-.accordion-features .accordion-features-item-subtitle,
-.accordion-features .accordion-features-intro > div > p:not(:first-child) {
+.accordion-features .accordion-features-item-subtitle {
   color: var(--text-color);
   font-size: var(--body-font-size-s);
 }
 
-.accordion-features .accordion-features-intro > div > p:first-child + p {
+.accordion-features .accordion-features-intro > div > p:nth-child(2),
+.accordion-features .accordion-features-intro > div > .prosemirror-editor:nth-child(2) p {
   margin-top: 10px;
 }
 
@@ -159,18 +165,23 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
     padding: 31px 45px;
   }
 
+  main .accordion-features .accordion-features-cta a:any-link {
+    font-size: var(--bajaj-font-size-desktop-body-1);
+  }
+
   .accordion-features .accordion-features-item-body li,
   .accordion-features .accordion-features-item-body p {
     font-size: var(--body-font-size-m);
   }
 
   .accordion-features .accordion-features-item-title,
-  .accordion-features .accordion-features-intro > div > p:first-child {
+  .accordion-features .accordion-features-intro > div > p:first-child,
+  .accordion-features .accordion-features-intro > div > .prosemirror-editor:first-child p {
     font-size: 28px;
   }
 
   .accordion-features .accordion-features-item-subtitle,
-  .accordion-features .accordion-features-intro > div > p:not(:first-child) {
+  .accordion-features .accordion-features-intro p {
     font-size: var(--bajaj-font-size-desktop-body-1);
   }
 

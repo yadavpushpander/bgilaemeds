@@ -117,7 +117,8 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
   main .section.blue-gradient.split > .hero-product-background > p:first-child,
   main .section.blue-gradient.split > .hero-product-background > .prosemirror-editor:first-child p {
     margin: 0;
-    font-size: 36px;
+    font-size: 40px;
+    line-height: 1;
   }
 
   main .section.blue-gradient.split > .hero-product-wrapper:has(+ .accordion-features-wrapper) {
@@ -192,8 +193,8 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
 
   .hero-product-wrapper:has(+ .accordion-features-wrapper) h1 {
     max-width: 12ch;
-    font-size: clamp(34px, 3vw, 48px);
-    line-height: 1.05;
+    font-size: var(--heading-font-size-xxl);
+    line-height: 45px;
   }
 
   .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product-image {

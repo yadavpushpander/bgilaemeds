@@ -490,10 +490,10 @@ body.nav-drawer-open {
     justify-content: flex-start;
     width: auto;
     padding: 0;
-    font-size: var(--bajaj-font-size-desktop-body-2);
+    font-size: var(--bajaj-font-size-desktop-body-3);
     line-height: 19px;
     color: var(--bajaj-color-text-primary);
-    font-weight: var(--bajaj-font-weight-bold);
+    font-weight: var(--bajaj-font-weight-regular);
   }
 
   header .nav-drop-trigger::after,

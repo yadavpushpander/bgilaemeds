@@ -108,8 +108,8 @@
   grid-area: 4 / 2;
   align-self: start;
   margin: 0 0 15px;
-  font-size: var(--bajaj-font-size-mobile-body-3);
-  line-height: 14px;
+  font-size: var(--bajaj-font-size-mobile-body-4);
+  line-height: var(--bajaj-line-height-mobile-body-6);
   color: var(--text-color);
 }
 
@@ -219,6 +219,11 @@
 
   .carousel-review .slider-controls {
     margin-top: 40px;
+  }
+
+  .carousel-review.block .carousel-review-slide .carousel-review-city {
+    font-size: var(--bajaj-font-size-desktop-body-4);
+    line-height: var(--bajaj-line-height-desktop-body-6);
   }
 }
 

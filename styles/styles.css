@@ -207,7 +207,7 @@
 
   /* heading sizes (mobile) */
   --heading-font-size-xxl: 32px;
-  --heading-font-size-xl: var(--bajaj-font-size-mobile-heading-2);
+  --heading-font-size-xl: var(--bajaj-font-size-mobile-heading-1);
   --heading-font-size-l: var(--bajaj-font-size-mobile-heading-3);
   --heading-font-size-m: var(--bajaj-font-size-mobile-heading-4);
   --heading-font-size-s: var(--bajaj-font-size-mobile-heading-5);
@@ -493,7 +493,7 @@ main .default-content-wrapper p > a:only-child:not(.button) {
   border-radius: var(--radius-s);
   padding: 6px 14px;
   color: var(--dark-color);
-  font-size: 14px;
+  font-size: var(--bajaj-font-size-mobile-button-link-small);
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.54px;
@@ -502,6 +502,10 @@ main .default-content-wrapper p > a:only-child:not(.button) {
 main .default-content-wrapper p > a:only-child:not(.button):hover {
   border-color: var(--dark-color);
   background-color: #fff;
+}
+
+main .section.cards-icon-link-container .default-content-wrapper p > a:only-child:not(.button) {
+  font-size: var(--bajaj-font-size-desktop-button-link-normal);
 }
 
 main img {
@@ -549,9 +553,52 @@ main .section .default-content-wrapper h2 {
   text-transform: capitalize;
 }
 
+/* block-title headings (e.g. Quick Overview, At a Glance): bold */
+main .section:is(.cards-big-number-container, .table-bordered-container) .default-content-wrapper h2 {
+  font-weight: var(--bajaj-font-weight-bold);
+}
+
+/* plain section titles (e.g. Why Insure, Download Policy Document, FAQ, Tools): regular, black */
+main .section:is(
+  .cards-image-container,
+  .cards-icon-link-container,
+  .tabs-faq-container,
+  .cards-product-container,
+  .tabs-tools-container
+) .default-content-wrapper h2 {
+  color: var(--bajaj-color-black);
+  font-weight: var(--bajaj-font-weight-regular);
+  text-transform: none;
+}
+
+main .section.table-bordered-container .default-content-wrapper h2,
+main .section.dark .default-content-wrapper h2 {
+  text-transform: none;
+}
+
+main .section.tabs-faq-container .default-content-wrapper h2 {
+  font-size: var(--bajaj-font-size-mobile-heading-3);
+}
+
+/* light grey bands (e.g. Why Choose, Popular Searches): large ink heading */
+main .section.light-grey .default-content-wrapper h2 {
+  color: var(--ink-color);
+  font-weight: var(--bajaj-font-weight-regular);
+  text-transform: none;
+}
+
 main .section .default-content-wrapper p {
   font-size: 16px;
   line-height: 1.6;
+}
+
+/* intro copy above numbered cards and the comparison table is smaller on mobile */
+main .section:is(.cards-numbered-container, .table-bordered-container) .default-content-wrapper p {
+  font-size: var(--bajaj-font-size-mobile-body-3);
+}
+
+main .section.table-bordered-container .default-content-wrapper p {
+  color: #555;
 }
 
 /* section metadata: colors */
@@ -661,7 +708,7 @@ main .section.dark .default-content-wrapper p > a:only-child:not(.button) {
   border-color: transparent;
   background-color: var(--brand-accent);
   color: #fff;
-  font-size: 18px;
+  font-size: var(--bajaj-font-size-mobile-button-link-medium);
   padding: 8px 32px;
   border-radius: var(--radius-m);
   letter-spacing: normal;
@@ -676,10 +723,17 @@ main .section.teal-gradient .default-content-wrapper > .prosemirror-editor:first
   background: linear-gradient(#fff 0%, rgb(255 255 255 / 0%) 100%);
   background-clip: text;
   color: transparent;
-  font-size: 56px;
+  font-size: 55px;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.15;
   letter-spacing: -1px;
+}
+
+/* step-by-step guide subtitle */
+main .section.teal-gradient .default-content-wrapper h3 {
+  color: var(--bajaj-color-black);
+  font-size: var(--bajaj-font-size-desktop-heading-4);
+  line-height: var(--bajaj-line-height-desktop-heading-5);
 }
 
 /* centered blue-gradient band (e.g. plan cards): dark centered heading */
@@ -778,7 +832,7 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) > a:any-link {
   background-color: #fff;
   padding: 12px 10px;
   color: var(--ink-color);
-  font-size: 14px;
+  font-size: var(--bajaj-font-size-mobile-body-4);
   line-height: 1.2;
 }
 
@@ -788,8 +842,34 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) > a:hover {
 }
 
 @media (width >= 900px) {
-  main .section.wide .default-content-wrapper h2 {
+  main .section.wide .default-content-wrapper h2,
+  main .section.light-grey .default-content-wrapper h2 {
     font-size: 32px;
+  }
+
+  main .section.tabs-faq-container .default-content-wrapper h2 {
+    font-size: var(--bajaj-font-size-desktop-heading-4);
+  }
+
+  main .section:is(.cards-numbered-container, .table-bordered-container) .default-content-wrapper p {
+    font-size: var(--bajaj-font-size-desktop-body-3);
+  }
+
+  /* cards-accent intro copy is smaller on desktop */
+  main .section.cards-accent-container .default-content-wrapper p {
+    font-size: var(--bajaj-font-size-desktop-body-4);
+  }
+
+  main .default-content-wrapper p > a:only-child:not(.button) {
+    font-size: var(--bajaj-font-size-desktop-button-link-medium);
+  }
+
+  main .section.dark .default-content-wrapper p > a:only-child:not(.button) {
+    font-size: var(--bajaj-font-size-desktop-body-2);
+  }
+
+  main .section.light-grey .default-content-wrapper p:has(> a + a) > a:any-link {
+    font-size: var(--bajaj-font-size-desktop-body-4);
   }
 }
 
