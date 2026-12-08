@@ -1,10 +1,9 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
-import { loadConsent, openCookiePreferences } from '../../scripts/martech.js';
+import { bindVideo, readVideoConsentCopy } from '../../scripts/video-player.js';
 
 let blockCount = 0;
-let pendingPreferences;
 
 function selectTab(tablist, panels, index, focus = false) {
   [...tablist.children].forEach((btn, i) => {
@@ -32,163 +31,6 @@ function moveCellInstrumentation(cell, target) {
 const hasContent = (nodes) => nodes.some((n) => (n.nodeType === Node.ELEMENT_NODE
   ? n.textContent.trim() !== '' || n.matches('picture, img') || !!n.querySelector('picture, img')
   : n.textContent.trim() !== ''));
-
-function getPlayerSource(href) {
-  let url;
-  try {
-    url = new URL(href);
-  } catch {
-    return null;
-  }
-  if (!['http:', 'https:'].includes(url.protocol)) return null;
-  if (/\.(mp4|webm)$/i.test(url.pathname)) return { url: url.href, tag: 'video' };
-
-  const [, route, pathId] = url.pathname.split('/');
-  const host = url.hostname.replace(/^(www|m)\./, '');
-  let id;
-  if (host === 'youtu.be') id = route;
-  if (['youtube.com', 'youtube-nocookie.com'].includes(host)) {
-    if (route === 'watch') id = url.searchParams.get('v');
-    if (['embed', 'shorts', 'live'].includes(route)) id = pathId;
-  }
-  if (!id || !/^[\w-]{11}$/.test(id)) return null;
-
-  const embed = new URL(`https://www.youtube-nocookie.com/embed/${id}`);
-  const start = url.searchParams.get('start') || url.searchParams.get('t');
-  if (/^\d+s?$/.test(start)) embed.searchParams.set('start', parseInt(start, 10));
-  return { url: embed.href, tag: 'iframe' };
-}
-
-function hasFunctionalConsent() {
-  // The shim can default to allowing categories before a visitor makes a choice.
-  if (window.GOTRUST_SHIM?.getState?.()?.functional === false) return false;
-  try {
-    const saved = JSON.parse(localStorage.getItem('gotrust_consent_v1'));
-    if (typeof saved?.functional === 'boolean') return saved.functional;
-    const cookie = document.cookie.match(/(?:^|;\s*)gotrust_pb_ydt=([^;]+)/)?.[1];
-    const choices = cookie ? JSON.parse(decodeURIComponent(cookie))?.category_choices : null;
-    return choices?.functional === true;
-  } catch {
-    return false;
-  }
-}
-
-function buildConsentPrompt(dialog, loadPlayer, link, copy) {
-  const prompt = document.createElement('div');
-  prompt.className = 'tabs-video-consent';
-  prompt.innerHTML = `
-    <span class="tabs-video-consent-icon" aria-hidden="true">▶</span>
-    <p><strong></strong></p>
-    <p class="tabs-video-consent-message"></p>
-    <div class="tabs-video-consent-actions">
-      <button type="button"></button>
-      <button type="button"></button>
-    </div>
-    <p role="status"></p>`;
-
-  const [accept, settings] = prompt.querySelectorAll('button');
-  prompt.querySelector('strong').textContent = copy.get('consent-heading')
-    || 'We need your consent to load YouTube content';
-  prompt.querySelector('.tabs-video-consent-message').textContent = copy.get('consent-message')
-    || 'This content is provided by YouTube and may collect data about your activity. '
-      + 'Accept functional cookies to view it.';
-  accept.textContent = copy.get('consent-accept-label') || 'Accept and load';
-  settings.textContent = copy.get('consent-settings-label') || 'Cookie settings';
-  const status = prompt.querySelector('[role="status"]');
-  accept.addEventListener('click', async () => {
-    accept.disabled = true;
-    status.textContent = '';
-    try {
-      await loadConsent();
-      if (!dialog.open) return;
-      await window.grantGoTrustCookieCategory?.('functional');
-      if (!dialog.open) return;
-      if (hasFunctionalConsent()) {
-        prompt.remove();
-        loadPlayer();
-        return;
-      }
-      status.textContent = 'Could not save consent. You can try again or open Cookie settings.';
-    } catch {
-      status.textContent = 'Could not save consent. Please try again.';
-    } finally {
-      accept.disabled = false;
-    }
-  });
-  settings.addEventListener('click', async () => {
-    await loadConsent();
-    if (!dialog.open) return;
-    if (!window.showGoTrustCookiePreferences && !window.OneTrust?.ToggleInfoDisplay) {
-      status.textContent = 'Cookie settings are unavailable. Please try again.';
-      return;
-    }
-    dialog.addEventListener('close', () => {
-      pendingPreferences = new AbortController();
-      window.addEventListener('GoTrustConsentReady', () => {
-        if (link.isConnected && hasFunctionalConsent()) link.click();
-      }, { once: true, signal: pendingPreferences.signal });
-      openCookiePreferences();
-    }, { once: true });
-    dialog.close();
-  });
-  return prompt;
-}
-
-function bindVideo(link, copy) {
-  const source = getPlayerSource(link.href);
-  if (!source || typeof HTMLDialogElement === 'undefined') return;
-  link.setAttribute('aria-haspopup', 'dialog');
-  link.addEventListener('click', (event) => {
-    const modified = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
-    if (event.defaultPrevented || modified) {
-      return;
-    }
-    pendingPreferences?.abort();
-    event.preventDefault();
-    const dialog = document.createElement('dialog');
-    const close = document.createElement('button');
-    const title = link.textContent.trim() || 'Video';
-    dialog.className = 'tabs-video-dialog';
-    dialog.setAttribute('aria-label', title);
-    const loadPlayer = () => {
-      const player = document.createElement(source.tag);
-      player.title = title;
-      if (source.tag === 'iframe') {
-        player.allow = 'encrypted-media; picture-in-picture; fullscreen';
-        player.allowFullscreen = true;
-        player.referrerPolicy = 'strict-origin-when-cross-origin';
-      } else {
-        player.controls = true;
-        player.playsInline = true;
-        player.preload = 'metadata';
-      }
-      player.src = source.url;
-      dialog.append(player);
-      close.focus();
-    };
-    close.type = 'button';
-    close.className = 'tabs-video-dialog-close';
-    close.textContent = '×';
-    close.setAttribute('aria-label', 'Close video');
-    close.addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', ({ target }) => {
-      if (target === dialog) dialog.close();
-    });
-    dialog.addEventListener('close', () => {
-      dialog.remove();
-      link.focus();
-    });
-    dialog.append(close);
-    if (source.tag === 'iframe' && !hasFunctionalConsent()) {
-      dialog.append(buildConsentPrompt(dialog, loadPlayer, link, copy));
-    } else {
-      loadPlayer();
-    }
-    link.closest('.tabs-video').append(dialog);
-    dialog.showModal();
-    close.focus();
-  });
-}
 
 function buildItem(mediaNodes, textNodes) {
   const li = document.createElement('li');
@@ -249,7 +91,7 @@ export default async function decorate(block) {
 
   const panels = [];
   const byLabel = new Map();
-  const consentCopy = new Map();
+  const consentCopy = readVideoConsentCopy(block);
   let lastLabel = null;
 
   const panelFor = (labelText, labelCell) => {
@@ -283,16 +125,6 @@ export default async function decorate(block) {
 
   [...block.children].forEach((row) => {
     const cells = [...row.children];
-    const key = cells[0]?.textContent.trim();
-    if (cells.length === 2 && key === 'key-value') {
-      row.remove();
-      return;
-    }
-    if (cells.length === 2 && key.startsWith('consent-')) {
-      consentCopy.set(key, cells[1].textContent.trim());
-      row.remove();
-      return;
-    }
     const labelText = cells[0]?.textContent.trim() || lastLabel;
     if (!labelText || cells.length < 2) {
       row.remove();
@@ -335,7 +167,7 @@ export default async function decorate(block) {
   });
 
   block.replaceChildren(tablist, ...panels);
-  block.querySelectorAll('.tabs-video-item-link').forEach((link) => bindVideo(link, consentCopy));
+  block.querySelectorAll('.tabs-video-item-link').forEach((link) => bindVideo(link, block, consentCopy));
 
   block.querySelectorAll('picture > img').forEach((img) => {
     const url = new URL(img.src, window.location.href);

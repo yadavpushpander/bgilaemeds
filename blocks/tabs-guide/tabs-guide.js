@@ -1,7 +1,51 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
+import { bindVideo, getPlayerSource, readVideoConsentCopy } from '../../scripts/video-player.js';
 
 let blockCount = 0;
+
+function bindGuideVideo(panel, block, copy, tabTitle, videoCell) {
+  const authoredUrl = videoCell?.querySelector('a[href]')?.href || videoCell?.textContent.trim();
+  const hasVideoField = authoredUrl && getPlayerSource(authoredUrl);
+  if (hasVideoField) videoCell.remove();
+
+  const picture = panel.querySelector('picture');
+  if (!picture) return;
+  const posterLink = picture.closest('a[href]');
+  const candidates = [...panel.querySelectorAll('a[href]')];
+  const existingLink = candidates.find((candidate) => {
+    const paragraph = candidate.closest('p');
+    return (candidate === posterLink || (paragraph
+      && paragraph.textContent.trim() === candidate.textContent.trim()))
+      && getPlayerSource(candidate.href);
+  });
+  const link = hasVideoField ? existingLink || document.createElement('a') : existingLink;
+  if (!link) return;
+  if (hasVideoField) {
+    link.href = authoredUrl;
+    moveInstrumentation(videoCell, link);
+  }
+
+  const poster = posterLink || picture;
+  let media = poster.closest('.tabs-guide-media');
+  if (!media) {
+    media = document.createElement('div');
+    media.className = 'tabs-guide-media';
+    poster.before(media);
+    media.append(poster);
+  }
+  if (!media.contains(link)) {
+    const paragraph = link.closest('p');
+    media.append(link);
+    if (paragraph && !paragraph.textContent.trim() && !paragraph.querySelector('picture, img, a')) {
+      paragraph.remove();
+    }
+  }
+  link.classList.remove('button');
+  link.classList.add('tabs-guide-video-link');
+  link.setAttribute('aria-label', link.textContent.trim() || `Play video: ${tabTitle}`);
+  bindVideo(link, block, copy);
+}
 
 function groupCoverageEntries(panel) {
   const titles = 'h3, h4, h5, h6, p:has(> :is(strong, b):only-child)';
@@ -47,15 +91,17 @@ function selectTab(tablist, panels, index, focus = false) {
  */
 export default async function decorate(block) {
   blockCount += 1;
+  const consentCopy = readVideoConsentCopy(block);
   const tablist = document.createElement('div');
   tablist.className = 'tabs-guide-list';
   tablist.setAttribute('role', 'tablist');
 
   // optional card title: a single-cell row (block "title" field); tab rows have 2+ cells
   let title;
-  const titleRow = [...block.children].find((row) => row.children.length === 1);
-  if (titleRow && titleRow.textContent.trim()) {
-    const cell = titleRow.firstElementChild;
+  const titleRow = [...block.children].find((row) => row.children.length === 1
+    || (row.children.length === 2 && row.firstElementChild.textContent.trim() === 'title'));
+  const cell = titleRow?.lastElementChild;
+  if (cell?.textContent.trim()) {
     title = cell.querySelector('h1, h2, h3, h4, h5, h6');
     if (!title) {
       title = document.createElement('h3');
@@ -64,8 +110,8 @@ export default async function decorate(block) {
     title.className = 'tabs-guide-title';
     moveInstrumentation(cell, title);
     moveInstrumentation(titleRow, title);
-    titleRow.remove();
   }
+  titleRow?.remove();
 
   const panels = [];
   [...block.children].forEach((row) => {
@@ -98,6 +144,7 @@ export default async function decorate(block) {
     row.querySelectorAll('p').forEach((p) => {
       if (p.querySelector('picture')) p.classList.add('tabs-guide-media');
     });
+    bindGuideVideo(row, block, consentCopy, button.textContent, content[1]);
     row.querySelectorAll('ol').forEach((ol) => ol.classList.add('tabs-guide-steps'));
     if (block.classList.contains('coverage-grid')) groupCoverageEntries(row);
     panels.push(row);

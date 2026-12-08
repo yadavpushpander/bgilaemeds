@@ -709,7 +709,8 @@
                 "template": {
                   "name": "Tabs Guide",
                   "model": "tabs-guide",
-                  "filter": "tabs-guide"
+                  "filter": "tabs-guide",
+                  "key-value": true
                 }
               }
             }

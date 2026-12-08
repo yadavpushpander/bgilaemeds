@@ -21,5 +21,5 @@ and image fields empty for this layout.
 
 ## Universal Editor fields
 
-- Content fields derived from the block's decorate contract.
-- A separate `-item` model defines one repeated item.
+- In a **Tabs Guide Item**, set **Image** to the poster and paste a YouTube URL or direct MP4/WebM URL into **Video Link**. The poster opens the player. With the field blank, existing standalone video links in **Content** still work.
+- In the parent **Tabs Guide** block properties, optionally customize the YouTube consent popup heading, message, and button labels. Saved functional consent opens the YouTube player directly.

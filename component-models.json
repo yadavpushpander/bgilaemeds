@@ -905,6 +905,38 @@
             "value": "coverage-grid"
           }
         ]
+      },
+      {
+        "component": "boolean",
+        "name": "key-value",
+        "label": "Render named fields",
+        "valueType": "boolean",
+        "value": true,
+        "hidden": true
+      },
+      {
+        "component": "text",
+        "name": "consent-heading",
+        "label": "Consent popup heading",
+        "valueType": "string"
+      },
+      {
+        "component": "text-area",
+        "name": "consent-message",
+        "label": "Consent popup message",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "consent-accept-label",
+        "label": "Accept and load button label",
+        "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "consent-settings-label",
+        "label": "Cookie settings button label",
+        "valueType": "string"
       }
     ]
   },
@@ -963,6 +995,13 @@
         "value": "",
         "label": "Content",
         "valueType": "string"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "videoLink",
+        "label": "Video Link",
+        "description": "Optional YouTube URL or direct MP4/WebM URL for the Image poster."
       }
     ]
   },
