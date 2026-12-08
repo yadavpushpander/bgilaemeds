@@ -85,6 +85,10 @@
             {
               "name": "Wide",
               "value": "wide"
+            },
+            {
+              "name": "No Max Width",
+              "value": "no-max-width"
             }
           ]
         }

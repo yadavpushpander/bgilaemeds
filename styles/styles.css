@@ -638,6 +638,10 @@ main .section.wide > div {
   padding: 0 20px;
 }
 
+main .section.no-max-width > div {
+  max-width: none;
+}
+
 main .section.wide .default-content-wrapper h2 {
   margin: 0 0 12px;
   color: #131619;
