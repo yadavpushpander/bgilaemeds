@@ -1,0 +1,14 @@
+{
+  "type": "xwalk",
+  "sites": {
+    "bgilaemeds": {
+      "previewOrg": "yadavpushpander",
+      "previewSite": "bgilaemeds",
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json",
+      "aemSitePath": "/content/bgilaemeds",
+      "aemAssetsFolderPath": "/content/dam/bgilaemeds",
+      "aemSiteName": "bgilaemeds",
+      "aemSiteTitle": "BGILAEMEDS"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "variantName": "cards-accent",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Soft-shadow text cards with an accent bar on the heading",
+    "description": "section-15: White; 3-column soft-shadow cards with blue left accent bar on the H3.\nsection-17: White; accent-bar cards like Factors section.",
+    "sectionStyles": []
+  },
+  "contentPattern": {
+    "structure": "one row per card: optional image | H3 + paragraph",
+    "rows": [
+      {
+        "row": "n (one per card)",
+        "cells": [
+          "image or icon (optional; omitted for text-only cards)",
+          "text: number/title (heading where it is one), description, CTA link"
+        ]
+      }
+    ],
+    "sourceContent": "section-15 (Factors Affecting Premium): 6 factor cards (H3 + paragraph)\nsection-17 (GST on Comprehensive Insurance): 6 GST cards (H3 + paragraph)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for factors and tax-explainer card grids.",
+  "reuseGuidance": "Reuse cards-accent wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

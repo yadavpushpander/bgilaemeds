@@ -1,0 +1,65 @@
+{
+  "definitions": [
+    {
+      "title": "Accordion Features",
+      "id": "accordion-features",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Accordion Features",
+              "filter": "accordion-features"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Accordion Features Item",
+      "id": "accordion-features-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Accordion Features Item",
+              "model": "accordion-features-item",
+              "summary": "<p>Item title</p><p>Subtitle</p>",
+              "text": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur volutpat consequat dui, sit amet ...</p>"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "accordion-features-item",
+      "fields": [
+        {
+          "component": "richtext",
+          "valueType": "string",
+          "name": "summary",
+          "value": "",
+          "label": "Title and Subtitle"
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "accordion-features",
+      "components": [
+        "accordion-features-item"
+      ]
+    }
+  ]
+}

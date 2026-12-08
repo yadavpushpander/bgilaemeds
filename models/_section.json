@@ -33,6 +33,58 @@
             {
               "name": "Highlight",
               "value": "highlight"
+            },
+            {
+              "name": "Light",
+              "value": "light"
+            },
+            {
+              "name": "Light Grey",
+              "value": "light-grey"
+            },
+            {
+              "name": "Grey",
+              "value": "grey"
+            },
+            {
+              "name": "Light Cyan",
+              "value": "light-cyan"
+            },
+            {
+              "name": "Light Blue",
+              "value": "light-blue"
+            },
+            {
+              "name": "Light Blue Gradient",
+              "value": "light-blue-gradient"
+            },
+            {
+              "name": "Blue Gradient",
+              "value": "blue-gradient"
+            },
+            {
+              "name": "Dark Blue Gradient",
+              "value": "dark-blue-gradient"
+            },
+            {
+              "name": "Teal Gradient",
+              "value": "teal-gradient"
+            },
+            {
+              "name": "Dark",
+              "value": "dark"
+            },
+            {
+              "name": "Split (content beside blocks)",
+              "value": "split"
+            },
+            {
+              "name": "Centered",
+              "value": "centered"
+            },
+            {
+              "name": "Wide",
+              "value": "wide"
             }
           ]
         }
@@ -50,7 +102,27 @@
         "hero",
         "cards",
         "columns",
-        "fragment"
+        "fragment",
+        "hero-product",
+        "accordion",
+        "accordion-features",
+        "columns-text-image",
+        "cards-big-number",
+        "cards-text-grid",
+        "table-bordered",
+        "cards-numbered",
+        "cards-plan",
+        "cards-image",
+        "columns-promo",
+        "cards-accent",
+        "tabs-guide",
+        "cards-icon-link",
+        "tabs-faq",
+        "tabs-video",
+        "cards-product",
+        "tabs-tools",
+        "carousel-review",
+        "cards-list"
       ]
     }
   ]

@@ -53,4 +53,25 @@
     font-size: var(--bajaj-font-size-desktop-body-2);
     line-height: var(--bajaj-line-height-desktop-body-2);
   }
+
+  main > .columns-container:has(> .default-content-wrapper > :is(#what-is-comprehensive-health-insurance, #what-is-health-insurance)) {
+    padding-block: 26px 48px;
+  }
+
+  .columns-container:has(> .default-content-wrapper > :is(#what-is-comprehensive-health-insurance, #what-is-health-insurance))
+    .columns-2-cols > div:has(> .columns-img-col:last-child) {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(20px, 3vw, 40px);
+    font-size: var(--body-font-size-m);
+    line-height: 1.6;
+  }
+
+  .columns-container:has(> .default-content-wrapper > :is(#what-is-comprehensive-health-insurance, #what-is-health-insurance))
+    .columns-2-cols > div > .columns-img-col:last-child {
+    width: 100%;
+    max-width: 250px;
+    margin-top: 32px;
+  }
 }

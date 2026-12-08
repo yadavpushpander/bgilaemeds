@@ -1,0 +1,33 @@
+{
+  "variantName": "tabs-video",
+  "baseBlock": "tabs",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Video tabs (Health, Home, Cyber) with portrait thumbnails in a slider",
+    "description": "section-22: Dark (near-black) background; white H2, EN/Hindi toggle and orange View All button; pill tabs Health/Home/Cyber; portrait video thumbnails with play icons and captions; progress bar.",
+    "sectionStyles": [
+      {
+        "section": "section-22",
+        "style": "dark"
+      }
+    ]
+  },
+  "contentPattern": {
+    "structure": "one row per video: tab label | poster image | caption with video link. Rows with the same (or an empty) tab label share a panel",
+    "rows": [
+      {
+        "row": "n (one per tab)",
+        "cells": [
+          "tab label",
+          "tab panel content (text, image, list, links)"
+        ]
+      }
+    ],
+    "sourceContent": "section-22 (Insurance Samjho videos): Tabs Health / Home / Cyber, each panel a row of video thumbnails (poster, play, caption)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for categorised video galleries.",
+  "reuseGuidance": "Reuse tabs-video wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

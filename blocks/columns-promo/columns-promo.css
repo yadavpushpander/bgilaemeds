@@ -1,0 +1,241 @@
+.columns-promo {
+  overflow: hidden;
+  padding: 20px 40px 0;
+  border-radius: var(--radius-m);
+  background: radial-gradient(139.39% 140.26% at 100% 0%, rgb(0 85 156) 0%, rgb(24 130 185) 27.4%, rgb(66 208 233) 67.24%);
+  color: var(--bajaj-color-white);
+}
+
+.columns-promo > div {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.columns-promo > div > div {
+  width: 100%;
+}
+
+/* illustration */
+.columns-promo .columns-promo-img-col {
+  margin: 24px 0;
+  line-height: 0;
+}
+
+.columns-promo .columns-promo-img-col picture,
+.columns-promo .columns-promo-img-col img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+/* text */
+.columns-promo .columns-promo-text-col {
+  padding: 0 0 15px;
+  text-align: center;
+}
+
+.columns-promo .columns-promo-text-col h2 {
+  margin: 0 0 10px;
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-mobile-heading-1);
+  font-weight: var(--bajaj-font-weight-regular);
+  line-height: 25.2px;
+}
+
+.columns-promo .columns-promo-text-col p {
+  margin: 0;
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  line-height: 23.2px;
+}
+
+/* linked image badges */
+.columns-promo .columns-promo-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.columns-promo .columns-promo-badges a {
+  display: inline-block;
+  line-height: 0;
+}
+
+.columns-promo .columns-promo-badges img {
+  width: auto;
+  height: 48px;
+}
+
+/* app store badges (text links) */
+.columns-promo .columns-promo-stores {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 10px;
+  margin: 20px 0 14px;
+}
+
+.columns-promo .columns-promo-text-col p.columns-promo-store {
+  width: calc(50% - 5px);
+}
+
+main .columns-promo .columns-promo-store a:any-link {
+  display: flex;
+  align-items: center;
+  padding: 14px 5px;
+  border: 2px solid rgb(166 166 166);
+  border-radius: 12px;
+  background-color: var(--bajaj-color-black);
+  color: var(--bajaj-color-white);
+  text-decoration: none;
+}
+
+.columns-promo .columns-promo-store-icon {
+  flex: 0 0 auto;
+  width: 27px;
+  height: 23px;
+  background-color: currentcolor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: 19px 19px;
+}
+
+.columns-promo .columns-promo-store-icon-google {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath d='M3.6 1.8 20.4 12 3.6 22.2Z'/%3E%3Cpath d='M3.6 1.8 14.2 15.3M3.6 22.2 14.2 8.7'/%3E%3C/svg%3E");
+}
+
+.columns-promo .columns-promo-store-icon-apple {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701'/%3E%3C/svg%3E");
+}
+
+.columns-promo .columns-promo-store-text {
+  flex: 1 1 auto;
+  text-align: center;
+}
+
+.columns-promo .columns-promo-store-sub,
+.columns-promo .columns-promo-store-name {
+  display: block;
+  margin: 0 0 0 -5px;
+  color: var(--bajaj-color-white);
+  letter-spacing: 1px;
+}
+
+.columns-promo .columns-promo-store-sub {
+  font-size: 7px;
+  font-weight: var(--bajaj-font-weight-regular);
+  line-height: 7px;
+}
+
+.columns-promo .columns-promo-store-name {
+  font-size: var(--bajaj-font-size-mobile-body-5);
+  font-weight: var(--bajaj-font-weight-medium);
+  line-height: 10px;
+}
+
+/* CTA */
+.columns-promo .columns-promo-text-col p.columns-promo-cta {
+  margin: 14px 0 0;
+  text-align: center;
+}
+
+main .columns-promo .columns-promo-cta a:any-link {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: var(--radius-m);
+  background-color: var(--brand-accent);
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-bold);
+  line-height: 16px;
+  text-align: center;
+  text-decoration: none;
+  transition: 0.3s ease-in;
+}
+
+main .columns-promo .columns-promo-cta a:any-link:hover,
+main .columns-promo .columns-promo-cta a:any-link:focus-visible {
+  background-color: var(--brand-accent-hover);
+  color: var(--bajaj-color-white);
+}
+
+@media (width >= 900px) {
+  .columns-promo {
+    padding: 20px 40px;
+    border-radius: 20px;
+  }
+
+  .columns-promo .columns-promo-img-col {
+    width: 32%;
+    margin: 0;
+  }
+
+  .columns-promo .columns-promo-text-col {
+    width: 50%;
+    padding: 0;
+    text-align: start;
+  }
+
+  .columns-promo .columns-promo-text-col h2 {
+    margin: 0 0 20px;
+    font-size: 32px;
+    line-height: 33.6px;
+  }
+
+  .columns-promo .columns-promo-text-col p {
+    font-size: var(--bajaj-font-size-desktop-body-2);
+    line-height: 26.1px;
+  }
+
+  .columns-promo .columns-promo-text-col p.columns-promo-cta {
+    margin: 20px 0 0;
+  }
+
+  main .columns-promo .columns-promo-cta a:any-link {
+    padding: 15px 30px;
+    font-size: var(--bajaj-font-size-desktop-body-1);
+    line-height: 20px;
+  }
+
+  .columns-promo .columns-promo-stores {
+    gap: 0;
+    margin: 40px 0 20px;
+  }
+
+  .columns-promo .columns-promo-text-col p.columns-promo-store {
+    width: 42%;
+  }
+
+  main .columns-promo .columns-promo-store a:any-link {
+    padding: 7px;
+  }
+
+  .columns-promo .columns-promo-store-icon {
+    width: 45px;
+    height: 38px;
+    mask-size: 32px 32px;
+  }
+
+  .columns-promo .columns-promo-store-sub,
+  .columns-promo .columns-promo-store-name {
+    margin: 0;
+  }
+
+  .columns-promo .columns-promo-store-sub {
+    font-size: var(--bajaj-font-size-desktop-body-2);
+    line-height: 18px;
+  }
+
+  .columns-promo .columns-promo-store-name {
+    font-size: var(--bajaj-font-size-desktop-heading-4);
+    line-height: 24px;
+  }
+
+  .columns-promo .columns-promo-badges {
+    justify-content: flex-start;
+  }
+}

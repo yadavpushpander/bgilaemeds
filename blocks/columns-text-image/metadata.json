@@ -1,0 +1,28 @@
+{
+  "variantName": "columns-text-image",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Explanatory text beside a supporting illustration",
+    "description": "section-3: White; text left (~75%), illustration right.",
+    "sectionStyles": []
+  },
+  "contentPattern": {
+    "structure": "one row: text column (heading, paragraphs) | image column",
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "column 1 content (text or image)",
+          "column 2 content (image or text + CTA)"
+        ]
+      }
+    ],
+    "sourceContent": "section-3 (What is Comprehensive Health Insurance): H2 with two paragraphs beside an illustration"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for \"What is ...\" explainer sections with one illustration.",
+  "reuseGuidance": "Reuse columns-text-image wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

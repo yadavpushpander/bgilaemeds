@@ -1,0 +1,28 @@
+{
+  "variantName": "cards-product",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Product cards (illustration, heading, bullet list, CTA) in a slider",
+    "description": "section-23: White; H2 with outlined View All; 4-up image cards (illustration, title, bullet list, Get Secure button) in a slider.",
+    "sectionStyles": []
+  },
+  "contentPattern": {
+    "structure": "one row per product: image | H3, bulleted list, CTA link",
+    "rows": [
+      {
+        "row": "n (one per card)",
+        "cells": [
+          "image or icon (optional; omitted for text-only cards)",
+          "text: number/title (heading where it is one), description, CTA link"
+        ]
+      }
+    ],
+    "sourceContent": "section-23 (Other Health Insurance Products): 6 product cards (image, H3, bullet list, Get Secure link to product page)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for related/other product listings.",
+  "reuseGuidance": "Reuse cards-product wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

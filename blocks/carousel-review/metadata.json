@@ -1,0 +1,33 @@
+{
+  "variantName": "carousel-review",
+  "baseBlock": "carousel",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Customer review cards in a horizontal slider with progress bar",
+    "description": "section-26: Dark background; white H2 with orange \"Health\" pill; white review cards (title, quote, avatar, name, city, rating badge, date) in a horizontal slider with progress bar.",
+    "sectionStyles": [
+      {
+        "section": "section-26",
+        "style": "dark"
+      }
+    ]
+  },
+  "contentPattern": {
+    "structure": "one row per review: avatar image | title, quotation, name, city, rating, date",
+    "rows": [
+      {
+        "row": "n (one per slide)",
+        "cells": [
+          "image (avatar)",
+          "text: title, quotation, name, city, rating, date"
+        ]
+      }
+    ],
+    "sourceContent": "section-26 (Customer Testimonials): Review slides: title, quotation, avatar, name, city, rating, date"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for testimonials.",
+  "reuseGuidance": "Reuse carousel-review wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

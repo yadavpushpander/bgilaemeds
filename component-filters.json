@@ -15,13 +15,117 @@
       "hero",
       "cards",
       "columns",
-      "fragment"
+      "fragment",
+      "hero-product",
+      "accordion",
+      "accordion-features",
+      "columns-text-image",
+      "cards-big-number",
+      "cards-text-grid",
+      "table-bordered",
+      "cards-numbered",
+      "cards-plan",
+      "cards-image",
+      "columns-promo",
+      "cards-accent",
+      "tabs-guide",
+      "cards-icon-link",
+      "tabs-faq",
+      "tabs-video",
+      "cards-product",
+      "tabs-tools",
+      "carousel-review",
+      "cards-list"
+    ]
+  },
+  {
+    "id": "accordion-features",
+    "components": [
+      "accordion-features-item"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
+    ]
+  },
+  {
+    "id": "cards-accent",
+    "components": [
+      "cards-accent-card"
+    ]
+  },
+  {
+    "id": "cards-big-number",
+    "components": [
+      "cards-big-number-card"
+    ]
+  },
+  {
+    "id": "cards-icon-link",
+    "components": [
+      "cards-icon-link-card"
+    ]
+  },
+  {
+    "id": "cards-image",
+    "components": [
+      "cards-image-card"
+    ]
+  },
+  {
+    "id": "cards-list",
+    "components": [
+      "cards-list-card"
+    ]
+  },
+  {
+    "id": "cards-numbered",
+    "components": [
+      "cards-numbered-card"
+    ]
+  },
+  {
+    "id": "cards-plan",
+    "components": [
+      "cards-plan-card"
+    ]
+  },
+  {
+    "id": "cards-product",
+    "components": [
+      "cards-product-card"
+    ]
+  },
+  {
+    "id": "cards-text-grid",
+    "components": [
+      "cards-text-grid-card"
     ]
   },
   {
     "id": "cards",
     "components": [
       "card"
+    ]
+  },
+  {
+    "id": "carousel-review",
+    "components": [
+      "carousel-review-item"
+    ]
+  },
+  {
+    "id": "columns-promo",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "columns-text-image",
+    "components": [
+      "column"
     ]
   },
   {
@@ -37,6 +141,60 @@
       "image",
       "button",
       "title"
+    ]
+  },
+  {
+    "id": "table-bordered",
+    "components": [
+      "table-bordered-row"
+    ]
+  },
+  {
+    "id": "table-bordered-2-columns",
+    "components": [
+      "table-bordered-col-2"
+    ]
+  },
+  {
+    "id": "table-bordered-3-columns",
+    "components": [
+      "table-bordered-col-3"
+    ]
+  },
+  {
+    "id": "table-bordered-4-columns",
+    "components": [
+      "table-bordered-col-4"
+    ]
+  },
+  {
+    "id": "table-bordered-5-columns",
+    "components": [
+      "table-bordered-col-5"
+    ]
+  },
+  {
+    "id": "tabs-faq",
+    "components": [
+      "tabs-faq-item"
+    ]
+  },
+  {
+    "id": "tabs-guide",
+    "components": [
+      "tabs-guide-item"
+    ]
+  },
+  {
+    "id": "tabs-tools",
+    "components": [
+      "tabs-tools-item"
+    ]
+  },
+  {
+    "id": "tabs-video",
+    "components": [
+      "tabs-video-item"
     ]
   }
 ]

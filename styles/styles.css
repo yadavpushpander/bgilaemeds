@@ -1,36 +1,11 @@
-/*
- * Copyright 2020 Adobe. All rights reserved.
- * This file is licensed to you under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License. You may obtain a copy
- * of the License at http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
- * OF ANY KIND, either express or implied. See the License for the specific language
- * governing permissions and limitations under the License.
- */
-
+/* Bajaj design-system tokens (from bajaj-health.figma.tokens.json) */
 :root {
-  /* body sizes */
-  --body-font-size-m: 22px;
-  --body-font-size-s: 19px;
-  --body-font-size-xs: 17px;
-
-  /* heading sizes */
-  --heading-font-size-xxl: 55px;
-  --heading-font-size-xl: 44px;
-  --heading-font-size-l: 34px;
-  --heading-font-size-m: 27px;
-  --heading-font-size-s: 24px;
-  --heading-font-size-xs: 22px;
-
-  /* nav height */
-  --nav-height: 64px;
-
   /* Design system colors */
   --bajaj-color-brand-blue: #005dac;
   --bajaj-color-brand-orange: #f58220;
   --bajaj-color-text-primary: #454545;
+  --bajaj-color-text-strong: #131313;
+  --bajaj-color-link-default: #00e;
   --bajaj-color-black: #000;
   --bajaj-color-white: #fff;
   --bajaj-color-light-blue: #b6d9f2;
@@ -101,6 +76,10 @@
 
   /* Font family */
   --bajaj-font-family-primary: 'Rubik-Regular';
+  --content-gutter: 24px;
+
+  /* Header (53px from 1200px up, see below) */
+  --nav-height: 63px;
 
   /* Font weights */
   --bajaj-font-weight-regular: 400;
@@ -191,33 +170,106 @@
   --bajaj-layout-frame-1440x1024-height: 1024px;
   --bajaj-layout-frame-1280x832-width: 1280px;
   --bajaj-layout-frame-1280x832-height: 832px;
+
+  /* Shared site color aliases */
+  --background-color: var(--bajaj-color-white);
+  --light-color: var(--bajaj-color-surface-light);
+  --dark-color: var(--bajaj-color-text-primary);
+  --text-color: var(--bajaj-color-text-primary);
+  --heading-color: var(--bajaj-color-text-primary);
+  --link-color: var(--bajaj-color-brand-blue);
+  --link-hover-color: var(--brand-primary-hover);
+  --brand-primary: var(--bajaj-color-brand-blue);
+  --brand-primary-hover: #0473d1;
+  --brand-accent: var(--bajaj-color-brand-orange);
+  --brand-accent-hover: rgb(245 130 32 / 60%);
+  --brand-navy: #003770;
+  --brand-blue: #047fb3;
+  --brand-teal: #4dadb9;
+  --light-cyan-color: #c7f4f5;
+  --border-color: #acacac;
+  --ink-color: #131619;
+
+  /* gradients */
+  --gradient-blue: linear-gradient(225deg, #116ea3, #4dadb9);
+  --gradient-dark-blue: linear-gradient(270deg, #003770, #047fb3, #003770);
+  --gradient-light-blue: linear-gradient(rgb(182 217 242 / 0%) 0%, rgb(182 217 242 / 20%) 100%);
+  --gradient-teal: linear-gradient(#177f96 0%, #8adaec 67%, #0d8da9 100%);
+
+  /* fonts */
+  --body-font-family: var(--bajaj-font-family-primary);
+  --heading-font-family: var(--bajaj-font-family-primary);
+
+  /* body sizes */
+  --body-font-size-m: var(--bajaj-font-size-mobile-body-2);
+  --body-font-size-s: var(--bajaj-font-size-mobile-body-3);
+  --body-font-size-xs: var(--bajaj-font-size-mobile-body-4);
+
+  /* heading sizes (mobile) */
+  --heading-font-size-xxl: 32px;
+  --heading-font-size-xl: var(--bajaj-font-size-mobile-heading-1);
+  --heading-font-size-l: var(--bajaj-font-size-mobile-heading-3);
+  --heading-font-size-m: var(--bajaj-font-size-mobile-heading-4);
+  --heading-font-size-s: var(--bajaj-font-size-mobile-heading-5);
+  --heading-font-size-xs: var(--bajaj-font-size-mobile-heading-6);
+
+  /* spacing */
+  --section-padding: 35px;
+  --radius-m: 10px;
+  --radius-s: 8px;
+}
+
+@media (width > 760px) {
+  :root { --content-gutter: 32px; }
 }
 
 @media (width >= 900px) {
   :root {
-    /* body sizes */
-    --body-font-size-m: 18px;
-    --body-font-size-s: 16px;
-    --body-font-size-xs: 14px;
-
-    /* heading sizes */
-    --heading-font-size-xxl: 45px;
-    --heading-font-size-xl: 36px;
-    --heading-font-size-l: 28px;
-    --heading-font-size-m: 22px;
-    --heading-font-size-s: 20px;
-    --heading-font-size-xs: 18px;
+    --heading-font-size-xxl: 40px;
+    --heading-font-size-xl: var(--bajaj-font-size-desktop-heading-4);
+    --heading-font-size-l: var(--bajaj-font-size-desktop-heading-4);
+    --heading-font-size-m: var(--bajaj-font-size-desktop-heading-6);
+    --heading-font-size-s: var(--bajaj-font-size-desktop-body-2);
+    --heading-font-size-xs: var(--bajaj-font-size-desktop-body-3);
   }
 }
+
+@media (width > 1280px) {
+  :root { --content-gutter: 80px; }
+}
+
+@media (width > 1366px) {
+  :root { --content-gutter: 160px; }
+}
+
+/*
+ * Copyright 2020 Adobe. All rights reserved.
+ * This file is licensed to you under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License. You may obtain a copy
+ * of the License at http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR REPRESENTATIONS
+ * OF ANY KIND, either express or implied. See the License for the specific language
+ * governing permissions and limitations under the License.
+ */
+
+/* fallback fonts
+@font-face {
+  font-family: rubik-fallback;
+  size-adjust: 104%;
+  src: local('Arial');
+} */
 
 body {
   display: none;
   margin: 0;
-  background-color: var(--bajaj-color-white);
-  color: var(--bajaj-color-text-primary);
-  font-family: var(--bajaj-font-family-primary);
+  background-color: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
   font-size: var(--body-font-size-m);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 body.appear {
@@ -226,6 +278,12 @@ body.appear {
 
 header {
   height: var(--nav-height);
+}
+
+@media (width >= 1200px) {
+  :root {
+    --nav-height: 53px;
+  }
 }
 
 header .header,
@@ -244,17 +302,31 @@ h3,
 h4,
 h5,
 h6 {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
-  font-family: var(--bajaj-font-family-primary);
-  font-weight: var(--bajaj-font-weight-semibold);
-  line-height: 1.25;
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: var(--heading-color);
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+  line-height: 1.3;
   scroll-margin: 40px;
 }
 
-h1 { font-size: var(--heading-font-size-xxl); }
+
+
+h1 {
+  font-size: var(--heading-font-size-xxl);
+  font-weight: 400;
+  line-height: 1.125;
+}
+
 h2 { font-size: var(--heading-font-size-xl); }
-h3 { font-size: var(--heading-font-size-l); }
+
+h3 {
+  font-size: var(--heading-font-size-l);
+  font-weight: 400;
+  line-height: 1.25;
+}
+
 h4 { font-size: var(--heading-font-size-m); }
 h5 { font-size: var(--heading-font-size-s); }
 h6 { font-size: var(--heading-font-size-xs); }
@@ -265,8 +337,8 @@ ol,
 ul,
 pre,
 blockquote {
-  margin-top: 0.8em;
-  margin-bottom: 0.25em;
+  margin-top: 0;
+  margin-bottom: 12px;
 }
 
 code,
@@ -277,7 +349,7 @@ pre {
 pre {
   padding: 16px;
   border-radius: 8px;
-  background-color: var(--bajaj-color-surface-light);
+  background-color: var(--light-color);
   overflow-x: auto;
   white-space: pre;
 }
@@ -295,22 +367,44 @@ button {
 
 /* links */
 a:any-link {
-  color: var(--bajaj-color-brand-blue);
+  color: var(--link-color);
   text-decoration: none;
   overflow-wrap: break-word;
+  transition: color 0.3s ease-in, background-color 0.3s ease-in, border-color 0.3s ease-in;
 }
 
 a:hover {
-  color: var(--bajaj-color-navy-243b84);
-  text-decoration: underline;
+  color: var(--link-hover-color);
+}
+
+a:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
 }
 
 /* buttons */
+main .button-container {
+  display: inline;
+}
+
+main a.button:any-link {
+  background: none;
+  border: none;
+  border-radius: 0;
+  color: var(--link-color);
+  font-size: inherit;
+  font-weight: inherit;
+  padding: 0;
+  margin: 0;
+  text-decoration: underline;
+  white-space: normal;
+}
+
 p.button-wrapper {
   margin: 12px 0;
 }
 
-a.button:any-link,
+main a.button:any-link,
 button.button {
   box-sizing: border-box;
   display: inline-flex;
@@ -318,104 +412,100 @@ button.button {
   justify-content: center;
   max-width: 100%;
   margin: 0;
-  border: 2px solid transparent;
-  border-radius: 2.4em;
-  padding: 0.5em 1.2em;
-  font: inherit;
-  font-weight: var(--bajaj-font-weight-medium);
-  line-height: 1.25;
+  border: 1px solid transparent;
+  border-radius: var(--radius-m);
+  padding: 15px 30px;
+  font-family: var(--body-font-family);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
   text-decoration: none;
   cursor: pointer;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  transition: color 0.3s ease-in, background-color 0.3s ease-in, border-color 0.3s ease-in;
 }
 
-a.button[aria-disabled="true"],
+main a.button[aria-disabled="true"],
 button.button:disabled {
   cursor: not-allowed;
   pointer-events: none;
+  opacity: 0.5;
 }
 
-a.button.primary,
+/* primary: brand blue (e.g. Get Quote) */
+main a.button.primary,
 button.button.primary {
-  border-color: var(--bajaj-color-text-primary);
-  background-color: var(--bajaj-color-text-primary);
-  color: var(--bajaj-color-white);
+  border-color: var(--brand-primary);
+  background-color: var(--brand-primary);
+  color: #fff;
 }
 
-a.button.primary:hover,
-a.button.primary:focus-visible,
+main a.button.primary:hover,
+main a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--bajaj-color-neutral-585653);
-  background-color: var(--bajaj-color-neutral-585653);
-  color: var(--bajaj-color-surface-light);
+  border-color: var(--brand-primary-hover);
+  background-color: var(--brand-primary-hover);
+  color: #fff;
 }
 
-a.button.primary[aria-disabled="true"],
-a.button.primary[aria-disabled="true"]:hover,
-a.button.primary[aria-disabled="true"]:focus-visible,
-button.button.primary:disabled,
-button.button.primary:disabled:hover,
-button.button.primary:disabled:focus-visible {
-  background-color: var(--bajaj-color-surface-light);
-  border-color: var(--bajaj-color-surface-light);
-  color: var(--bajaj-color-neutral-585653);
-}
-
-a.button.secondary,
+/* secondary: outlined (e.g. Download, View All) */
+main a.button.secondary,
 button.button.secondary {
-  border-color: var(--bajaj-color-text-primary);
+  border-color: var(--dark-color);
   background-color: transparent;
-  color: var(--bajaj-color-text-primary);
+  color: var(--dark-color);
 }
 
-a.button.secondary:hover,
-a.button.secondary:focus-visible,
+main a.button.secondary:hover,
+main a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--bajaj-color-neutral-585653);
-  background-color: var(--bajaj-color-surface-light);
-  color: var(--bajaj-color-neutral-585653);
+  border-color: var(--brand-primary-hover);
+  background-color: var(--brand-primary-hover);
+  color: #fff;
 }
 
-a.button.secondary[aria-disabled="true"],
-a.button.secondary[aria-disabled="true"]:hover,
-a.button.secondary[aria-disabled="true"]:focus-visible,
-button.button.secondary:disabled,
-button.button.secondary:disabled:hover,
-button.button.secondary:disabled:focus-visible {
-  background-color: var(--bajaj-color-surface-light);
-  border-color: var(--bajaj-color-surface-light);
-  color: var(--bajaj-color-neutral-585653);
-}
-
-/* high-impact call-to-action */
-a.button.accent,
+/* accent: brand orange (e.g. Book An Appointment) */
+main a.button.accent,
 button.button.accent {
-  border-color: var(--bajaj-color-brand-blue);
-  background-color: var(--bajaj-color-brand-blue);
-  color: var(--bajaj-color-white);
+  border-color: var(--brand-accent);
+  background-color: var(--brand-accent);
+  color: #fff;
 }
 
-a.button.accent:hover,
-a.button.accent:focus-visible,
+main a.button.accent:hover,
+main a.button.accent:focus-visible,
 button.button.accent:hover,
 button.button.accent:focus-visible {
-  border-color: var(--bajaj-color-navy-243b84);
-  background-color: var(--bajaj-color-navy-243b84);
+  border-color: transparent;
+  background-color: var(--brand-accent-hover);
+  color: #fff;
 }
 
-a.button.accent[aria-disabled="true"],
-a.button.accent[aria-disabled="true"]:hover,
-a.button.accent[aria-disabled="true"]:focus-visible,
-button.button.accent:disabled,
-button.button.accent:disabled:hover,
-button.button.accent:disabled:focus-visible {
-  background-color: var(--bajaj-color-surface-light);
-  border-color: var(--bajaj-color-surface-light);
-  color: var(--bajaj-color-neutral-585653);
+/* standalone CTA links authored on their own line in default content */
+main .default-content-wrapper p > a:only-child:not(.button) {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgb(69 69 69 / 50%);
+  border-radius: var(--radius-s);
+  padding: 6px 14px;
+  color: var(--dark-color);
+  font-size: var(--bajaj-font-size-mobile-button-link-small);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.54px;
+}
+
+main .default-content-wrapper p > a:only-child:not(.button):hover {
+  border-color: var(--dark-color);
+  background-color: #fff;
+}
+
+main .section.cards-icon-link-container .default-content-wrapper p > a:only-child:not(.button) {
+  font-size: var(--bajaj-font-size-desktop-button-link-normal);
 }
 
 main img {
@@ -436,30 +526,407 @@ main img {
 }
 
 /* sections */
+/* stylelint-disable no-descending-specificity */
 main > .section {
-  margin: 40px 0;
+  margin: 0;
+  padding: var(--section-padding) 0;
 }
 
 main > .section > div {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 24px;
+  margin: 0 auto;
+  padding-inline: var(--content-gutter);
+  box-sizing: content-box;
+}
+
+main > .section > div + div {
+  margin-top: 16px;
 }
 
 main > .section:first-of-type {
   margin-top: 0;
 }
 
+main .section .default-content-wrapper h2 {
+  margin-bottom: 20px;
+  font-size: var(--heading-font-size-xl);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* block-title headings (e.g. Quick Overview, At a Glance): bold */
+main .section:is(.cards-big-number-container, .table-bordered-container) .default-content-wrapper h2 {
+  font-weight: var(--bajaj-font-weight-bold);
+}
+
+/* plain section titles (e.g. Why Insure, Download Policy Document, FAQ, Tools): regular, black */
+main .section:is(
+  .cards-image-container,
+  .cards-icon-link-container,
+  .tabs-faq-container,
+  .cards-product-container,
+  .tabs-tools-container
+) .default-content-wrapper h2 {
+  color: var(--bajaj-color-black);
+  font-weight: var(--bajaj-font-weight-regular);
+  text-transform: none;
+}
+
+main .section.table-bordered-container .default-content-wrapper h2,
+main .section.dark .default-content-wrapper h2 {
+  text-transform: none;
+}
+
+main .section.tabs-faq-container .default-content-wrapper h2 {
+  font-size: var(--bajaj-font-size-mobile-heading-3);
+}
+
+/* light grey bands (e.g. Why Choose, Popular Searches): large ink heading */
+main .section.light-grey .default-content-wrapper h2 {
+  color: var(--ink-color);
+  font-weight: var(--bajaj-font-weight-regular);
+  text-transform: none;
+}
+
+main .section .default-content-wrapper p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* intro copy above numbered cards and the comparison table is smaller on mobile */
+main .section:is(.cards-numbered-container, .table-bordered-container) .default-content-wrapper p {
+  font-size: var(--bajaj-font-size-mobile-body-3);
+}
+
+main .section.table-bordered-container .default-content-wrapper p {
+  color: #555;
+}
+
+/* section metadata: colors */
+main .section.light,
+main .section.highlight,
+main .section.light-grey {
+  background-color: var(--light-color);
+}
+
+main .section.light-grey {
+  padding: 57px 0 37px;
+}
+
+main .section.light-cyan {
+  background-color: var(--light-cyan-color);
+}
+
+main .section.light-blue-gradient {
+  background: var(--gradient-light-blue), #fff;
+}
+
+main .section.light-blue {
+  background-color: #82b5e0;
+}
+
+main .section.grey {
+  background-color: #f1f1f1;
+}
+
+/* wide band: wider content, large dark heading with a muted intro (list cards) */
+main .section.wide {
+  padding: 40px 0;
+}
+
+main .section.wide > div {
+  max-width: 1400px;
+  padding: 0 20px;
+}
+
+main .section.wide .default-content-wrapper h2 {
+  margin: 0 0 12px;
+  color: #131619;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: normal;
+  text-transform: none;
+}
+
+main .section.wide .default-content-wrapper p {
+  margin: 0;
+  color: rgb(19 22 25 / 69%);
+  font-size: 18px;
+  line-height: normal;
+}
+
+main .section.wide > .default-content-wrapper + div {
+  margin-top: 20px;
+}
+
+main .section.wide > div + .default-content-wrapper {
+  margin-top: 20px;
+}
+
+main .section.wide > div + .default-content-wrapper p {
+  color: #000;
+  font-size: 13px;
+}
+
+main .section.blue-gradient {
+  background: var(--gradient-blue);
+  color: #fff;
+  padding: 48px 0;
+  overflow: hidden;
+}
+
+main .section.dark-blue-gradient {
+  background: var(--gradient-dark-blue);
+  padding: 10px 0 5px;
+}
+
+main .section.teal-gradient {
+  background: var(--gradient-teal);
+  overflow: hidden;
+}
+
+main .section.dark {
+  background-color: var(--dark-color);
+  box-shadow: inset 0 0 150px #000;
+  color: #fff;
+}
+
+main .section.blue-gradient .default-content-wrapper h1,
+main .section.blue-gradient .default-content-wrapper h2,
+main .section.blue-gradient .default-content-wrapper h3,
+main .section.dark h1,
+main .section.dark h2,
+main .section.dark h3,
+main .section.dark p {
+  color: #fff;
+}
+
+main .section.dark .default-content-wrapper h2 {
+  font-weight: 400;
+}
+
+main .section.dark .default-content-wrapper p > a:only-child:not(.button) {
+  border-color: transparent;
+  background-color: var(--brand-accent);
+  color: #fff;
+  font-size: var(--bajaj-font-size-mobile-button-link-medium);
+  padding: 8px 32px;
+  border-radius: var(--radius-m);
+  letter-spacing: normal;
+}
+
+/* large decorative eyebrow text (e.g. "Health Insurance", "Step-by-Step Guide") */
+main .section.blue-gradient .default-content-wrapper > p:first-child,
+main .section.teal-gradient .default-content-wrapper > p:first-child,
+main .section.blue-gradient .default-content-wrapper > .prosemirror-editor:first-child p,
+main .section.teal-gradient .default-content-wrapper > .prosemirror-editor:first-child p {
+  margin: 0 0 16px;
+  background: linear-gradient(#fff 0%, rgb(255 255 255 / 0%) 100%);
+  background-clip: text;
+  color: transparent;
+  font-size: 55px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+/* step-by-step guide subtitle */
+main .section.teal-gradient .default-content-wrapper h3 {
+  color: var(--bajaj-color-black);
+  font-size: var(--bajaj-font-size-desktop-heading-4);
+  line-height: var(--bajaj-line-height-desktop-heading-5);
+}
+
+/* centered blue-gradient band (e.g. plan cards): dark centered heading */
+main .section.blue-gradient.centered .default-content-wrapper {
+  text-align: center;
+}
+
+main .section.blue-gradient.centered .default-content-wrapper > p:first-child,
+main .section.blue-gradient.centered .default-content-wrapper > .prosemirror-editor:first-child p {
+  margin-bottom: 0;
+  white-space: nowrap;
+}
+
+main .section.blue-gradient.centered .default-content-wrapper picture img {
+  height: 200px;
+  width: auto;
+}
+
 @media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
+  main .section.blue-gradient.centered .default-content-wrapper picture img {
+    height: 280px;
   }
 }
 
-/* section metadata */
-main .section.light,
-main .section.highlight {
-  background-color: var(--bajaj-color-surface-light);
+main .section.blue-gradient.centered .default-content-wrapper h2 {
+  color: #000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* heading row: section heading with a single CTA link on the right */
+main .section .default-content-wrapper:has(> h2:first-child + p:last-child > a:only-child) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+main .section .default-content-wrapper:has(> h2:first-child + p:last-child > a:only-child) > * {
+  margin-bottom: 0;
+}
+
+/* breadcrumb bar */
+main .section.dark-blue-gradient ul {
+  display: flex;
+  flex-wrap: wrap;
   margin: 0;
-  padding: 40px 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .section.dark-blue-gradient li {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-size: 16px;
+}
+
+main .section.dark-blue-gradient li + li::before {
+  content: '›';
+  color: rgb(255 255 255 / 54%);
+}
+
+main .section.dark-blue-gradient li:last-child:not(:has(a)) {
+  padding: 10px 15px;
+}
+
+main .section.dark-blue-gradient a:any-link {
+  display: inline-block;
+  padding: 10px 15px;
+  color: rgb(255 255 255 / 54%);
+  font-size: 16px;
+}
+
+main .section.dark-blue-gradient li:first-child a:any-link {
+  padding-left: 0;
+}
+
+main .section.dark-blue-gradient li:last-child a:any-link,
+main .section.dark-blue-gradient a:hover {
+  color: #fff;
+}
+
+/* popular searches: pill links */
+main .section.light-grey .default-content-wrapper p:has(> a + a) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 0;
+}
+
+main .section.light-grey .default-content-wrapper p:has(> a + a) > a:any-link {
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  background-color: #fff;
+  padding: 12px 10px;
+  color: var(--ink-color);
+  font-size: var(--bajaj-font-size-mobile-body-4);
+  line-height: 1.2;
+}
+
+main .section.light-grey .default-content-wrapper p:has(> a + a) > a:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+
+@media (width >= 900px) {
+  main .section.wide .default-content-wrapper h2,
+  main .section.light-grey .default-content-wrapper h2 {
+    font-size: 32px;
+  }
+
+  main .section.tabs-faq-container .default-content-wrapper h2 {
+    font-size: var(--bajaj-font-size-desktop-heading-4);
+  }
+
+  main .section:is(.cards-numbered-container, .table-bordered-container) .default-content-wrapper p {
+    font-size: var(--bajaj-font-size-desktop-body-3);
+  }
+
+  /* cards-accent intro copy is smaller on desktop */
+  main .section.cards-accent-container .default-content-wrapper p {
+    font-size: var(--bajaj-font-size-desktop-body-4);
+  }
+
+  main .default-content-wrapper p > a:only-child:not(.button) {
+    font-size: var(--bajaj-font-size-desktop-button-link-medium);
+  }
+
+  main .section.dark .default-content-wrapper p > a:only-child:not(.button) {
+    font-size: var(--bajaj-font-size-desktop-body-2);
+  }
+
+  main .section.light-grey .default-content-wrapper p:has(> a + a) > a:any-link {
+    font-size: var(--bajaj-font-size-desktop-body-4);
+  }
+}
+
+/* split layout: default content and blocks side by side */
+@media (width >= 900px) {
+  main .section.blue-gradient .default-content-wrapper > p:first-child,
+  main .section.teal-gradient .default-content-wrapper > p:first-child,
+  main .section.blue-gradient .default-content-wrapper > .prosemirror-editor:first-child p,
+  main .section.teal-gradient .default-content-wrapper > .prosemirror-editor:first-child p {
+    font-size: 120px;
+    line-height: 1;
+  }
+
+  main .section.teal-gradient .default-content-wrapper > p:first-child,
+  main .section.teal-gradient .default-content-wrapper > .prosemirror-editor:first-child p {
+    font-size: 80px;
+    line-height: 92px;
+  }
+
+  main .section.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 40px;
+    max-width: none;
+    padding-inline: var(--content-gutter);
+  }
+
+  main .section.split > div {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+
+  main .section.split > div + div {
+    margin-top: 0;
+  }
+
+  main .section.split > div:first-child:nth-last-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  main .section.blue-gradient.split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 700px);
+  }
+
+  main .section.teal-gradient.split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
+  }
+
+  main .section.dark {
+    box-shadow: inset 0 0 188px 150px #000;
+  }
+
+  /* main>.section>div {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 16px;
+} */
 }

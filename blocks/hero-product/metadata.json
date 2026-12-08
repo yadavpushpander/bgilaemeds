@@ -1,0 +1,38 @@
+{
+  "variantName": "hero-product",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Product page hero: eyebrow, H1 title, illustration and primary CTA",
+    "description": "section-1: Full-width blue/teal linear gradient (225deg, #116ea3 -> #4dadb9); large decorative \"Health Insurance\" eyebrow text, illustration left, white rounded panel right with Get Quote CTA and collapsible items.",
+    "sectionStyles": [
+      {
+        "section": "section-1",
+        "style": "blue-gradient, split"
+      }
+    ]
+  },
+  "contentPattern": {
+    "structure": "Row 1: illustration image. Row 2: eyebrow paragraph, H1, CTA link",
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "image (illustration)"
+        ]
+      },
+      {
+        "row": 2,
+        "cells": [
+          "eyebrow paragraph, H1 title, CTA link"
+        ]
+      }
+    ],
+    "sourceContent": "section-1 (Product hero with key-features panel): Eyebrow \"Health Insurance\", H1 \"Comprehensive Health Insurance\", illustration image, Get Quote CTA"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Top of product/plan pages; pair with accordion-features in a split section.",
+  "reuseGuidance": "Reuse hero-product wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

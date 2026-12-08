@@ -1,0 +1,70 @@
+{
+  "definitions": [
+    {
+      "title": "Carousel Review",
+      "id": "carousel-review",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Carousel Review",
+              "filter": "carousel-review"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Carousel Review Item",
+      "id": "carousel-review-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Review",
+              "model": "carousel-review-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "carousel-review-item",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "media_image",
+          "label": "Avatar",
+          "multi": false
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "media_imageAlt",
+          "value": "",
+          "label": "Avatar Alt"
+        },
+        {
+          "component": "richtext",
+          "name": "content_text",
+          "value": "",
+          "label": "Review (title, quote, name, city, rating, date)",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "carousel-review",
+      "components": [
+        "carousel-review-item"
+      ]
+    }
+  ]
+}

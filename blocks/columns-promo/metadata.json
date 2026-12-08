@@ -1,0 +1,28 @@
+{
+  "variantName": "columns-promo",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": {
+    "purpose": "Rounded gradient promo banner: illustration beside heading, text and CTA or store badges",
+    "description": "section-12: White section; the block is a rounded light-blue-to-blue gradient banner with illustration left and white H2, text and orange CTA right.\nsection-25: White section; block is rounded cyan-to-blue gradient banner with phone mockup left, white H2, text and store badges right.",
+    "sectionStyles": []
+  },
+  "contentPattern": {
+    "structure": "one row: image column | H2, paragraph, CTA link or linked badge images",
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "column 1 content (text or image)",
+          "column 2 content (image or text + CTA)"
+        ]
+      }
+    ],
+    "sourceContent": "section-12 (Meet Our Expert): Illustration | H2 \"Meet Our Expert For Assistance\", paragraph, Book An Appointment CTA\nsection-25 (Download App): Phone image | H2 \"Download Bajaj General App\", text, Google Play and App Store badge links"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for expert-help and app-download banners.",
+  "reuseGuidance": "Reuse columns-promo wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

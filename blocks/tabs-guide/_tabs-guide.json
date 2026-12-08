@@ -1,0 +1,131 @@
+{
+  "definitions": [
+    {
+      "title": "Tabs Guide",
+      "id": "tabs-guide",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Tabs Guide",
+              "model": "tabs-guide",
+              "filter": "tabs-guide"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Tabs Guide Item",
+      "id": "tabs-guide-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Tabs Guide Item",
+              "model": "tabs-guide-item",
+              "title": "Tab Name",
+              "content_headingType": "h3"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "tabs-guide",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Card Title",
+          "description": "Optional heading shown at the top of the card, above the tabs"
+        },
+        {
+          "component": "multiselect",
+          "name": "classes",
+          "label": "Options",
+          "valueType": "string",
+          "value": "",
+          "options": [
+            {
+              "name": "Coverage Grid",
+              "value": "coverage-grid"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tabs-guide-item",
+      "fields": [
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "title",
+          "value": "",
+          "label": "Tab Title"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "content_heading",
+          "value": "",
+          "label": "Heading"
+        },
+        {
+          "component": "select",
+          "valueType": "string",
+          "name": "content_headingType",
+          "value": "",
+          "label": "Heading Type",
+          "options": [
+            {
+              "name": "H3",
+              "value": "h3"
+            },
+            {
+              "name": "H4",
+              "value": "h4"
+            },
+            {
+              "name": "H5",
+              "value": "h5"
+            },
+            {
+              "name": "H6",
+              "value": "h6"
+            }
+          ]
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "content_image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "richtext",
+          "name": "content_richtext",
+          "value": "",
+          "label": "Content",
+          "valueType": "string"
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "tabs-guide",
+      "components": [
+        "tabs-guide-item"
+      ]
+    }
+  ]
+}

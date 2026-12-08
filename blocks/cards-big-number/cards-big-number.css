@@ -1,0 +1,142 @@
+/* Source: .listCards .num-block (bajajgeneralinsurance.com) */
+.cards-big-number {
+  margin-top: 32px;
+}
+
+.cards-big-number > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 25.6px;
+}
+
+.cards-big-number > ul > li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 32px 16px;
+  border-radius: 14px;
+  background-color: var(--bajaj-color-white);
+}
+
+.cards-big-number .cards-big-number-card-image {
+  flex: 0 0 auto;
+  line-height: 0;
+}
+
+.cards-big-number .cards-big-number-card-image img {
+  width: 48px;
+  height: auto;
+}
+
+.cards-big-number .cards-big-number-card-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  color: #282828;
+  font-size: var(--body-font-size-s);
+  line-height: 24px;
+}
+
+.cards-big-number .cards-big-number-card-body p {
+  margin: 0;
+}
+
+.cards-big-number .cards-big-number-card-body strong {
+  font-weight: var(--bajaj-font-weight-bold);
+}
+
+.cards-big-number .cards-big-number-number,
+.cards-big-number .cards-big-number-card-body p.cards-big-number-number {
+  flex: 0 1 auto;
+  width: 225px;
+  margin: 0;
+  color: var(--brand-primary);
+  font-size: 50px;
+  font-weight: var(--bajaj-font-weight-bold);
+  line-height: normal;
+  text-align: center;
+}
+
+/* mobile "Read More" toggle (created by block JS when there are more than 4 items) */
+.cards-big-number:not(.cards-big-number-expanded) li.cards-big-number-extra {
+  display: none;
+}
+
+.cards-big-number .cards-big-number-toggle {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 136px;
+  margin: 32px auto 0;
+  padding: 8px 12px;
+  border: 1px solid var(--brand-primary);
+  border-radius: var(--radius-s);
+  background-color: var(--bajaj-color-white);
+  color: var(--brand-primary);
+  font-family: var(--body-font-family);
+  font-size: var(--body-font-size-m);
+  font-weight: var(--bajaj-font-weight-bold);
+  line-height: 16px;
+  text-align: start;
+  cursor: pointer;
+}
+
+.cards-big-number .cards-big-number-toggle::after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  width: 0;
+  height: 0;
+  margin-left: 20.8px;
+  padding: 3px;
+  border: solid var(--brand-primary);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.cards-big-number .cards-big-number-toggle[aria-expanded="true"]::after {
+  top: 15px;
+  transform: rotate(-135deg);
+}
+
+.cards-big-number .cards-big-number-toggle:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+@media (width > 480px) {
+  .cards-big-number .cards-big-number-number,
+  .cards-big-number .cards-big-number-card-body p.cards-big-number-number {
+    width: 100px;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-big-number > ul {
+    gap: 41.6px;
+  }
+
+  .cards-big-number > ul > li {
+    width: 47%;
+    padding: 32px;
+  }
+
+  .cards-big-number .cards-big-number-card-body {
+    font-size: var(--body-font-size-m);
+  }
+
+  .cards-big-number:not(.cards-big-number-expanded) li.cards-big-number-extra {
+    display: flex;
+  }
+
+  .cards-big-number .cards-big-number-toggle {
+    display: none;
+  }
+}

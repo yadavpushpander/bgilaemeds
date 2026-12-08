@@ -1,0 +1,67 @@
+/* columns-text-image: values from source .textBanner_container (computed + authored rules) */
+
+/* mobile: image stacked above text (source flex-direction: column-reverse, gap 0) */
+.columns-text-image > div {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.columns-text-image > div > div {
+  width: 100%;
+}
+
+.columns-text-image .columns-text-image-text-col {
+  color: var(--text-color);
+}
+
+.columns-text-image .columns-text-image-text-col p {
+  margin: 0;
+  font-size: var(--body-font-size-s);
+  font-weight: var(--bajaj-font-weight-regular);
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+.columns-text-image .columns-text-image-text-col strong,
+.columns-text-image .columns-text-image-text-col b {
+  font-weight: var(--bajaj-font-weight-bold);
+}
+
+.columns-text-image .columns-text-image-img-col {
+  line-height: 0;
+  text-align: center;
+}
+
+.columns-text-image .columns-text-image-img-col picture {
+  display: block;
+}
+
+.columns-text-image .columns-text-image-img-col img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+@media (width >= 900px) {
+  .columns-text-image > div {
+    flex-direction: row;
+    gap: 20px;
+  }
+
+  .columns-text-image .columns-text-image-text-col {
+    width: 75%;
+  }
+
+  .columns-text-image .columns-text-image-img-col {
+    width: 20%;
+  }
+
+  .columns-text-image .columns-text-image-text-col p {
+    font-size: var(--body-font-size-m);
+  }
+}

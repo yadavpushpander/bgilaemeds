@@ -1,0 +1,33 @@
+{
+  "variantName": "cards-text-grid",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Chrome-less two-column grid of heading + paragraph reasons",
+    "description": "section-5: Very light grey-blue background; 2-column grid of H3 + paragraph items, no card chrome, bottom rule.",
+    "sectionStyles": [
+      {
+        "section": "section-5",
+        "style": "light-grey"
+      }
+    ]
+  },
+  "contentPattern": {
+    "structure": "one row per item: optional image | H3 + paragraph",
+    "rows": [
+      {
+        "row": "n (one per card)",
+        "cells": [
+          "image or icon (optional; omitted for text-only cards)",
+          "text: number/title (heading where it is one), description, CTA link"
+        ]
+      }
+    ],
+    "sourceContent": "section-5 (Why Choose Bajaj General): 6 reasons (H3 + paragraph) in a 2-column grid"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for \"Why choose us\" style reason lists.",
+  "reuseGuidance": "Reuse cards-text-grid wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}

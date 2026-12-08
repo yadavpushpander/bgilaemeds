@@ -1,0 +1,28 @@
+{
+  "variantName": "cards-plan",
+  "baseBlock": "cards",
+  "canonicalModel": "collection",
+  "visualCharacteristics": {
+    "purpose": "Plan cards (icon, title, check-list, CTA) in a slider on a gradient panel",
+    "description": "section-9: White section; the block itself is a rounded teal-gradient panel with uppercase title, 3 frosted plan cards (icon, title, wishlist heart, check-list, Get Secure button, BestSeller badge) and pagination dots.",
+    "sectionStyles": []
+  },
+  "contentPattern": {
+    "structure": "one row per plan: icon | H3 title, optional emphasised badge paragraph (e.g. *BestSeller*), bulleted list, CTA link",
+    "rows": [
+      {
+        "row": "n (one per card)",
+        "cells": [
+          "image or icon (optional; omitted for text-only cards)",
+          "text: number/title (heading where it is one), description, CTA link"
+        ]
+      }
+    ],
+    "sourceContent": "section-9 (Comprehensive Health plans): Plan cards: My Health Care Plan, Extra Care Plus, Global Health Care, Aapke Liye (icon, title, 2 bullet points, Get Secure link to plan page)"
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "sourceUrl": "https://www.bajajgeneralinsurance.com/health-insurance-plans/comprehensive-health-insurance.html",
+  "usage": "Use for plan pickers on product pages.",
+  "reuseGuidance": "Reuse cards-plan wherever the same structure appears; add an option class rather than forking for colour or spacing differences."
+}
