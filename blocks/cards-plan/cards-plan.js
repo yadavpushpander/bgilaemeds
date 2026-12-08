@@ -1,6 +1,42 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
+import {
+  getUserId, getWishlist, openWishlist, productUrl, toggleWishlist,
+} from '../../scripts/wishlist.js';
+
+function addWishlistButton(header, item) {
+  const button = document.createElement('button');
+  const status = document.createElement('span');
+  button.type = 'button';
+  button.className = 'cards-plan-wishlist';
+  button.setAttribute('aria-label', `Wishlist: ${item.name}`);
+  button.innerHTML = `<svg viewBox="0 0 28 26" width="28" height="26" aria-hidden="true">
+    <path d="M14 24 3.6 13.6C-2.6 7.4 5.7-1.7 12 4.4l2 2 2-2c6.3-6.1 14.6 3 8.4 9.2L14 24Z"/>
+  </svg>`;
+  status.setAttribute('role', 'status');
+  status.className = 'cards-plan-wishlist-status';
+  const update = () => {
+    const saved = getWishlist().some(({ url }) => url === item.url);
+    button.setAttribute('aria-pressed', String(saved));
+  };
+  button.addEventListener('click', () => {
+    status.textContent = '';
+    if (!getUserId()) {
+      openWishlist();
+      return;
+    }
+    try {
+      toggleWishlist(item);
+    } catch {
+      status.textContent = 'Unable to update your wishlist. Please try again.';
+    }
+  });
+  document.addEventListener('wishlistchange', update);
+  window.addEventListener('storage', update);
+  update();
+  header.append(button, status);
+}
 
 /**
  * Plan cards (icon, title, check-list, CTA) in a horizontal slider.
@@ -32,11 +68,14 @@ export default function decorate(block) {
     });
     const image = li.querySelector('.cards-plan-card-image');
     const heading = li.querySelector('.cards-plan-card-body h3');
-    if (image && heading) {
+    if (heading) {
       const header = document.createElement('div');
       header.className = 'cards-plan-card-header';
       heading.before(header);
-      header.append(image, heading);
+      if (image) header.append(image);
+      header.append(heading);
+      const url = productUrl(li.querySelector('.cards-plan-card-body a[href]')?.getAttribute('href'));
+      if (url) addWishlistButton(header, { name: heading.textContent.trim(), url });
     }
     ul.append(li);
   });

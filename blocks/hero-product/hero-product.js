@@ -99,12 +99,22 @@ function buildQuoteForm(termsLink, settings) {
   return form;
 }
 
+function detachLink(link) {
+  const paragraph = link.closest('p');
+  if (paragraph?.textContent.trim() === link.textContent.trim() && !paragraph.querySelector('img')) {
+    paragraph.remove();
+  } else {
+    link.remove();
+  }
+}
+
 /**
  * Product hero: an illustration row and a content row (eyebrow, H1, CTA).
  * @param {Element} block the block element
  */
 export default function decorate(block) {
   const settings = new Map();
+  let quoteLink;
   [...block.children].forEach((row) => {
     const [keyCell, valueCell] = row.children;
     if (row.children.length === 2) {
@@ -119,7 +129,17 @@ export default function decorate(block) {
         row.remove();
         return;
       }
+      if (key === 'quoteLink') quoteLink = valueCell.querySelector('a[href]');
       if (['image', 'text', 'quoteLink'].includes(key)) keyCell.remove();
+    } else {
+      const links = row.querySelectorAll('a[href]');
+      const [link] = links;
+      // Unkeyed markup renders the dedicated link as a standalone row.
+      if (links.length === 1 && row.textContent.trim() === link.textContent.trim()
+        && !row.querySelector('picture, h1, h2, h3, h4, h5, h6')
+        && !/^terms?\s*(?:&|and)\s*conditions$/i.test(link.textContent.trim())) {
+        quoteLink = link;
+      }
     }
     const hasPicture = !!row.querySelector('picture');
     const hasText = row.textContent.trim() !== '';
@@ -137,16 +157,15 @@ export default function decorate(block) {
 
   const contentRows = [...block.querySelectorAll(':scope > .hero-product-content')];
   const links = contentRows.flatMap((row) => [...row.querySelectorAll('a[href]')]);
-  const termsLink = links.find((link) => /^terms\s*(?:&|and)\s*conditions$/i.test(link.textContent.trim()));
-  const hasQuoteLink = links.some((link) => link !== termsLink && link.getAttribute('href').trim());
-  if (termsLink) {
-    const paragraph = termsLink.closest('p');
-    termsLink.remove();
-    if (paragraph && !paragraph.textContent.trim() && !paragraph.children.length) {
-      paragraph.remove();
-    }
-  }
-  if (!hasQuoteLink) {
+  const termsLink = links.find((link) => link !== quoteLink
+    && /^terms?\s*(?:&|and)\s*conditions$/i.test(link.textContent.trim()));
+  if (termsLink) detachLink(termsLink);
+  links.filter((link) => link !== quoteLink && /^get\s+quote$/i.test(link.textContent.trim()))
+    .forEach(detachLink);
+  if (quoteLink?.getAttribute('href').trim()) {
+    const cta = quoteLink.closest('p') || quoteLink;
+    cta.classList.add('hero-product-quote-cta');
+  } else {
     const form = buildQuoteForm(termsLink, settings);
     const content = contentRows.find((row) => row.querySelector('h1, h2, h3, h4, h5, h6'))
       || contentRows[0];

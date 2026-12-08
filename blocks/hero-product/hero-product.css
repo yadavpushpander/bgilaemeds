@@ -69,7 +69,7 @@ main .hero-product .hero-product-content a:focus-visible {
   height: auto;
 }
 
-.hero-product .hero-product-quote-form {
+:is(.hero-product, .accordion-features) .hero-product-quote-form {
   display: grid;
   gap: 16px;
   box-sizing: border-box;
@@ -80,14 +80,19 @@ main .hero-product .hero-product-content a:focus-visible {
   color: var(--bajaj-color-black);
 }
 
-.hero-product .hero-product-quote-form label {
+.accordion-features > .hero-product-quote-form {
+  margin-bottom: 26px;
+  padding: 0;
+}
+
+:is(.hero-product, .accordion-features) .hero-product-quote-form label {
   display: grid;
   gap: 6px;
   font-size: 16px;
 }
 
-.hero-product .hero-product-quote-form input:not([type='checkbox']),
-.hero-product .hero-product-quote-form button {
+:is(.hero-product, .accordion-features) .hero-product-quote-form input:not([type='checkbox']),
+:is(.hero-product, .accordion-features) .hero-product-quote-form button {
   box-sizing: border-box;
   width: 100%;
   min-height: 44px;
@@ -97,20 +102,20 @@ main .hero-product .hero-product-content a:focus-visible {
   font: inherit;
 }
 
-.hero-product .hero-product-quote-form .hero-product-quote-consent {
+:is(.hero-product, .accordion-features) .hero-product-quote-form .hero-product-quote-consent {
   grid-template-columns: auto 1fr;
   align-items: start;
   gap: 8px;
 }
 
-.hero-product .hero-product-quote-consent input[type='checkbox'] {
+:is(.hero-product, .accordion-features) .hero-product-quote-consent input[type='checkbox'] {
   width: 18px;
   height: 18px;
   margin: 3px 0 0;
   accent-color: var(--brand-primary);
 }
 
-main .hero-product .hero-product-content .hero-product-quote-form a:any-link {
+main :is(.hero-product .hero-product-content, .accordion-features) .hero-product-quote-form a:any-link {
   justify-self: start;
   width: auto;
   padding: 0;
@@ -122,7 +127,7 @@ main .hero-product .hero-product-content .hero-product-quote-form a:any-link {
   text-decoration: underline;
 }
 
-.hero-product .hero-product-quote-form button {
+:is(.hero-product, .accordion-features) .hero-product-quote-form button {
   border: 0;
   background: var(--brand-primary);
   color: var(--bajaj-color-white);
@@ -130,16 +135,16 @@ main .hero-product .hero-product-content .hero-product-quote-form a:any-link {
   cursor: pointer;
 }
 
-.hero-product .hero-product-quote-form button:disabled {
+:is(.hero-product, .accordion-features) .hero-product-quote-form button:disabled {
   opacity: 0.65;
   cursor: wait;
 }
 
-.hero-product .hero-product-quote-form [role='status'] {
+:is(.hero-product, .accordion-features) .hero-product-quote-form [role='status'] {
   margin: 0;
 }
 
-.hero-product .hero-product-quote-form [role='status']:empty {
+:is(.hero-product, .accordion-features) .hero-product-quote-form [role='status']:empty {
   margin-top: -16px;
 }
 

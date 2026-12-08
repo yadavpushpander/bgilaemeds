@@ -387,6 +387,51 @@ header .nav-search-close::after {
   transform: rotate(-45deg);
 }
 
+header .nav-search-submit,
+header .nav-search-results button,
+header .nav-popup-wishlist button {
+  color: var(--brand-primary);
+  text-decoration: underline;
+}
+
+header .nav-search-results,
+header .nav-popup-wishlist {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+header .nav-search-results li,
+header .nav-popup-wishlist li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgb(0 93 172 / 12%);
+}
+
+header .nav-search-results li p {
+  margin: 4px 0 0;
+  font-size: var(--bajaj-font-size-mobile-body-3);
+}
+
+header .nav-search-results p:empty,
+header .nav-popup-wishlist p:empty {
+  margin: 0;
+}
+
+header .nav-popup-wishlist {
+  padding: 24px;
+}
+
+header .nav-wishlist-title {
+  margin: 0;
+  font-weight: var(--bajaj-font-weight-bold);
+}
+
+header .nav-popup-wishlist li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
 /* ===== Menu panel: full screen below the bar on mobile, side drawer on desktop ===== */
 header .nav-drawer-backdrop {
   position: fixed;
@@ -632,6 +677,10 @@ body.nav-drawer-open {
 
   header .nav-popup-choices {
     width: 400px;
+  }
+
+  header .nav-popup-wishlist {
+    width: 360px;
   }
 
   header .nav-popup-search {

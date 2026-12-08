@@ -6,7 +6,9 @@ Custom **hero** block. Purpose: Product page hero: eyebrow, H1 title, illustrati
 
 Model: `standalone`
 
-Use an illustration in the first row and the eyebrow, H1, and optional Get Quote link in the second row. Without a Get Quote link, the form appears below the headline and above the illustration. Include a link titled “Terms & Conditions” in the text to show it above Submit.
+Use an illustration in the first row and the eyebrow and H1 in the second row. Add the optional Get Quote link in a standalone row. Without that link, the form appears below the headline and above the illustration. Include a link titled “Terms & Conditions” in the hero text to show it above Submit.
+
+When Accordion Features immediately follows the hero in the same section, the form or Get Quote button appears at the top of the white accordion panel.
 
 ## Supported variations
 
@@ -14,8 +16,7 @@ No variations.
 
 ## Universal Editor fields
 
-- Set **Get Quote link** to show the button, and use **Get Quote button label** to customize its text. Existing CTA links in the hero text still work.
-- Leave the link blank and remove any existing CTA from the hero text to show the form.
+- Set **Get Quote link** to show the button, and use **Get Quote button label** to customize its text. Leave the link blank to show the form. Older Get Quote links embedded in the hero text are ignored.
 - Add the optional Terms & Conditions link to **Hero text**.
 - Set **Quote form redirect URL** in the Hero Product block properties.
 - Use the **Quote form** fields in the same block to edit labels, placeholders, consent copy, the terms link label, the submit button, and submission messages. Empty fields use the default copy. The terms link label applies when a Terms & Conditions link has been authored in the hero text.

@@ -60,10 +60,9 @@ export default function decorate(block) {
   });
 
   const hero = block.parentElement?.previousElementSibling?.querySelector(':scope > .hero-product');
-  const heading = hero?.querySelector('h1');
-  const cta = heading?.nextElementSibling;
-  if (cta?.matches('p:has(> a:only-child)')) {
-    cta.classList.add('accordion-features-cta');
-    block.prepend(cta);
+  const quote = hero?.querySelector('.hero-product-quote-form, .hero-product-quote-cta');
+  if (quote) {
+    if (!quote.matches('form')) quote.classList.add('accordion-features-cta');
+    block.prepend(quote);
   }
 }

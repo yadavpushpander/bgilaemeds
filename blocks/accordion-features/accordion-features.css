@@ -11,7 +11,7 @@
   margin: 0 0 26px;
 }
 
-main .accordion-features .accordion-features-cta a:any-link {
+main .accordion-features :is(.accordion-features-cta a, a.accordion-features-cta):any-link {
   display: block;
   margin: 0;
   border: 0;
@@ -26,7 +26,7 @@ main .accordion-features .accordion-features-cta a:any-link {
   text-decoration: none;
 }
 
-main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
+main .accordion-features :is(.accordion-features-cta a, a.accordion-features-cta):is(:hover, :focus-visible) {
   background: var(--brand-primary-hover);
 }
 
@@ -165,7 +165,7 @@ main .accordion-features .accordion-features-cta a:is(:hover, :focus-visible) {
     padding: 31px 45px;
   }
 
-  main .accordion-features .accordion-features-cta a:any-link {
+  main .accordion-features :is(.accordion-features-cta a, a.accordion-features-cta):any-link {
     font-size: var(--bajaj-font-size-desktop-body-1);
   }
 
