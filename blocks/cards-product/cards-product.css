@@ -234,11 +234,6 @@
   .cards-product .slider-controls {
     margin-top: 21.5px;
   }
-
-  /* no touch swipe on desktop: keep prev/next for mouse users */
-  .cards-product .slider-controls button {
-    display: block;
-  }
 }
 
 main > .section:has(.cards-product.product-card-carousel) {
