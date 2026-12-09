@@ -2,4 +2,5 @@
 @font-face {
   font-family: Rubik-Regular;
   src: url("../fonts/Rubik-Regular.woff2") format('woff2');
+  font-display: swap;
 }
