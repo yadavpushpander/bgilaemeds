@@ -48,7 +48,7 @@ export default function bindSearch(form, input, panel) {
       render('Recent searches', recentSearches().map((label) => ({ label })));
       return;
     }
-    if (query.length < 2) {
+    if (query.length < 3) {
       render('', []);
       return;
     }

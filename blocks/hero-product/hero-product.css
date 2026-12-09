@@ -272,7 +272,7 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
 
   .hero-product-wrapper:has(+ .accordion-features-wrapper) h1 {
     max-width: 12ch;
-    font-size: var(--heading-font-size-xxl);
+    font-size: var(--bajaj-font-size-desktop-heading-2);
     line-height: 45px;
   }
 
