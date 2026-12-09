@@ -1,8 +1,8 @@
 import {
-  getUserId, getWishlist, productUrl, toggleWishlist,
+  customerSignIn, getUserId, getWishlist, productUrl, toggleWishlist,
 } from '../../scripts/wishlist.js';
 
-export default function bindWishlist(trigger, popup, tools, state, loginUrl) {
+export default function bindWishlist(trigger, popup, state, loginUrl) {
   const heading = document.createElement('p');
   heading.className = 'nav-wishlist-title';
   heading.textContent = 'Your wishlist';
@@ -18,23 +18,10 @@ export default function bindWishlist(trigger, popup, tools, state, loginUrl) {
     if (!getUserId()) {
       const prompt = document.createElement('p');
       prompt.textContent = 'Log in to save and view plans in your wishlist.';
-      const login = document.createElement(loginUrl ? 'a' : 'button');
+      const login = document.createElement('a');
       login.className = 'nav-card-button';
       login.textContent = 'Log in';
-      if (loginUrl) {
-        login.href = loginUrl;
-      } else {
-        login.type = 'button';
-        login.addEventListener('click', () => {
-          const profile = tools.querySelector('[data-login-tool]');
-          if (profile) {
-            profile.click();
-            profile.focus();
-          } else {
-            status.textContent = 'Login is currently unavailable.';
-          }
-        });
-      }
+      login.href = loginUrl || customerSignIn;
       content.append(prompt, login);
       return;
     }
@@ -84,10 +71,6 @@ export default function bindWishlist(trigger, popup, tools, state, loginUrl) {
     }
   });
   popup.addEventListener('click', (event) => event.stopPropagation());
-  document.addEventListener('wishlistopen', () => {
-    open();
-    heading.focus();
-  });
   document.addEventListener('wishlistchange', () => {
     if (trigger.getAttribute('aria-expanded') === 'true') render();
   });

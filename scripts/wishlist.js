@@ -1,4 +1,14 @@
 const storageKey = 'bgen-wishlist';
+const pendingKey = `${storageKey}:pending`;
+export const customerSignIn = 'https://www.bajajgeneralinsurance.com/customer-signin.html';
+
+if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+  try {
+    sessionStorage.removeItem(pendingKey);
+  } catch {
+    // Storage may be unavailable.
+  }
+}
 
 export function getUserId() {
   try {
@@ -43,6 +53,29 @@ export function toggleWishlist(item) {
   return true;
 }
 
-export function openWishlist() {
-  document.dispatchEvent(new Event('wishlistopen'));
+function getPendingUrls() {
+  try {
+    const stored = sessionStorage.getItem(pendingKey);
+    if (!stored) return [];
+    // Earlier versions stored a single URL as plain text.
+    if (/^https?:\/\//i.test(stored)) return [stored];
+    const urls = JSON.parse(stored);
+    return Array.isArray(urls) ? urls : [];
+  } catch {
+    return [];
+  }
+}
+
+export function isWishlistPending(url) {
+  return getPendingUrls().includes(url);
+}
+
+export function redirectToWishlistLogin(url) {
+  const urls = JSON.stringify([...new Set([...getPendingUrls(), url])]);
+  try {
+    sessionStorage.setItem(pendingKey, urls);
+  } catch {
+    // Sign-in still works when storage is unavailable.
+  }
+  window.location.assign(customerSignIn);
 }

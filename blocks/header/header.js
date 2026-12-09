@@ -384,13 +384,11 @@ function buildTools(section, state, openDrawer) {
       const icon = directLink.querySelector('img');
       if (icon) directLink.setAttribute('aria-label', icon.alt);
       directLink.classList.add('nav-tool-button');
-      if (/login|log in|profile|account/i.test(label)) directLink.dataset.loginTool = '';
       item.append(directLink);
     } else if (img || isSearch || isWishlist) {
       const btn = el('button', 'nav-tool-button', img || document.createTextNode(label));
       btn.type = 'button';
       btn.setAttribute('aria-label', isWishlist ? 'Wishlist' : label);
-      if (/login|log in|profile|account/i.test(label)) btn.dataset.loginTool = '';
       if (img) img.alt = '';
       item.append(btn);
       if (nested || isSearch || isWishlist) {
@@ -404,8 +402,9 @@ function buildTools(section, state, openDrawer) {
         if (isWishlist) {
           popup.classList.add('nav-popup-wishlist');
           const login = [...(nested?.querySelectorAll('a[href]') || [])]
-            .find((link) => /log\s*in|sign\s*in/i.test(link.textContent));
-          bindWishlist(btn, popup, tools, state, productUrl(login?.getAttribute('href')));
+            .find((link) => !link.getAttribute('href').startsWith('#')
+              && /log\s*in|sign\s*in/i.test(link.textContent));
+          bindWishlist(btn, popup, state, productUrl(login?.getAttribute('href')));
           tools.append(item);
           return;
         }

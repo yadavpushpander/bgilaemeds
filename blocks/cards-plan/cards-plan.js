@@ -2,7 +2,7 @@ import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
 import {
-  getUserId, getWishlist, openWishlist, productUrl, toggleWishlist,
+  getUserId, getWishlist, isWishlistPending, productUrl, redirectToWishlistLogin, toggleWishlist,
 } from '../../scripts/wishlist.js';
 
 function addWishlistButton(header, item) {
@@ -17,23 +17,24 @@ function addWishlistButton(header, item) {
   status.setAttribute('role', 'status');
   status.className = 'cards-plan-wishlist-status';
   const update = () => {
-    const saved = getWishlist().some(({ url }) => url === item.url);
-    button.setAttribute('aria-pressed', String(saved));
+    const active = getUserId() ? getWishlist().some(({ url }) => url === item.url)
+      : isWishlistPending(item.url);
+    button.setAttribute('aria-pressed', String(active));
   };
   button.addEventListener('click', () => {
     status.textContent = '';
-    if (!getUserId()) {
-      openWishlist();
-      return;
-    }
     try {
-      toggleWishlist(item);
+      if (!toggleWishlist(item)) {
+        redirectToWishlistLogin(item.url);
+        update();
+      }
     } catch {
       status.textContent = 'Unable to update your wishlist. Please try again.';
     }
   });
   document.addEventListener('wishlistchange', update);
   window.addEventListener('storage', update);
+  window.addEventListener('pageshow', update);
   update();
   header.append(button, status);
 }
