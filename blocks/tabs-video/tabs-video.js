@@ -1,7 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
-import { bindVideo, readVideoConsentCopy } from '../../scripts/video-player.js';
+import { bindVideo, getPlayerSource, readVideoConsentCopy } from '../../scripts/video-player.js';
 
 let blockCount = 0;
 
@@ -32,7 +32,7 @@ const hasContent = (nodes) => nodes.some((n) => (n.nodeType === Node.ELEMENT_NOD
   ? n.textContent.trim() !== '' || n.matches('picture, img') || !!n.querySelector('picture, img')
   : n.textContent.trim() !== ''));
 
-function buildItem(mediaNodes, textNodes) {
+function buildItem(mediaNodes, textNodes, videoCell) {
   const li = document.createElement('li');
   li.className = 'tabs-video-item';
   if (hasContent(mediaNodes)) {
@@ -41,13 +41,24 @@ function buildItem(mediaNodes, textNodes) {
     media.append(...mediaNodes);
     li.append(media);
   }
-  if (hasContent(textNodes)) {
+  const videoUrl = videoCell?.querySelector('a[href]')?.href || videoCell?.textContent.trim();
+  const videoLink = videoUrl && document.createElement('a');
+  if (videoLink) videoLink.href = videoUrl;
+  const playableLink = videoLink && getPlayerSource(videoLink.href) ? videoLink : null;
+  if (hasContent(textNodes) || playableLink) {
     const text = document.createElement('div');
     text.className = 'tabs-video-item-text';
     text.append(...textNodes);
+    if (playableLink) {
+      playableLink.textContent = 'Watch video';
+      moveCellInstrumentation(videoCell, playableLink);
+      const action = document.createElement('p');
+      action.append(playableLink);
+      text.append(action);
+    }
     li.append(text);
   }
-  const link = li.querySelector('a[href]');
+  const link = playableLink || li.querySelector('a[href]');
   if (link) {
     link.classList.add('tabs-video-item-link');
     link.classList.remove('button');
@@ -78,7 +89,7 @@ function splitTiles(cell) {
 }
 
 /**
- * Video tabs. Each row is one video tile: tab label | poster image | caption (with link).
+ * Video tabs. Each row is one video tile: tab label | poster image | caption | optional video URL.
  * Rows sharing a tab label (or leaving it empty) form one panel, rendered as a slider.
  * A row with only tab label | rich text is split into tiles by pictures.
  * @param {Element} block the block element
@@ -125,8 +136,9 @@ export default async function decorate(block) {
 
   [...block.children].forEach((row) => {
     const cells = [...row.children];
-    const labelText = cells[0]?.textContent.trim() || lastLabel;
-    if (!labelText || cells.length < 2) {
+    const authoredItem = row.hasAttribute('data-aue-resource');
+    const labelText = cells[0]?.textContent.trim() || lastLabel || (authoredItem ? 'Video' : '');
+    if (!labelText || (cells.length < 2 && !authoredItem)) {
       row.remove();
       return;
     }
@@ -134,14 +146,23 @@ export default async function decorate(block) {
     const panel = panelFor(labelText, cells[0]);
     const items = panel.querySelector('.tabs-video-items');
 
-    if (cells.length >= 3) {
-      const [, media, text] = cells;
-      const item = buildItem([...media.childNodes], [...text.childNodes]);
+    if (cells.length >= 3 || authoredItem) {
+      const [, media, text, video] = cells;
+      const item = buildItem(
+        Array.from(media?.childNodes || []),
+        Array.from(text?.childNodes || []),
+        video,
+      );
       moveInstrumentation(row, item);
       const mediaEl = item.querySelector('.tabs-video-item-image');
       const textEl = item.querySelector('.tabs-video-item-text');
       if (mediaEl) moveInstrumentation(media, mediaEl);
-      if (textEl) moveInstrumentation(text, textEl);
+      if (text && textEl) moveInstrumentation(text, textEl);
+      if (authoredItem && !item.children.length) {
+        const placeholder = document.createElement('p');
+        placeholder.textContent = 'Select this item to add a poster, caption, or video URL.';
+        item.append(placeholder);
+      }
       if (item.children.length) items.append(item);
     } else {
       const { intro, items: tiles } = splitTiles(cells[1]);
@@ -167,6 +188,11 @@ export default async function decorate(block) {
   });
 
   block.replaceChildren(tablist, ...panels);
+  if (!panels.length && block.hasAttribute('data-aue-resource')) {
+    const placeholder = document.createElement('p');
+    placeholder.textContent = 'Add a Tabs Video Item to begin.';
+    block.replaceChildren(placeholder);
+  }
   block.querySelectorAll('.tabs-video-item-link').forEach((link) => bindVideo(link, block, consentCopy));
 
   block.querySelectorAll('picture > img').forEach((img) => {

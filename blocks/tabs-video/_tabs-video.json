@@ -101,6 +101,13 @@
           "name": "text",
           "value": "",
           "label": "Caption"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "videoUrl",
+          "label": "Video URL",
+          "description": "A YouTube URL or a direct MP4 or WebM URL."
         }
       ]
     }
