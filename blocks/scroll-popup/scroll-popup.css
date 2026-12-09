@@ -1,0 +1,262 @@
+/* Scroll popup (live: Adobe Target activity 847137); values from the live offer's styles */
+
+/* the popup opens as a modal, so a section holding only this block takes no space */
+main .section.scroll-popup-container:has(> .scroll-popup-wrapper:only-child) {
+  padding: 0;
+}
+
+.scroll-popup-wrapper {
+  margin: 0;
+}
+
+.scroll-popup[hidden] {
+  display: none;
+}
+
+.scroll-popup .scroll-popup-dialog {
+  box-sizing: border-box;
+  width: 88vw;
+  max-width: 655px;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  border: 0;
+  border-radius: 20px;
+  padding: 0;
+  background: transparent;
+  overflow: visible;
+  animation: scroll-popup-in 0.35s ease;
+}
+
+.scroll-popup .scroll-popup-dialog:focus {
+  outline: none;
+}
+
+.scroll-popup .scroll-popup-dialog::backdrop {
+  background: rgb(15 23 42 / 65%);
+  animation: scroll-popup-fade-in 0.3s ease;
+}
+
+.scroll-popup .scroll-popup-dialog.is-closing {
+  animation: scroll-popup-out 0.25s ease forwards;
+}
+
+.scroll-popup .scroll-popup-dialog.is-closing::backdrop {
+  animation: scroll-popup-fade-out 0.25s ease forwards;
+}
+
+.scroll-popup .scroll-popup-card {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 20px 20px 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #cffafe 0%, #dbeafe 100%);
+  box-shadow: 0 20px 60px rgb(15 23 42 / 35%);
+  font-family: var(--body-font-family);
+}
+
+.scroll-popup .scroll-popup-card > picture,
+.scroll-popup .scroll-popup-card > img {
+  flex-shrink: 0;
+}
+
+.scroll-popup .scroll-popup-card img {
+  display: block;
+  width: 90px;
+  min-width: 90px;
+  height: 98px;
+  object-fit: contain;
+}
+
+.scroll-popup .scroll-popup-content {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.scroll-popup .scroll-popup-title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.28;
+  text-transform: none;
+}
+
+.scroll-popup .scroll-popup-content p {
+  margin: 0;
+  color: #475569;
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.scroll-popup .scroll-popup-points {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scroll-popup .scroll-popup-points li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+/* circled check, as the live icon */
+.scroll-popup .scroll-popup-points li::before {
+  content: '';
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 12.5 2.5 2.5 5.5-6'/%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+main .scroll-popup a.scroll-popup-cta:any-link {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: 4px;
+  border-radius: var(--radius-m);
+  padding: 9px 16px;
+  background: #1a56db;
+  box-shadow: 0 4px 14px rgb(26 86 219 / 35%);
+  color: var(--bajaj-color-white);
+  font-size: 13px;
+  font-weight: var(--bajaj-font-weight-bold);
+  text-decoration: none;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+main .scroll-popup a.scroll-popup-cta:any-link:hover {
+  transform: translateY(-1px) scale(1.03);
+}
+
+.scroll-popup .scroll-popup-arrow {
+  transition: transform 0.15s;
+}
+
+main .scroll-popup a.scroll-popup-cta:any-link:hover .scroll-popup-arrow {
+  transform: translateX(3px);
+}
+
+.scroll-popup .scroll-popup-close {
+  position: absolute;
+  top: 9px;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--bajaj-color-white);
+  box-shadow: 0 3px 10px rgb(15 23 42 / 25%);
+  color: #334155;
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.scroll-popup .scroll-popup-close:hover {
+  transform: scale(1.1);
+}
+
+@media (width < 381px) {
+  .scroll-popup .scroll-popup-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .scroll-popup .scroll-popup-card img {
+    width: 100%;
+    height: 120px;
+  }
+}
+
+@media (width > 480px) {
+  .scroll-popup .scroll-popup-dialog {
+    width: 92vw;
+  }
+
+  .scroll-popup .scroll-popup-card {
+    gap: 18px;
+    padding: 26px 28px 26px 22px;
+  }
+
+  .scroll-popup .scroll-popup-card img {
+    width: 170px;
+    min-width: 130px;
+    height: 182px;
+  }
+
+  .scroll-popup .scroll-popup-title {
+    font-size: 21px;
+  }
+
+  .scroll-popup .scroll-popup-content p {
+    font-size: var(--bajaj-font-size-desktop-body-4);
+  }
+
+  main .scroll-popup a.scroll-popup-cta:any-link {
+    padding: 11px 22px;
+    font-size: 14.5px;
+  }
+}
+
+/* Universal Editor: show the popup card in place so it can be edited */
+.scroll-popup.is-static .scroll-popup-card {
+  max-width: 655px;
+  margin: 0 auto;
+}
+
+@keyframes scroll-popup-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scroll-popup-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes scroll-popup-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scroll-popup-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-popup .scroll-popup-dialog,
+  .scroll-popup .scroll-popup-dialog::backdrop {
+    animation: none;
+  }
+}

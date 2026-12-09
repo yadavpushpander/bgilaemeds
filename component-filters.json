@@ -37,7 +37,9 @@
       "carousel-review",
       "cards-list",
       "search-results",
-      "wishlist"
+      "wishlist",
+      "sticky-quote",
+      "scroll-popup"
     ]
   },
   {

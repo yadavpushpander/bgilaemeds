@@ -27,7 +27,7 @@ const testParam = 'test-login';
 const testUser = 'test-user';
 
 export const isPreviewHost = /^(localhost|127\.0\.0\.1)$|\.aem\.page$/.test(window.location.hostname);
-const isAuthorHost = /\.adobeaemcloud\.com$/.test(window.location.hostname);
+export const isAuthorHost = /\.adobeaemcloud\.com$/.test(window.location.hostname);
 
 function readSession(key) {
   try {

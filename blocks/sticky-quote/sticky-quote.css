@@ -1,0 +1,95 @@
+/* Sticky Get Quote bar (live: Adobe Target activity 812922) */
+
+/* the bar is fixed, so a section holding only this block takes no space */
+main .section.sticky-quote-container:has(> .sticky-quote-wrapper:only-child) {
+  padding: 0;
+}
+
+.sticky-quote-wrapper {
+  margin: 0;
+}
+
+.sticky-quote[hidden] {
+  display: none;
+}
+
+.sticky-quote .sticky-quote-bar {
+  position: fixed;
+  top: var(--nav-height, 63px);
+  right: 0;
+  left: 0;
+  z-index: 80; /* under the header and its menu drawer */
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 56px;
+  padding: 8px 5%;
+  background-color: var(--bajaj-color-brand-blue);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 10%);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.1s, transform 0.1s, visibility 0.1s;
+}
+
+.sticky-quote .sticky-quote-bar.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+
+.sticky-quote .sticky-quote-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sticky-quote .sticky-quote-text p {
+  margin: 0;
+  overflow: hidden;
+  color: var(--bajaj-color-white);
+  font-weight: var(--bajaj-font-weight-semibold);
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sticky-quote .sticky-quote-eyebrow {
+  font-size: var(--bajaj-font-size-desktop-body-4);
+}
+
+.sticky-quote .sticky-quote-heading {
+  font-size: var(--bajaj-font-size-desktop-body-2);
+}
+
+main .sticky-quote a.sticky-quote-cta:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--bajaj-color-brand-blue);
+  border-radius: var(--radius-s);
+  background-color: var(--bajaj-color-brand-orange);
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-desktop-body-4);
+  font-weight: var(--bajaj-font-weight-semibold);
+  text-decoration: none;
+}
+
+main .sticky-quote a.sticky-quote-cta:any-link:hover {
+  background-color: var(--brand-accent-hover);
+}
+
+/* Universal Editor: show the bar in place so it can be edited */
+.sticky-quote.is-static .sticky-quote-bar {
+  position: static;
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}

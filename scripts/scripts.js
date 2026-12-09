@@ -12,6 +12,8 @@ import {
 } from './aem.js';
 // login session: sign-in return, and guests on cart / dashboard pages sign in first
 import './session.js';
+// marks a visitor's first visit (sticky quote bar and scroll popup show only then)
+import './first-visit.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.

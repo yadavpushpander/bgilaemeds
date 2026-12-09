@@ -699,6 +699,52 @@
     ]
   },
   {
+    "id": "scroll-popup",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Image",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Image alt text",
+        "value": ""
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Text (title as a heading, a paragraph and a bulleted list of points)",
+        "value": ""
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "Button link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "Button label",
+        "value": "Get Quote"
+      },
+      {
+        "component": "number",
+        "valueType": "number",
+        "name": "threshold",
+        "label": "Show after scrolling (% of the page)",
+        "value": 55
+      }
+    ]
+  },
+  {
     "id": "search-results",
     "fields": [
       {
@@ -714,6 +760,38 @@
         "name": "empty",
         "label": "Text when nothing matches",
         "value": ""
+      }
+    ]
+  },
+  {
+    "id": "sticky-quote",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "eyebrow",
+        "label": "Small line",
+        "value": "Healthcare Plans"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "heading",
+        "label": "Main line",
+        "value": "Starting from ₹15/day*"
+      },
+      {
+        "component": "aem-content",
+        "valueType": "string",
+        "name": "link",
+        "label": "Button link"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "linkText",
+        "label": "Button label",
+        "value": "Get Quote"
       }
     ]
   },
