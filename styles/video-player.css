@@ -69,13 +69,14 @@ html:has(.video-player-dialog[open]) {
   color: #1749ee;
 }
 
-.video-player-consent p {
+.video-player-dialog .video-player-consent > p {
   max-width: 500px;
   margin: 0 0 12px;
+  color: inherit;
   font-size: 14px;
 }
 
-.video-player-consent p:empty {
+.video-player-dialog .video-player-consent > p:empty {
   margin: 0;
 }
 
