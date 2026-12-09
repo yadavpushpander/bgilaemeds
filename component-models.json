@@ -655,6 +655,12 @@
       {
         "component": "text",
         "valueType": "string",
+        "name": "quote-terms-url",
+        "label": "Quote form Terms & Conditions URL"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
         "name": "quote-submit-label",
         "label": "Quote form submit button label"
       },

@@ -103,6 +103,7 @@ main .hero-product .hero-product-content a:focus-visible {
 }
 
 :is(.hero-product, .accordion-features) .hero-product-quote-form .hero-product-quote-consent {
+  display: grid;
   grid-template-columns: auto 1fr;
   align-items: start;
   gap: 8px;

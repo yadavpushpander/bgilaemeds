@@ -2,6 +2,8 @@ import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import submitQuote, { quoteFields } from './mock-quote-api.js';
 
+const termsLabelPattern = /^terms?\s*(?:&|and)\s*conditions?$/i;
+
 function buildQuoteRedirect(configuredUrl, payload) {
   const url = new URL(configuredUrl, window.location.href);
   if (!['https:', 'http:'].includes(url.protocol)) throw new Error('Invalid quote redirect URL');
@@ -50,13 +52,23 @@ function buildQuoteForm(termsLink, settings) {
   });
 
   const consent = form.querySelector('.hero-product-quote-consent');
-  consent.querySelector('span').textContent = copy('consent-label', 'I consent to sharing my details to get a quote.');
+  const consentLabel = copy('consent-label', 'I consent to sharing my details to get a quote.');
+  consent.querySelector('span').textContent = consentLabel;
   const button = form.querySelector('button');
   button.textContent = copy('submit-label', 'Submit');
   const status = form.querySelector('[role="status"]');
   if (termsLink) {
-    termsLink.textContent = copy('terms-label', termsLink.textContent);
-    consent.before(termsLink);
+    termsLink.textContent = copy('terms-label', termsLink.textContent || 'Terms & Conditions');
+    if (termsLabelPattern.test(consentLabel) || consentLabel === termsLink.textContent) {
+      const consentRow = document.createElement('div');
+      consentRow.className = consent.className;
+      const checkbox = consent.querySelector('input');
+      checkbox.setAttribute('aria-label', consentLabel);
+      consentRow.append(checkbox, termsLink);
+      consent.replaceWith(consentRow);
+    } else {
+      consent.before(termsLink);
+    }
   }
 
   form.addEventListener('input', ({ target }) => {
@@ -120,7 +132,8 @@ export default function decorate(block) {
     if (row.children.length === 2) {
       const key = keyCell.textContent.trim();
       if (key.startsWith('quote-')) {
-        const href = key === 'quote-redirect-url' && valueCell.querySelector('a[href]')?.href;
+        const href = ['quote-redirect-url', 'quote-terms-url'].includes(key)
+          && valueCell.querySelector('a[href]:not([href=""])')?.href;
         settings.set(key, href || valueCell.textContent.trim());
         row.remove();
         return;
@@ -137,7 +150,7 @@ export default function decorate(block) {
       // Unkeyed markup renders the dedicated link as a standalone row.
       if (links.length === 1 && row.textContent.trim() === link.textContent.trim()
         && !row.querySelector('picture, h1, h2, h3, h4, h5, h6')
-        && !/^terms?\s*(?:&|and)\s*conditions$/i.test(link.textContent.trim())) {
+        && !termsLabelPattern.test(link.textContent.trim())) {
         quoteLink = link;
       }
     }
@@ -158,7 +171,7 @@ export default function decorate(block) {
   const contentRows = [...block.querySelectorAll(':scope > .hero-product-content')];
   const links = contentRows.flatMap((row) => [...row.querySelectorAll('a[href]')]);
   const termsLink = links.find((link) => link !== quoteLink
-    && /^terms?\s*(?:&|and)\s*conditions$/i.test(link.textContent.trim()));
+    && termsLabelPattern.test(link.textContent.trim()));
   if (termsLink) detachLink(termsLink);
   links.filter((link) => link !== quoteLink && /^get\s+quote$/i.test(link.textContent.trim()))
     .forEach(detachLink);
@@ -166,7 +179,13 @@ export default function decorate(block) {
     const cta = quoteLink.closest('p') || quoteLink;
     cta.classList.add('hero-product-quote-cta');
   } else {
-    const form = buildQuoteForm(termsLink, settings);
+    const termsUrl = settings.get('quote-terms-url');
+    const configuredTermsLink = document.createElement('a');
+    if (termsUrl) configuredTermsLink.href = termsUrl;
+    const form = buildQuoteForm(
+      ['https:', 'http:'].includes(configuredTermsLink.protocol) ? configuredTermsLink : termsLink,
+      settings,
+    );
     const content = contentRows.find((row) => row.querySelector('h1, h2, h3, h4, h5, h6'))
       || contentRows[0];
     if (content?.firstElementChild) content.firstElementChild.append(form);
