@@ -502,11 +502,25 @@ header .nav-drawer-links li {
   line-height: 24px;
 }
 
-header .nav-drawer-links a {
+header .nav-drawer-links a,
+header .nav-drawer-logout {
   font-size: var(--bajaj-font-size-mobile-heading-3);
   line-height: 24px;
   color: var(--bajaj-color-black);
   text-decoration: none;
+}
+
+/* logged in: "Log out" sits in the menu where "Sign in" was */
+header .nav-drawer-logout {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+header .nav-card .nav-card-empty {
+  margin: 0;
 }
 
 header .nav-drawer-apps {

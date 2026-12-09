@@ -17,8 +17,11 @@
  */
 
 import normalizeFragmentMarkup from '../../scripts/fragment-markup.js';
-// session: login state, sign-in return; wishlist: adds a plan picked before signing in
+// wishlist: adds a plan picked before signing in
 import '../../scripts/wishlist.js';
+import {
+  dashboardUrl, getSession, isSignInLink, logout,
+} from '../../scripts/session.js';
 import bindSearch from './site-search.js';
 
 const isDesktop = window.matchMedia('(width >= 1200px)');
@@ -465,6 +468,44 @@ function buildDrawer(section) {
   return { backdrop, drawer, close };
 }
 
+/* ---------- logged-in state ---------- */
+
+/**
+ * For logged-in visitors the authored sign-in links change, as on live: the user icon opens
+ * My Profile (dashboard), the notifications popup stops asking to sign in, and the menu's
+ * "Sign in" becomes a greeting with "Log out". Guests keep the authored sign-in links.
+ */
+function applySession(block) {
+  const session = getSession();
+  if (!session) return;
+  const profileLabel = session.name ? `My profile: ${session.name}` : 'My profile';
+  block.querySelectorAll('a[href]').forEach((link) => {
+    if (!isSignInLink(link)) return;
+    if (link.matches('.nav-tool-button')) {
+      link.href = dashboardUrl;
+      link.setAttribute('aria-label', profileLabel);
+      link.title = profileLabel;
+      return;
+    }
+    const card = link.closest('.nav-card');
+    if (card) {
+      card.querySelectorAll('p').forEach((p) => p.remove());
+      link.replaceWith(el('p', 'nav-card-empty', document.createTextNode('You have no new notifications.')));
+      return;
+    }
+    const item = link.closest('li');
+    if (link.closest('.nav-drawer-links') && item) {
+      const logoutButton = el('button', 'nav-drawer-logout', document.createTextNode('Log out'));
+      logoutButton.type = 'button';
+      logoutButton.addEventListener('click', logout);
+      const profile = el('a', '', document.createTextNode(session.name ? `Hi, ${session.name}` : 'My Profile'));
+      profile.href = dashboardUrl;
+      item.replaceChildren(profile);
+      item.after(el('li', '', logoutButton));
+    }
+  });
+}
+
 /**
  * loads and decorates the header
  * @param {Element} block The header block element
@@ -560,5 +601,6 @@ export default async function decorate(block) {
   const wrapper = el('div', 'nav-wrapper', nav);
   block.append(wrapper);
   if (drawerParts) block.append(drawerParts.backdrop);
+  applySession(block);
   placeMenus();
 }

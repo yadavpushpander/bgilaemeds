@@ -10,6 +10,8 @@ import {
   loadSections,
   loadCSS,
 } from './aem.js';
+// login session: sign-in return, and guests on cart / dashboard pages sign in first
+import './session.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
