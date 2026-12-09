@@ -10,6 +10,10 @@ import { getUserId } from './session.js';
 
 export const searchPagePath = '/search-results';
 const pageSize = 10;
+// Bajaj's search service lives on the live domain. Other domains (Edge Delivery preview/live)
+// can only read it once Bajaj allows them (CORS); until then the query index is used.
+const liveOrigin = 'https://www.bajajgeneralinsurance.com';
+const searchService = `${liveOrigin}/bin/api/v2/solrsearch`;
 let indexRequest;
 
 /** Text of an HTML snippet from the search service, without its markup. */
@@ -112,7 +116,7 @@ export async function searchSite({
   if (operation === 'search') params.set('start', page);
   if (category) params.set('category', category);
   try {
-    const response = await fetch(`/bin/api/v2/solrsearch?${params}`, { signal });
+    const response = await fetch(`${searchService}?${params}`, { signal });
     if (!response.ok || !/json/.test(response.headers.get('content-type') || '')) {
       throw new Error('Search service unavailable');
     }
