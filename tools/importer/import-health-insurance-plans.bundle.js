@@ -45,32 +45,19 @@ var CustomImportScript = (() => {
   function parse(element, { document }) {
     const image = element.querySelector(".myhealth-left-box img, img.travel-banner-img") || element.querySelector("img:not(.discover-arrow)");
     const heading = element.querySelector("h1, .discover-title, h2");
-    const ctaLink = element.querySelector(".ctabody a[href]");
-    const cells = [];
-    const imageFrag = document.createDocumentFragment();
-    if (image) {
-      imageFrag.appendChild(document.createComment(" field:image "));
-      imageFrag.appendChild(image);
+    const imageCell = document.createDocumentFragment();
+    if (image) imageCell.appendChild(image);
+    const textCell = document.createDocumentFragment();
+    if (heading) {
+      const h1 = document.createElement("h1");
+      h1.textContent = heading.textContent.trim();
+      textCell.appendChild(h1);
     }
-    cells.push([imageFrag]);
-    const textFrag = document.createDocumentFragment();
-    if (heading || ctaLink) {
-      textFrag.appendChild(document.createComment(" field:text "));
-      if (heading) {
-        const h1 = document.createElement("h1");
-        h1.textContent = heading.textContent.trim();
-        textFrag.appendChild(h1);
-      }
-      if (ctaLink) {
-        const p = document.createElement("p");
-        const a = document.createElement("a");
-        a.href = ctaLink.getAttribute("href");
-        a.textContent = ctaLink.textContent.trim();
-        p.appendChild(a);
-        textFrag.appendChild(p);
-      }
-    }
-    cells.push([textFrag]);
+    const cells = [
+      ["key-value", "true"],
+      ["image", imageCell],
+      ["text", textCell]
+    ];
     const block = WebImporter.Blocks.createBlock(document, { name: "hero-product", cells });
     element.replaceWith(block);
   }
@@ -80,40 +67,19 @@ var CustomImportScript = (() => {
     const first = table.querySelector("tr");
     return first ? first.textContent.trim().toLowerCase().replace(/\s+/g, "-") : "";
   }
-  function handOverCta(element, document) {
+  function handOverCta(element) {
     const ctaBody = element.querySelector(".ctabody");
     if (!ctaBody) return;
-    const link = ctaBody.querySelector("a[href]");
     const overview = element.closest(".product-overview");
-    if (!link || !overview) {
+    const hasHero = overview && (overview.querySelector(".product_over") || [...overview.querySelectorAll("table")].some((t) => blockName(t) === "hero-product"));
+    if (!ctaBody.querySelector("a[href]") || hasHero) {
       ctaBody.remove();
-      return;
-    }
-    const heroTable = [...overview.querySelectorAll("table")].find((t) => blockName(t) === "hero-product");
-    if (heroTable) {
-      const rows = heroTable.querySelectorAll("tr");
-      const cell = rows[rows.length - 1] && rows[rows.length - 1].querySelector("td");
-      if (cell) {
-        if (!cell.textContent.trim()) cell.appendChild(document.createComment(" field:text "));
-        const p = document.createElement("p");
-        const a = document.createElement("a");
-        a.href = link.getAttribute("href");
-        a.textContent = link.textContent.trim();
-        p.appendChild(a);
-        cell.appendChild(p);
-        ctaBody.remove();
-        return;
-      }
-    }
-    const heroSource = overview.querySelector(".product_over");
-    if (heroSource) {
-      heroSource.appendChild(ctaBody);
       return;
     }
     element.before(ctaBody);
   }
   function parse2(element, { document }) {
-    handOverCta(element, document);
+    handOverCta(element);
     const cells = [];
     const intro = element.querySelector(".myhealthtitle");
     if (intro) {

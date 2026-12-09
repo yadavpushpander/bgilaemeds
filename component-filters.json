@@ -35,7 +35,9 @@
       "cards-product",
       "tabs-tools",
       "carousel-review",
-      "cards-list"
+      "cards-list",
+      "search-results",
+      "wishlist"
     ]
   },
   {

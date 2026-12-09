@@ -17,9 +17,9 @@
  */
 
 import normalizeFragmentMarkup from '../../scripts/fragment-markup.js';
-import { productUrl } from '../../scripts/wishlist.js';
+// session: login state, sign-in return; wishlist: adds a plan picked before signing in
+import '../../scripts/wishlist.js';
 import bindSearch from './site-search.js';
-import bindWishlist from './wishlist-panel.js';
 
 const isDesktop = window.matchMedia('(width >= 1200px)');
 
@@ -332,10 +332,12 @@ function buildSearchPopup(nested, trigger) {
     trigger.setAttribute('aria-expanded', 'false');
     trigger.focus();
   });
+  // Enter searches, as on live; the submit button is for assistive technology
   const submit = el('button', 'nav-search-submit', document.createTextNode('Search'));
   submit.type = 'submit';
   form.append(input, submit, close);
   const results = el('div', 'nav-search-results');
+  results.setAttribute('aria-live', 'polite');
   bindSearch(form, input, results);
   return el('div', '', form, results);
 }
@@ -379,19 +381,18 @@ function buildTools(section, state, openDrawer) {
     const nested = childrenOfType(li, 'ul')[0];
     const label = img?.alt || directLink?.textContent.trim() || '';
     const isSearch = /search/i.test(`${label} ${img?.src || ''} ${directLink?.getAttribute('href') || ''}`);
-    const isWishlist = /wish[ -]?list|heart/i.test(`${label} ${img?.src || ''} ${directLink?.getAttribute('href') || ''}`);
-    if (!isWishlist && !isSearch && directLink) {
+    if (!isSearch && directLink) {
       const icon = directLink.querySelector('img');
       if (icon) directLink.setAttribute('aria-label', icon.alt);
       directLink.classList.add('nav-tool-button');
       item.append(directLink);
-    } else if (img || isSearch || isWishlist) {
+    } else if (img || isSearch) {
       const btn = el('button', 'nav-tool-button', img || document.createTextNode(label));
       btn.type = 'button';
-      btn.setAttribute('aria-label', isWishlist ? 'Wishlist' : label);
+      btn.setAttribute('aria-label', label);
       if (img) img.alt = '';
       item.append(btn);
-      if (nested || isSearch || isWishlist) {
+      if (nested || isSearch) {
         const popup = el('div', 'nav-popup');
         popup.id = `nav-popup-${i}`;
         const nestedItems = nested ? childrenOfType(nested, 'li') : [];
@@ -399,15 +400,6 @@ function buildTools(section, state, openDrawer) {
         btn.setAttribute('aria-expanded', 'false');
         btn.setAttribute('aria-controls', popup.id);
         item.append(popup);
-        if (isWishlist) {
-          popup.classList.add('nav-popup-wishlist');
-          const login = [...(nested?.querySelectorAll('a[href]') || [])]
-            .find((link) => !link.getAttribute('href').startsWith('#')
-              && /log\s*in|sign\s*in/i.test(link.textContent));
-          bindWishlist(btn, popup, state, productUrl(login?.getAttribute('href')));
-          tools.append(item);
-          return;
-        }
         if (isSearch) {
           popup.classList.add('nav-popup-search');
           popup.append(buildSearchPopup(nested, btn));

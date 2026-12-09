@@ -387,49 +387,67 @@ header .nav-search-close::after {
   transform: rotate(-45deg);
 }
 
-header .nav-search-submit,
-header .nav-search-results button,
-header .nav-popup-wishlist button {
-  color: var(--brand-primary);
-  text-decoration: underline;
+/* Enter searches (as on live); the button stays available to assistive technology */
+header .nav-search-submit {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-header .nav-search-results,
-header .nav-popup-wishlist {
+header .nav-search-form:focus-within .nav-search-submit:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  color: var(--brand-primary);
+}
+
+header .nav-search-results {
   max-height: 60vh;
   overflow-y: auto;
 }
 
-header .nav-search-results li,
-header .nav-popup-wishlist li {
-  padding: 10px 0;
-  border-bottom: 1px solid rgb(0 93 172 / 12%);
+header .nav-search-heading {
+  margin: 20px 0 5px;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  color: var(--bajaj-color-text-primary);
+  font-size: var(--bajaj-font-size-desktop-body-2);
+  font-weight: var(--bajaj-font-weight-semibold);
+  line-height: 20px;
 }
 
-header .nav-search-results li p {
-  margin: 4px 0 0;
-  font-size: var(--bajaj-font-size-mobile-body-3);
+header .nav-search-heading:empty {
+  display: none;
 }
 
-header .nav-search-results p:empty,
-header .nav-popup-wishlist p:empty {
+header .nav-search-suggestions {
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-header .nav-popup-wishlist {
-  padding: 24px;
+header .nav-search-suggestions li {
+  padding: 18px 0;
+  border-bottom: 1px dashed rgb(0 0 0 / 20%);
 }
 
-header .nav-wishlist-title {
-  margin: 0;
-  font-weight: var(--bajaj-font-weight-bold);
+header .nav-search-suggestions a {
+  display: block;
+  overflow: hidden;
+  color: var(--link-color);
+  font-size: var(--bajaj-font-size-desktop-body-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-header .nav-popup-wishlist li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+header .nav-search-suggestions mark {
+  border-radius: 3px;
+  background-color: #e6f2ff;
+  color: #004080;
 }
 
 /* ===== Menu panel: full screen below the bar on mobile, side drawer on desktop ===== */
@@ -677,10 +695,6 @@ body.nav-drawer-open {
 
   header .nav-popup-choices {
     width: 400px;
-  }
-
-  header .nav-popup-wishlist {
-    width: 360px;
   }
 
   header .nav-popup-search {

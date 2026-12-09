@@ -1,10 +1,16 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
+import { isLoggedIn } from '../../scripts/session.js';
 import {
-  getUserId, getWishlist, isWishlistPending, productUrl, redirectToWishlistLogin, toggleWishlist,
+  addAfterSignIn, addToWishlist, confirmRemoval, isInWishlist, productUrl, removeFromWishlist,
 } from '../../scripts/wishlist.js';
 
+/*
+ * Heart on each plan, as on live: logged out, the plan is remembered and the visitor is sent
+ * to sign in (it is added when they return); logged in, it adds the plan, or asks before
+ * removing a plan that is already saved.
+ */
 function addWishlistButton(header, item) {
   const button = document.createElement('button');
   const status = document.createElement('span');
@@ -16,17 +22,24 @@ function addWishlistButton(header, item) {
   </svg>`;
   status.setAttribute('role', 'status');
   status.className = 'cards-plan-wishlist-status';
-  const update = () => {
-    const active = getUserId() ? getWishlist().some(({ url }) => url === item.url)
-      : isWishlistPending(item.url);
+  const update = async () => {
+    const active = isLoggedIn() && await isInWishlist(item.url).catch(() => false);
     button.setAttribute('aria-pressed', String(active));
   };
-  button.addEventListener('click', () => {
+  button.addEventListener('click', async () => {
     status.textContent = '';
+    if (!isLoggedIn()) {
+      addAfterSignIn(item);
+      return;
+    }
     try {
-      if (!toggleWishlist(item)) {
-        redirectToWishlistLogin(item.url);
-        update();
+      if (button.getAttribute('aria-pressed') === 'true') {
+        if (!await confirmRemoval()) return;
+        await removeFromWishlist(item);
+        status.textContent = `${item.name} removed from your wishlist.`;
+      } else {
+        await addToWishlist(item);
+        status.textContent = `${item.name} added to your wishlist.`;
       }
     } catch {
       status.textContent = 'Unable to update your wishlist. Please try again.';
@@ -76,7 +89,14 @@ export default function decorate(block) {
       if (image) header.append(image);
       header.append(heading);
       const url = productUrl(li.querySelector('.cards-plan-card-body a[href]')?.getAttribute('href'));
-      if (url) addWishlistButton(header, { name: heading.textContent.trim(), url });
+      if (url) {
+        addWishlistButton(header, {
+          name: heading.textContent.trim(),
+          url,
+          image: image?.querySelector('img')?.src,
+          features: [...li.querySelectorAll('.cards-plan-features li')].map((f) => f.textContent.trim()),
+        });
+      }
     }
     ul.append(li);
   });

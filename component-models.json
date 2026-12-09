@@ -699,6 +699,25 @@
     ]
   },
   {
+    "id": "search-results",
+    "fields": [
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "placeholder",
+        "label": "Search box placeholder",
+        "value": "Find your perfect insurance"
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "empty",
+        "label": "Text when nothing matches",
+        "value": ""
+      }
+    ]
+  },
+  {
     "id": "table-bordered",
     "fields": [
       {
@@ -1109,6 +1128,46 @@
         "name": "text",
         "value": "",
         "label": "Caption"
+      }
+    ]
+  },
+  {
+    "id": "wishlist",
+    "fields": [
+      {
+        "component": "reference",
+        "valueType": "string",
+        "name": "image",
+        "label": "Message icon",
+        "multi": false
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "imageAlt",
+        "label": "Message icon alt text",
+        "value": ""
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "loggedOut",
+        "label": "Message for logged-out visitors (heading, text, login link)",
+        "value": ""
+      },
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "empty",
+        "label": "Message when the wishlist is empty (heading, text, link)",
+        "value": ""
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "buyLabel",
+        "label": "Buy button label",
+        "value": "Buy Now"
       }
     ]
   }

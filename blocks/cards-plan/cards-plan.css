@@ -47,8 +47,14 @@
   fill: currentcolor;
 }
 
-.cards-plan .cards-plan-wishlist-status:empty {
-  display: none;
+/* announced to screen readers; the heart colour shows the state visually */
+.cards-plan .cards-plan-wishlist-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .cards-plan .slider-track > li {
@@ -271,7 +277,8 @@ main .section.blue-gradient.centered > .cards-plan-wrapper {
   padding: 0;
 }
 
-.cards-plan .cards-plan-card-body p:last-child:has(a):not(.cards-plan-badge) {
+.cards-plan .cards-plan-card-body p:last-child:has(a):not(.cards-plan-badge),
+.cards-plan .cards-plan-card-body .prosemirror-editor:last-child p:has(a):not(.cards-plan-badge) {
   margin-top: auto;
   padding-top: 22px;
 }

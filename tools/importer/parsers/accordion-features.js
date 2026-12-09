@@ -9,7 +9,9 @@
  * Rows:
  *   - intro row: [title + description | (empty)]
  *   - one row per .myhealth_acco: [title + subtitle | bulleted list of coverage items]
- * The Get Quote CTA (.ctabody) is handed over to the hero-product block.
+ * The Get Quote CTA (.ctabody) is dropped when the page has a hero-product: that block leaves
+ * its quoteLink blank so it shows the quote form, which this panel then hosts. Without a hero,
+ * the CTA stays as default content before the block.
  */
 
 function blockName(table) {
@@ -17,44 +19,21 @@ function blockName(table) {
   return first ? first.textContent.trim().toLowerCase().replace(/\s+/g, '-') : '';
 }
 
-function handOverCta(element, document) {
+function handOverCta(element) {
   const ctaBody = element.querySelector('.ctabody');
   if (!ctaBody) return;
-  const link = ctaBody.querySelector('a[href]');
   const overview = element.closest('.product-overview');
-  if (!link || !overview) {
+  const hasHero = overview && (overview.querySelector('.product_over')
+    || [...overview.querySelectorAll('table')].some((t) => blockName(t) === 'hero-product'));
+  if (!ctaBody.querySelector('a[href]') || hasHero) {
     ctaBody.remove();
     return;
   }
-  // 1) hero already parsed: append the CTA to its text cell
-  const heroTable = [...overview.querySelectorAll('table')].find((t) => blockName(t) === 'hero-product');
-  if (heroTable) {
-    const rows = heroTable.querySelectorAll('tr');
-    const cell = rows[rows.length - 1] && rows[rows.length - 1].querySelector('td');
-    if (cell) {
-      if (!cell.textContent.trim()) cell.appendChild(document.createComment(' field:text '));
-      const p = document.createElement('p');
-      const a = document.createElement('a');
-      a.href = link.getAttribute('href');
-      a.textContent = link.textContent.trim();
-      p.appendChild(a);
-      cell.appendChild(p);
-      ctaBody.remove();
-      return;
-    }
-  }
-  // 2) hero not parsed yet: move the CTA into the hero source element
-  const heroSource = overview.querySelector('.product_over');
-  if (heroSource) {
-    heroSource.appendChild(ctaBody);
-    return;
-  }
-  // 3) no hero at all: keep the CTA as default content before the block
   element.before(ctaBody);
 }
 
 export default function parse(element, { document }) {
-  handOverCta(element, document);
+  handOverCta(element);
 
   const cells = [];
 
