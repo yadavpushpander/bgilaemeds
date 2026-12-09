@@ -700,7 +700,7 @@ main .section.blue-gradient .default-content-wrapper h3,
 main .section.dark h1,
 main .section.dark h2,
 main .section.dark h3,
-main .section.dark p {
+main .section.dark p:not(:where(.video-player-consent p)) {
   color: #fff;
 }
 
