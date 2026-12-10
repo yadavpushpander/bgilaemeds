@@ -181,10 +181,11 @@ export default async function decorate(block) {
   });
   if (panels.length) selectTab(tablist, panels, 0);
 
-  // a heading right before the block shares its row with the tabs (desktop)
+  // a heading (with optional intro copy) before the block shares its row when <= 3 tabs
   const prev = block.parentElement?.previousElementSibling;
-  const last = prev?.classList.contains('default-content-wrapper') && prev.lastElementChild;
-  if (last && (last.matches('h1, h2, h3, h4, h5, h6') || last.querySelector(':scope > :is(h1, h2, h3, h4, h5, h6):only-child'))) {
+  if (panels.length > 0 && panels.length <= 3
+    && prev?.classList.contains('default-content-wrapper')
+    && prev.querySelector('h1, h2, h3, h4, h5, h6')) {
     block.classList.add('tabs-tools-titled');
   }
 }

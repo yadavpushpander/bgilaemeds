@@ -524,7 +524,7 @@ button.button.accent:focus-visible {
 }
 
 /* standalone CTA links authored on their own line in default content */
-main .default-content-wrapper p>a:only-child:not(.button) {
+main .default-content-wrapper p>a.cta-link {
   display: inline-flex;
   align-items: center;
   border: 1px solid #454545;
@@ -537,12 +537,12 @@ main .default-content-wrapper p>a:only-child:not(.button) {
   letter-spacing: -0.54px;
 }
 
-main .default-content-wrapper p>a:only-child:not(.button):hover {
+main .default-content-wrapper p>a.cta-link:hover {
   border-color: var(--dark-color);
   background-color: #fff;
 }
 
-main .section.cards-icon-link-container .default-content-wrapper p>a:only-child:not(.button) {
+main .section.cards-icon-link-container .default-content-wrapper p>a.cta-link {
   font-size: var(--bajaj-font-size-desktop-button-link-normal);
   padding: 15px 44px;
 }
@@ -747,7 +747,7 @@ main .section.dark .default-content-wrapper h2 {
   font-weight: 400;
 }
 
-main .section.dark .default-content-wrapper p>a:only-child:not(.button) {
+main .section.dark .default-content-wrapper p>a.cta-link {
   border-color: transparent;
   background-color: var(--brand-accent);
   color: #fff;
@@ -808,7 +808,7 @@ main .section.blue-gradient.centered .default-content-wrapper h2 {
 }
 
 /* heading row: section heading with a single CTA link on the right */
-main .section .default-content-wrapper:has(> h2:first-child + p:last-child > a:only-child) {
+main .section .default-content-wrapper:has(> h2:first-child + p:last-child > a:is(.cta-link, .button):only-child) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -816,7 +816,7 @@ main .section .default-content-wrapper:has(> h2:first-child + p:last-child > a:o
   gap: 12px;
 }
 
-main .section .default-content-wrapper:has(> h2:first-child + p:last-child > a:only-child)>* {
+main .section .default-content-wrapper:has(> h2:first-child + p:last-child > a:is(.cta-link, .button):only-child)>* {
   margin-bottom: 0;
 }
 
@@ -914,11 +914,11 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
     font-size: var(--bajaj-font-size-desktop-body-4);
   }
 
-  main .default-content-wrapper p>a:only-child:not(.button) {
+  main .default-content-wrapper p>a.cta-link {
     font-size: var(--bajaj-font-size-desktop-button-link-medium);
   }
 
-  main .section.dark .default-content-wrapper p>a:only-child:not(.button) {
+  main .section.dark .default-content-wrapper p>a.cta-link {
     font-size: var(--bajaj-font-size-desktop-body-2);
   }
 
