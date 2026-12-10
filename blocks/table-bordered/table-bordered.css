@@ -23,7 +23,7 @@
   font-family: var(--body-font-family);
 }
 
-.full-width-table .table-bordered table {
+.table-bordered.full-width-table table {
   max-width: 100%;
 }
 
