@@ -55,6 +55,11 @@
   display: block;
   width: 100%;
   height: auto;
+  transition: transform 0.5s ease-in-out;
+}
+
+.cards-image .slider-track > li:hover .cards-image-card-image img {
+  transform: scale(1.1);
 }
 
 /* text (source .whychooseHeading) */

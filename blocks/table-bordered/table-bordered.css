@@ -125,7 +125,7 @@
 
   .table-bordered th,
   .table-bordered td {
-    padding: 10px 15px;
+    padding: 10px 14px;
     font-size: var(--body-font-size-m);
   }
 

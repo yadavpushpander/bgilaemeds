@@ -92,10 +92,13 @@ export function decorateButtons(main) {
       if (new URL(a.href).href === new URL(text, window.location).href) return;
     } catch { /* continue */ }
 
-    // require authored formatting for buttonization
+    // require authored formatting for buttonization; plain standalone links become CTA links
     const strong = a.closest('strong');
     const em = a.closest('em');
-    if (!strong && !em) return;
+    if (!strong && !em) {
+      if (a.parentElement === p && p.children.length === 1) a.classList.add('cta-link');
+      return;
+    }
 
     p.className = 'button-wrapper';
     a.className = 'button';

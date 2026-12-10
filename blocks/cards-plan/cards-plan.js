@@ -110,4 +110,16 @@ export default function decorate(block) {
   });
   block.replaceChildren(ul);
   initSlider(block, ul, { label: 'Plans', dots: true });
+
+  const section = block.closest('.section');
+  if (section && window.IntersectionObserver) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        section.classList.toggle('in-view', entry.isIntersecting);
+      });
+    });
+    io.observe(section);
+  } else if (section) {
+    section.classList.add('in-view');
+  }
 }

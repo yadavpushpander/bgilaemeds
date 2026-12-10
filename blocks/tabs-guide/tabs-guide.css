@@ -355,3 +355,120 @@ main>.section:has(.tabs-guide.coverage-grid) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+/* ---- Teal-gradient split band (source: .travel-section .travel-bg) ---- */
+main .section.teal-gradient.split:has(> .tabs-guide-wrapper) {
+  position: relative;
+  isolation: isolate;
+  padding-block: 25px;
+}
+
+main .section.teal-gradient.split:has(> .tabs-guide-wrapper) :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
+  position: absolute;
+  z-index: -1;
+  inset: 25px auto auto 100px;
+  width: max-content;
+  max-width: none;
+  margin: 0;
+  font-size: 55px;
+  line-height: 1.15;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+main .section.teal-gradient.split:has(> .tabs-guide-wrapper) :is(.default-content-wrapper > p:has(picture), .default-content-wrapper > .prosemirror-editor > p:has(picture)) {
+  position: relative;
+  z-index: 1;
+  margin: 70px auto 0;
+  text-align: center;
+}
+
+main .section.teal-gradient.split:has(> .tabs-guide-wrapper) .default-content-wrapper picture img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+main .section.teal-gradient.split:has(> .tabs-guide-wrapper) > .tabs-guide-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+@media (width >=900px) {
+  main .section.teal-gradient.split:has(> .tabs-guide-wrapper) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 580px);
+    column-gap: 50px;
+    align-items: center;
+    padding-block: 35px;
+  }
+
+  main .section.teal-gradient.split:has(> .tabs-guide-wrapper) :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
+    top: 35px;
+    font-size: 80px;
+    line-height: 1.15;
+  }
+
+  main .section.teal-gradient.split:has(> .tabs-guide-wrapper) :is(.default-content-wrapper > p:has(picture), .default-content-wrapper > .prosemirror-editor > p:has(picture)) {
+    margin-top: 0;
+  }
+
+  main .section.teal-gradient.split:has(> .tabs-guide-wrapper) .default-content-wrapper picture img {
+    max-width: 80%;
+  }
+}
+
+@media (width >=1601px) {
+  main .section.teal-gradient.split:has(> .tabs-guide-wrapper) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 700px);
+  }
+
+  main .section.teal-gradient.split:has(> .tabs-guide-wrapper) :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
+    font-size: 100px;
+  }
+
+  main .section.teal-gradient.split:has(> .tabs-guide-wrapper) .default-content-wrapper picture img {
+    max-width: 100%;
+  }
+
+  main .section.teal-gradient.split:has(> .tabs-guide-wrapper) .tabs-guide {
+    padding: 31px 45px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .section.teal-gradient.split:has(> .tabs-guide-wrapper) :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
+    animation: tabs-guide-title-scroll 15s linear infinite;
+  }
+
+  main .section.teal-gradient.split.in-view:has(> .tabs-guide-wrapper) :is(.default-content-wrapper > p:has(picture), .default-content-wrapper > .prosemirror-editor > p:has(picture)) {
+    animation: tabs-guide-image-scroll 3s linear;
+  }
+}
+
+@keyframes tabs-guide-title-scroll {
+  from {
+    transform: translateX(100%);
+  }
+
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes tabs-guide-image-scroll {
+  0% {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
