@@ -89,7 +89,7 @@
 
   /* Font sizes */
   --bajaj-font-size-desktop-heading-1: 60px;
-  --bajaj-font-size-desktop-heading-2: 48px;
+  --bajaj-font-size-desktop-heading-2: 40px;
   --bajaj-font-size-desktop-heading-3: 36px;
   --bajaj-font-size-desktop-heading-4: 24px;
   --bajaj-font-size-desktop-heading-5: 22px;
@@ -220,10 +220,12 @@
 }
 
 @media (width > 760px) {
-  :root { --content-gutter: 32px; }
+  :root {
+    --content-gutter: 32px;
+  }
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   :root {
     --heading-font-size-xxl: 40px;
     --heading-font-size-xl: var(--bajaj-font-size-desktop-heading-4);
@@ -235,11 +237,15 @@
 }
 
 @media (width > 1280px) {
-  :root { --content-gutter: 80px; }
+  :root {
+    --content-gutter: 80px;
+  }
 }
 
 @media (width > 1366px) {
-  :root { --content-gutter: 160px; }
+  :root {
+    --content-gutter: 160px;
+  }
 }
 
 /*
@@ -276,13 +282,35 @@ body.appear {
   display: block;
 }
 
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--brand-primary-hover);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-primary);
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--brand-primary-hover) #f1f1f1;
+  }
+}
+
 header {
   height: var(--nav-height);
 }
 
-@media (width >= 1200px) {
+@media (width >=1200px) {
   :root {
-    --nav-height: 53px;
+    --nav-height: 52px;
   }
 }
 
@@ -319,7 +347,9 @@ h1 {
   line-height: 1.125;
 }
 
-h2 { font-size: var(--heading-font-size-xl); }
+h2 {
+  font-size: var(--heading-font-size-xl);
+}
 
 h3 {
   font-size: var(--heading-font-size-l);
@@ -327,9 +357,17 @@ h3 {
   line-height: 1.25;
 }
 
-h4 { font-size: var(--heading-font-size-m); }
-h5 { font-size: var(--heading-font-size-s); }
-h6 { font-size: var(--heading-font-size-xs); }
+h4 {
+  font-size: var(--heading-font-size-m);
+}
+
+h5 {
+  font-size: var(--heading-font-size-s);
+}
+
+h6 {
+  font-size: var(--heading-font-size-xs);
+}
 
 p,
 dl,
@@ -354,7 +392,7 @@ pre {
   white-space: pre;
 }
 
-main > div {
+main>div {
   margin: 40px 16px;
 }
 
@@ -486,7 +524,7 @@ button.button.accent:focus-visible {
 }
 
 /* standalone CTA links authored on their own line in default content */
-main .default-content-wrapper p > a:only-child:not(.button) {
+main .default-content-wrapper p>a:only-child:not(.button) {
   display: inline-flex;
   align-items: center;
   border: 1px solid rgb(69 69 69 / 50%);
@@ -499,12 +537,12 @@ main .default-content-wrapper p > a:only-child:not(.button) {
   letter-spacing: -0.54px;
 }
 
-main .default-content-wrapper p > a:only-child:not(.button):hover {
+main .default-content-wrapper p>a:only-child:not(.button):hover {
   border-color: var(--dark-color);
   background-color: #fff;
 }
 
-main .section.cards-icon-link-container .default-content-wrapper p > a:only-child:not(.button) {
+main .section.cards-icon-link-container .default-content-wrapper p>a:only-child:not(.button) {
   font-size: var(--bajaj-font-size-desktop-button-link-normal);
 }
 
@@ -527,22 +565,22 @@ main img {
 
 /* sections */
 /* stylelint-disable no-descending-specificity */
-main > .section {
+main>.section {
   margin: 0;
   padding: var(--section-padding) 0;
 }
 
-main > .section > div {
+main>.section>div {
   margin: 0 auto;
   padding-inline: var(--content-gutter);
   box-sizing: content-box;
 }
 
-main > .section > div + div {
+main>.section>div+div {
   margin-top: 16px;
 }
 
-main > .section:first-of-type {
+main>.section:first-of-type {
   margin-top: 0;
 }
 
@@ -559,15 +597,13 @@ main .section:is(.cards-big-number-container, .table-bordered-container) .defaul
 }
 
 /* plain section titles (e.g. Why Insure, Download Policy Document, FAQ, Tools): regular, black */
-main .section:is(
-  .cards-image-container,
+main .section:is(.cards-image-container,
   .cards-icon-link-container,
   .tabs-faq-container,
   .cards-product-container,
-  .tabs-tools-container
-) .default-content-wrapper h2 {
+  .tabs-tools-container) .default-content-wrapper h2 {
   color: var(--bajaj-color-black);
-  font-weight: var(--bajaj-font-weight-regular);
+  font-weight: bold;
   text-transform: none;
 }
 
@@ -633,12 +669,12 @@ main .section.wide {
   padding: 40px 0;
 }
 
-main .section.wide > div {
+main .section.wide>div {
   max-width: 1400px;
   padding: 0 20px;
 }
 
-main .section.no-max-width > div {
+main .section.no-max-width>div {
   max-width: none;
 }
 
@@ -658,15 +694,15 @@ main .section.wide .default-content-wrapper p {
   line-height: normal;
 }
 
-main .section.wide > .default-content-wrapper + div {
+main .section.wide>.default-content-wrapper+div {
   margin-top: 20px;
 }
 
-main .section.wide > div + .default-content-wrapper {
+main .section.wide>div+.default-content-wrapper {
   margin-top: 20px;
 }
 
-main .section.wide > div + .default-content-wrapper p {
+main .section.wide>div+.default-content-wrapper p {
   color: #000;
   font-size: 13px;
 }
@@ -680,7 +716,8 @@ main .section.blue-gradient {
 
 main .section.dark-blue-gradient {
   background: var(--gradient-dark-blue);
-  padding: 10px 0 5px;
+  /* padding: 10px 0 5px; */
+  padding: 10px 160px 5px;
 }
 
 main .section.teal-gradient {
@@ -708,7 +745,7 @@ main .section.dark .default-content-wrapper h2 {
   font-weight: 400;
 }
 
-main .section.dark .default-content-wrapper p > a:only-child:not(.button) {
+main .section.dark .default-content-wrapper p>a:only-child:not(.button) {
   border-color: transparent;
   background-color: var(--brand-accent);
   color: #fff;
@@ -719,10 +756,10 @@ main .section.dark .default-content-wrapper p > a:only-child:not(.button) {
 }
 
 /* large decorative eyebrow text (e.g. "Health Insurance", "Step-by-Step Guide") */
-main .section.blue-gradient .default-content-wrapper > p:first-child,
-main .section.teal-gradient .default-content-wrapper > p:first-child,
-main .section.blue-gradient .default-content-wrapper > .prosemirror-editor:first-child p,
-main .section.teal-gradient .default-content-wrapper > .prosemirror-editor:first-child p {
+main .section.blue-gradient .default-content-wrapper>p:first-child,
+main .section.teal-gradient .default-content-wrapper>p:first-child,
+main .section.blue-gradient .default-content-wrapper>.prosemirror-editor:first-child p,
+main .section.teal-gradient .default-content-wrapper>.prosemirror-editor:first-child p {
   margin: 0 0 16px;
   background: linear-gradient(#fff 0%, rgb(255 255 255 / 0%) 100%);
   background-clip: text;
@@ -745,8 +782,8 @@ main .section.blue-gradient.centered .default-content-wrapper {
   text-align: center;
 }
 
-main .section.blue-gradient.centered .default-content-wrapper > p:first-child,
-main .section.blue-gradient.centered .default-content-wrapper > .prosemirror-editor:first-child p {
+main .section.blue-gradient.centered .default-content-wrapper>p:first-child,
+main .section.blue-gradient.centered .default-content-wrapper>.prosemirror-editor:first-child p {
   margin-bottom: 0;
   white-space: nowrap;
 }
@@ -756,7 +793,7 @@ main .section.blue-gradient.centered .default-content-wrapper picture img {
   width: auto;
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   main .section.blue-gradient.centered .default-content-wrapper picture img {
     height: 280px;
   }
@@ -777,7 +814,7 @@ main .section .default-content-wrapper:has(> h2:first-child + p:last-child > a:o
   gap: 12px;
 }
 
-main .section .default-content-wrapper:has(> h2:first-child + p:last-child > a:only-child) > * {
+main .section .default-content-wrapper:has(> h2:first-child + p:last-child > a:only-child)>* {
   margin-bottom: 0;
 }
 
@@ -790,6 +827,10 @@ main .section.dark-blue-gradient ul {
   list-style: none;
 }
 
+main .section.dark-blue-gradient .default-content-wrapper {
+  padding: 0 !important;
+}
+
 main .section.dark-blue-gradient li {
   display: flex;
   align-items: center;
@@ -797,9 +838,10 @@ main .section.dark-blue-gradient li {
   font-size: 16px;
 }
 
-main .section.dark-blue-gradient li + li::before {
-  content: '›';
-  color: rgb(255 255 255 / 54%);
+main .section.dark-blue-gradient li+li::before {
+  content: ">";
+  margin: 0 8px;
+  font-weight: bold;
 }
 
 main .section.dark-blue-gradient li:last-child:not(:has(a)) {
@@ -808,14 +850,15 @@ main .section.dark-blue-gradient li:last-child:not(:has(a)) {
 
 main .section.dark-blue-gradient a:any-link {
   display: inline-block;
-  padding: 10px 15px;
+  padding: 10px 16px;
   color: rgb(255 255 255 / 54%);
   font-size: 16px;
 }
 
-main .section.dark-blue-gradient li:first-child a:any-link {
+
+/* main .section.dark-blue-gradient li:first-child a:any-link {
   padding-left: 0;
-}
+} */
 
 main .section.dark-blue-gradient li:last-child a:any-link,
 main .section.dark-blue-gradient a:hover {
@@ -830,7 +873,7 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) {
   font-size: 0;
 }
 
-main .section.light-grey .default-content-wrapper p:has(> a + a) > a:any-link {
+main .section.light-grey .default-content-wrapper p:has(> a + a)>a:any-link {
   border: 1px solid var(--border-color);
   border-radius: 50px;
   background-color: #fff;
@@ -840,15 +883,20 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) > a:any-link {
   line-height: 1.2;
 }
 
-main .section.light-grey .default-content-wrapper p:has(> a + a) > a:hover {
+main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
   border-color: var(--brand-primary);
   color: var(--brand-primary);
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
+
   main .section.wide .default-content-wrapper h2,
   main .section.light-grey .default-content-wrapper h2 {
     font-size: 32px;
+  }
+
+  main .section.light-grey .default-content-wrapper h2 {
+    margin: 0;
   }
 
   main .section.tabs-faq-container .default-content-wrapper h2 {
@@ -864,31 +912,32 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) > a:hover {
     font-size: var(--bajaj-font-size-desktop-body-4);
   }
 
-  main .default-content-wrapper p > a:only-child:not(.button) {
+  main .default-content-wrapper p>a:only-child:not(.button) {
     font-size: var(--bajaj-font-size-desktop-button-link-medium);
   }
 
-  main .section.dark .default-content-wrapper p > a:only-child:not(.button) {
+  main .section.dark .default-content-wrapper p>a:only-child:not(.button) {
     font-size: var(--bajaj-font-size-desktop-body-2);
   }
 
-  main .section.light-grey .default-content-wrapper p:has(> a + a) > a:any-link {
+  main .section.light-grey .default-content-wrapper p:has(> a + a)>a:any-link {
     font-size: var(--bajaj-font-size-desktop-body-4);
   }
 }
 
 /* split layout: default content and blocks side by side */
-@media (width >= 900px) {
-  main .section.blue-gradient .default-content-wrapper > p:first-child,
-  main .section.teal-gradient .default-content-wrapper > p:first-child,
-  main .section.blue-gradient .default-content-wrapper > .prosemirror-editor:first-child p,
-  main .section.teal-gradient .default-content-wrapper > .prosemirror-editor:first-child p {
+@media (width >=900px) {
+
+  main .section.blue-gradient .default-content-wrapper>p:first-child,
+  main .section.teal-gradient .default-content-wrapper>p:first-child,
+  main .section.blue-gradient .default-content-wrapper>.prosemirror-editor:first-child p,
+  main .section.teal-gradient .default-content-wrapper>.prosemirror-editor:first-child p {
     font-size: 120px;
     line-height: 1;
   }
 
-  main .section.teal-gradient .default-content-wrapper > p:first-child,
-  main .section.teal-gradient .default-content-wrapper > .prosemirror-editor:first-child p {
+  main .section.teal-gradient .default-content-wrapper>p:first-child,
+  main .section.teal-gradient .default-content-wrapper>.prosemirror-editor:first-child p {
     font-size: 80px;
     line-height: 92px;
   }
@@ -901,18 +950,18 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) > a:hover {
     padding-inline: var(--content-gutter);
   }
 
-  main .section.split > div {
+  main .section.split>div {
     max-width: none;
     margin: 0;
     padding: 0;
     min-width: 0;
   }
 
-  main .section.split > div + div {
+  main .section.split>div+div {
     margin-top: 0;
   }
 
-  main .section.split > div:first-child:nth-last-child(3) {
+  main .section.split>div:first-child:nth-last-child(3) {
     grid-column: 1 / -1;
   }
 
