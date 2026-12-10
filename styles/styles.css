@@ -527,7 +527,7 @@ button.button.accent:focus-visible {
 main .default-content-wrapper p>a:only-child:not(.button) {
   display: inline-flex;
   align-items: center;
-  border: 1px solid rgb(69 69 69 / 50%);
+  border: 1px solid #454545;
   border-radius: var(--radius-s);
   padding: 6px 14px;
   color: var(--dark-color);
@@ -544,7 +544,9 @@ main .default-content-wrapper p>a:only-child:not(.button):hover {
 
 main .section.cards-icon-link-container .default-content-wrapper p>a:only-child:not(.button) {
   font-size: var(--bajaj-font-size-desktop-button-link-normal);
+  padding: 15px 44px;
 }
+
 
 main img {
   max-width: 100%;

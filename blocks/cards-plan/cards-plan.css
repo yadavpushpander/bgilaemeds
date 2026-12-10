@@ -566,6 +566,10 @@ main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .cards-plan .sli
   main .section.blue-gradient.centered:has(> .cards-plan-wrapper) :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
     animation: cards-plan-background-scroll 15s linear infinite;
   }
+
+  main .section.blue-gradient.centered.in-view:has(> .cards-plan-wrapper) :is(.default-content-wrapper > p:has(picture), .default-content-wrapper > .prosemirror-editor > p:has(picture)) {
+    animation: cards-plan-image-scroll 5s linear;
+  }
 }
 
 /* same motion as live: travels twice its own width every 15s */
@@ -576,5 +580,21 @@ main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .cards-plan .sli
 
   to {
     transform: translateX(-100%);
+  }
+}
+
+@keyframes cards-plan-image-scroll {
+  0% {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
   }
 }
