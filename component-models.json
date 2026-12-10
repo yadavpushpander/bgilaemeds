@@ -814,6 +814,10 @@
           {
             "name": "No Header",
             "value": "no-header"
+          },
+          {
+            "name": "Full Width Table",
+            "value": "full-width-table"
           }
         ]
       },

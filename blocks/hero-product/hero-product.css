@@ -69,6 +69,8 @@ main .hero-product .hero-product-content a:focus-visible {
   height: auto;
 }
 
+/* Quote form: the live page has no form, so it follows the live panel
+   text (#454545) and the live Get Quote button (.ctabody a). */
 :is(.hero-product, .accordion-features) .hero-product-quote-form {
   display: grid;
   gap: 16px;
@@ -77,63 +79,117 @@ main .hero-product .hero-product-content a:focus-visible {
   padding: clamp(18px, 3vw, 34px);
   border-radius: 24px;
   background: var(--bajaj-color-white);
-  color: var(--bajaj-color-black);
+  color: var(--text-color);
+  line-height: normal;
 }
 
-.accordion-features > .hero-product-quote-form {
+.accordion-features>.hero-product-quote-form {
   margin-bottom: 26px;
   padding: 0;
+  border-radius: 0;
 }
 
 :is(.hero-product, .accordion-features) .hero-product-quote-form label {
   display: grid;
-  gap: 6px;
-  font-size: 16px;
+  gap: 8px;
+  font-size: var(--bajaj-font-size-mobile-body-2);
 }
 
-:is(.hero-product, .accordion-features) .hero-product-quote-form input:not([type='checkbox']),
-:is(.hero-product, .accordion-features) .hero-product-quote-form button {
+:is(.hero-product, .accordion-features) .hero-product-quote-form input:not([type='checkbox']) {
   box-sizing: border-box;
   width: 100%;
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid #bdbdbd;
-  border-radius: 10px;
+  height: 52px;
+  margin: 0;
+  padding: 0 16px;
+  border: 1px solid var(--bajaj-color-border-gray);
+  border-radius: var(--radius-m);
+  background: var(--bajaj-color-white);
+  color: var(--text-color);
   font: inherit;
+  transition: border-color 0.3s ease-in;
+}
+
+:is(.hero-product, .accordion-features) .hero-product-quote-form input::placeholder {
+  color: var(--text-color);
+  opacity: 0.6;
+}
+
+:is(.hero-product, .accordion-features) .hero-product-quote-form input:not([type='checkbox']):hover {
+  border-color: var(--brand-primary-hover);
+}
+
+:is(.hero-product, .accordion-features) .hero-product-quote-form input:not([type='checkbox']):focus-visible {
+  border-color: var(--brand-primary);
+  outline: 1px solid var(--brand-primary);
+  outline-offset: 0;
+}
+
+:is(.hero-product, .accordion-features) .hero-product-quote-form input:not([type='checkbox']):user-invalid {
+  border-color: var(--bajaj-color-error-red);
 }
 
 :is(.hero-product, .accordion-features) .hero-product-quote-form .hero-product-quote-consent {
   display: grid;
   grid-template-columns: auto 1fr;
-  align-items: start;
-  gap: 8px;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--bajaj-font-size-mobile-body-3);
 }
 
 :is(.hero-product, .accordion-features) .hero-product-quote-consent input[type='checkbox'] {
-  width: 18px;
-  height: 18px;
-  margin: 3px 0 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
   accent-color: var(--brand-primary);
+  cursor: pointer;
 }
 
 main :is(.hero-product .hero-product-content, .accordion-features) .hero-product-quote-form a:any-link {
+  display: inline;
   justify-self: start;
   width: auto;
   padding: 0;
   border-radius: 0;
   background: transparent;
   color: var(--brand-primary);
-  font-size: 14px;
+  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: normal;
+  text-align: start;
   text-decoration: underline;
 }
 
+main :is(.hero-product .hero-product-content, .accordion-features) .hero-product-quote-form a:is(:hover, :focus-visible) {
+  background: transparent;
+  color: var(--brand-primary-hover);
+}
+
+/* submit: source .ctabody a (20px/700, 20px padding, 10px radius; 16px at <=760px) */
 :is(.hero-product, .accordion-features) .hero-product-quote-form button {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 4px 0 0;
+  padding: 20px 12px;
   border: 0;
+  border-radius: var(--radius-m);
   background: var(--brand-primary);
   color: var(--bajaj-color-white);
+  font: inherit;
+  font-size: var(--bajaj-font-size-mobile-body-2);
   font-weight: var(--bajaj-font-weight-bold);
+  line-height: 1;
+  text-align: center;
   cursor: pointer;
+  transition: background-color 0.3s ease-in;
+}
+
+:is(.hero-product, .accordion-features) .hero-product-quote-form button:is(:hover, :focus-visible) {
+  background: var(--brand-primary-hover);
+}
+
+:is(.hero-product, .accordion-features) .hero-product-quote-form button:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
 }
 
 :is(.hero-product, .accordion-features) .hero-product-quote-form button:disabled {
@@ -161,7 +217,13 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
   min-height: calc(100svh - var(--nav-height, 63px));
 }
 
-@media (width >= 600px) {
+@media (width > 760px) {
+  :is(.hero-product, .accordion-features) .hero-product-quote-form button {
+    font-size: var(--bajaj-font-size-desktop-body-1);
+  }
+}
+
+@media (width >=600px) {
   .hero-product h1 {
     font-size: 38px;
     line-height: 40px;
@@ -181,27 +243,25 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
     padding-top: 56px;
   }
 
-  main .section.blue-gradient.split > .hero-product-background {
-    --hero-product-motion-start: -100%;
-    --hero-product-motion-end: 100vw;
-
+  /* source .myhealth-section .simplifly-title (<=760px): left 100px */
+  main .section.blue-gradient.split>.hero-product-background {
     position: absolute;
     top: 166px;
-    left: 0;
+    left: 100px;
     width: max-content;
     padding-inline: 0;
     white-space: nowrap;
     pointer-events: none;
   }
 
-  main .section.blue-gradient.split > .hero-product-background > p:first-child,
-  main .section.blue-gradient.split > .hero-product-background > .prosemirror-editor:first-child p {
+  main .section.blue-gradient.split>.hero-product-background>p:first-child,
+  main .section.blue-gradient.split>.hero-product-background>.prosemirror-editor:first-child p {
     margin: 0;
     font-size: 40px;
     line-height: 1;
   }
 
-  main .section.blue-gradient.split > .hero-product-wrapper:has(+ .accordion-features-wrapper) {
+  main .section.blue-gradient.split>.hero-product-wrapper:has(+ .accordion-features-wrapper) {
     position: relative;
     margin-top: 0;
   }
@@ -216,13 +276,13 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
     padding: 16px 35px 0;
   }
 
-  main .section.blue-gradient.split > .hero-product-wrapper + .accordion-features-wrapper {
+  main .section.blue-gradient.split>.hero-product-wrapper+.accordion-features-wrapper {
     margin-top: 12px;
     padding-inline: 10px;
   }
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   .hero-product .hero-product-image {
     padding: 50px 0 0;
   }
@@ -236,25 +296,25 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
   main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-features-wrapper) {
     position: relative;
     isolation: isolate;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 700px);
+    column-gap: 50px;
     align-items: start;
-    padding: 44px max(var(--content-gutter), calc((100% - 1380px) / 2)) 64px;
+    padding: 61px max(var(--content-gutter), calc((100% - 1380px) / 2)) 64px;
   }
 
-  main .section.blue-gradient.split > .hero-product-background {
-    --hero-product-motion-start: -40vw;
-    --hero-product-motion-end: calc(60vw + 100%);
-
+  /* source .myhealth-section .simplifly-title: 100px in from the content edge
+     (this grid item spans 1 / -1, so its containing block starts at that edge) */
+  main .section.blue-gradient.split>.hero-product-background {
     position: absolute;
     top: 37%;
-    right: 60%;
+    left: 100px;
     width: max-content;
     white-space: nowrap;
     pointer-events: none;
   }
 
   .hero-product-wrapper:has(+ .accordion-features-wrapper),
-  .hero-product-wrapper + .accordion-features-wrapper {
+  .hero-product-wrapper+.accordion-features-wrapper {
     z-index: 1;
   }
 
@@ -267,38 +327,79 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
     min-height: 650px;
   }
 
-  .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product-content {
+  /* .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product-content {
     padding-inline: 12% 6%;
+  } */
+
+  .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product-content {
+    container-type: inline-size;
   }
 
   .hero-product-wrapper:has(+ .accordion-features-wrapper) h1 {
+    position: relative;
+    width: min-content;
     max-width: 12ch;
     font-size: var(--bajaj-font-size-desktop-heading-2);
     line-height: 45px;
   }
 
+  /* source .discover-arrow: 192x122 dotted arrow, 10px after the title, hidden <=890px.
+     Shrinks to the space left in the column (plus most of the 50px gap). */
+  .hero-product-wrapper:has(+ .accordion-features-wrapper) h1::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(137% + 10px);
+    width: min(192px, calc(100cqi - 100% + 30px));
+    aspect-ratio: 192 / 122;
+    background: url('../../icons/heading-arrow.png') no-repeat 0 0 / contain;
+    pointer-events: none;
+  }
+
+  /* source .myhealth-left-box img: fills the column beside the 700px panel */
   .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product-image {
-    width: min(80%, 400px);
+    width: min(100%, 400px);
     align-self: center;
     padding: 32px 0 0;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  main .section.blue-gradient.split > .hero-product-background {
-    width: max-content;
-    white-space: nowrap;
-    animation: hero-product-background-scroll 12s linear infinite reverse;
+@media (width >=900px) and (width <=1140px) {
+  main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-features-wrapper) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 530px);
   }
 
+  /* source .simplifly-title <=1140px: 94px (speed follows text width) */
+  main .section.blue-gradient.split>.hero-product-background>p:first-child,
+  main .section.blue-gradient.split>.hero-product-background>.prosemirror-editor:first-child p {
+    font-size: 94px;
+  }
+}
+
+/* source .simplifly-title <=820px: 74px */
+@media (width > 760px) and (width < 900px) {
+  main .section.blue-gradient.split>.hero-product-background>p:first-child,
+  main .section.blue-gradient.split>.hero-product-background>.prosemirror-editor:first-child p {
+    font-size: 74px;
+  }
+}
+
+/* source travel-scroll-left: 15s linear, translateX(100%) -> (-100%) of the
+   text's own width, so it moves 2x its width every 15s like live */
+@media (prefers-reduced-motion: no-preference) {
+  main .section.blue-gradient.split>.hero-product-background {
+    width: max-content;
+    white-space: nowrap;
+    animation: hero-product-background-scroll 15s linear infinite;
+  }
 }
 
 @keyframes hero-product-background-scroll {
   from {
-    transform: translateX(var(--hero-product-motion-start, -100%));
+    transform: translateX(100%);
   }
 
   to {
-    transform: translateX(var(--hero-product-motion-end, 100vw));
+    transform: translateX(-100%);
   }
 }

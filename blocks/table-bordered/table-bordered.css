@@ -23,6 +23,11 @@
   font-family: var(--body-font-family);
 }
 
+.table-bordered.full-width-table table {
+  max-width: 100%;
+}
+
+
 .table-bordered th,
 .table-bordered td {
   box-sizing: border-box;
@@ -41,6 +46,7 @@
   vertical-align: bottom;
   line-height: normal;
   background: linear-gradient(360deg, rgb(182 217 242 / 20%) 0%, rgb(182 217 242 / 0%) 100%);
+  background: #e5e0df;
 }
 
 .table-bordered td {
@@ -84,33 +90,34 @@
 }
 
 /* a cell holding only a link shows it as a button (e.g. Buy Now) */
-.table-bordered td > a:only-child,
-.table-bordered td p > a:only-child {
+.table-bordered td>a:only-child,
+.table-bordered td p>a:only-child {
   display: inline-block;
-  padding: 7px 16px;
+  padding: 6px 16px;
   border-radius: var(--radius-m);
   background-color: var(--bajaj-color-brand-blue);
   color: var(--bajaj-color-white);
-  font-size: var(--bajaj-font-size-mobile-body-2);
+  font-size: 20px;
   font-weight: var(--bajaj-font-weight-bold);
   line-height: 20px;
   text-decoration: none;
   white-space: nowrap;
 }
 
-.table-bordered td > a:only-child:hover,
-.table-bordered td p > a:only-child:hover {
+.table-bordered td>a:only-child:hover,
+.table-bordered td p>a:only-child:hover {
   background-color: #004a8a;
 }
 
-@media (width >= 600px) {
+@media (width >=600px) {
+
   .table-bordered th,
   .table-bordered td {
     padding: 8px 12px;
   }
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   .table-bordered .table-bordered-scroll {
     width: fit-content;
     max-width: 100%;
@@ -131,14 +138,17 @@
   }
 }
 
-@media (width >= 1200px) {
+/* 
+@media (width >=1200px) {
+
   .table-bordered th,
   .table-bordered td {
     padding: 12px 18px;
   }
-}
+} */
 
-@media (width >= 1367px) {
+@media (width >=1367px) {
+
   .table-bordered th,
   .table-bordered td {
     padding: 15px 20px;
@@ -146,7 +156,7 @@
   }
 }
 
-@media (width >= 1601px) {
+@media (width >=1601px) {
   .table-bordered th {
     padding: 30px 52px;
   }

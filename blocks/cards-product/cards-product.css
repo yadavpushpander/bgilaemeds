@@ -26,7 +26,7 @@
 }
 
 /* card (source .claimprocesseBox): slick shows 1.24 slides on mobile */
-.cards-product .slider-track > li {
+.cards-product .slider-track>li {
   flex: 0 0 calc(100% / 1.24);
   min-width: 0;
   box-sizing: border-box;
@@ -36,13 +36,14 @@
   border: 1px solid rgb(0 93 172 / 10%);
   border-radius: var(--radius-m);
   background-color: var(--bajaj-color-white);
-  box-shadow: 5px 10px 10px 0 rgb(0 0 0 / 10%);
+  /* box-shadow: 5px 10px 10px 0 rgb(0 0 0 / 10%); */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
   scroll-snap-align: start;
   transition: transform 0.3s ease;
 }
 
 /* source scales the non-current slides to 85% height on mobile */
-.cards-product .slider-track > li:not(.is-active) {
+.cards-product .slider-track>li:not(.is-active) {
   transform: scaleY(0.85);
 }
 
@@ -193,7 +194,8 @@
   cursor: default;
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
+
   /* source: 44px from heading row to cards */
   .cards-product {
     padding: 28px 0 12.5px;
@@ -204,12 +206,12 @@
   }
 
   /* 4 x 270px + 10px gutters inside the 1120px content width */
-  .cards-product .slider-track > li {
+  .cards-product .slider-track>li {
     flex-basis: calc((100% - 40px) / 4);
     padding: 12px 10px 0;
   }
 
-  .cards-product .slider-track > li:not(.is-active) {
+  .cards-product .slider-track>li:not(.is-active) {
     transform: none;
   }
 
@@ -236,7 +238,7 @@
   }
 }
 
-main > .section:has(.cards-product.product-card-carousel) {
+main>.section:has(.cards-product.product-card-carousel) {
   background: var(--gradient-light-blue), var(--bajaj-color-white);
 }
 
@@ -251,7 +253,7 @@ main > .section:has(.cards-product.product-card-carousel) {
   gap: 20px;
 }
 
-.cards-product.product-card-carousel .slider-track > li {
+.cards-product.product-card-carousel .slider-track>li {
   flex-basis: 100%;
   padding: 24px clamp(16px, 2vw, 27px);
   border: 0;
@@ -320,7 +322,7 @@ main > .section:has(.cards-product.product-card-carousel) {
   white-space: normal;
 }
 
-.cards-product.product-card-carousel .cards-product-card-actions > a:first-child:any-link {
+.cards-product.product-card-carousel .cards-product-card-actions>a:first-child:any-link {
   background-color: var(--brand-primary);
   color: var(--bajaj-color-white);
 }
@@ -347,7 +349,7 @@ main > .section:has(.cards-product.product-card-carousel) {
 }
 
 @media (width < 600px) {
-  main > .section:has(.cards-product.product-card-carousel) > .cards-product-wrapper {
+  main>.section:has(.cards-product.product-card-carousel)>.cards-product-wrapper {
     padding-inline: 18px;
   }
 
@@ -359,29 +361,30 @@ main > .section:has(.cards-product.product-card-carousel) {
     padding-block: 0;
   }
 
-  .cards-product.product-card-carousel .slider-track > li {
+  .cards-product.product-card-carousel .slider-track>li {
     border-radius: 0;
     box-shadow: none;
   }
 }
 
-@media (width >= 600px) {
-  .cards-product.product-card-carousel .slider-track > li {
+@media (width >=600px) {
+  .cards-product.product-card-carousel .slider-track>li {
     flex-basis: calc((100% - 20px) / 2);
   }
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   .cards-product.product-card-carousel {
     padding-inline: 52px;
   }
 
-  .cards-product.product-card-carousel .slider-track > li {
+  .cards-product.product-card-carousel .slider-track>li {
     flex-basis: calc((100% - 40px) / 3);
   }
 }
 
-@media (width < 600px), (width >= 900px) {
+@media (width < 600px),
+(width >=900px) {
   .cards-product.product-card-carousel .slider-controls {
     position: absolute;
     inset: 50% 0 auto;

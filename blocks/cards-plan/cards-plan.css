@@ -1,5 +1,7 @@
 /* cards-plan: plan cards slider (source: .tilePack .diffcoverageBoxes) */
 .cards-plan {
+  --plan-cards: 1.02;
+
   margin: 20px 0 30px;
   color: var(--text-color);
 }
@@ -7,10 +9,10 @@
 .cards-plan .slider-track {
   list-style: none;
   margin: 0 -5px;
-  padding: 0 5px;
+  padding: 0;
   display: flex;
   gap: 10px;
-  scroll-padding-inline: 5px;
+  scroll-padding-inline: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
@@ -36,6 +38,8 @@
 }
 
 .cards-plan .cards-plan-wishlist svg {
+  width: 24px;
+  height: 24px;
   fill: none;
   stroke: currentcolor;
   stroke-width: 2;
@@ -57,12 +61,12 @@
   white-space: nowrap;
 }
 
-.cards-plan .slider-track > li {
+.cards-plan .slider-track>li {
   position: relative;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  flex: 0 0 calc(100% - 24px);
+  flex: 0 0 calc((100% + 10px) / var(--plan-cards) - 10px);
   margin: 0;
   padding: 32px 18px 26px;
   border: 1px solid rgb(0 93 172 / 10%);
@@ -150,7 +154,7 @@
   box-sizing: border-box;
   width: 4px;
   height: 7px;
-  margin: 4px 16px 0 2px;
+  margin: 4px 17px 0 3px;
   border: solid currentcolor;
   border-width: 0 1px 1px 0;
   transform: rotate(45deg);
@@ -194,56 +198,49 @@ main .cards-plan .cards-plan-card-body a:any-link {
   cursor: pointer;
 }
 
+/* hollow dots, filled when active (source: .diffcoverageBoxes .slick-dots) */
 .cards-plan .slider-pagination button::after {
-  width: 7px;
-  height: 7px;
+  box-sizing: border-box;
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgb(255 255 255 / 50%);
   border-radius: 50%;
-  background: rgb(255 255 255 / 45%);
+  background: transparent;
   content: '';
 }
 
 .cards-plan .slider-pagination button[aria-current='page']::after {
+  border-color: var(--bajaj-color-white);
   background: var(--bajaj-color-white);
 }
 
-@media (width >= 600px) {
-  .cards-plan .slider-track > li {
-    flex-basis: calc((100% - 10px) / 2);
+/* Cards per view, as on live (slick: 3, then 2 below 1200px, 1.5 below 830px, 1.02 below 720px). */
+@media (width >=720px) {
+  .cards-plan {
+    --plan-cards: 1.5;
   }
 }
 
-@media (width >= 900px) {
-  .cards-plan .slider-track > li {
-    flex-basis: calc((100% - 20px) / 3);
-  }
-
-  .cards-plan .cards-plan-card-image {
-    width: 66px;
-  }
-
-  .cards-plan .cards-plan-card-body h3 {
-    font-size: var(--bajaj-font-size-desktop-heading-4);
-    line-height: 30px;
-  }
-
-  .cards-plan .cards-plan-features li {
-    margin-top: 28px;
-    font-size: var(--bajaj-font-size-desktop-body-2);
-    line-height: 19.98px;
-  }
-
-  .cards-plan .cards-plan-features li::before {
-    margin-top: 6px;
-  }
-
-  .cards-plan .cards-plan-card-body p {
-    margin-top: 24px;
+@media (width >=830px) {
+  .cards-plan {
+    --plan-cards: 2;
   }
 }
 
-main .section.blue-gradient.centered > .cards-plan-wrapper {
-  max-width: none;
-  padding-inline: min(var(--content-gutter), 32px);
+@media (width >=1200px) {
+  .cards-plan {
+    --plan-cards: 3;
+  }
+}
+
+/* Track: cards sit 5px outside the content edge on desktop; on tablet/mobile the
+   first card is inset 19px so the next card peeks in (source: .slick-list 0 24px). */
+@media (width <=820px) {
+  .cards-plan .slider-track {
+    margin-inline: 0;
+    padding-inline: 19px;
+    scroll-padding-inline: 19px;
+  }
 }
 
 .cards-plan .cards-plan-card-body {
@@ -256,7 +253,7 @@ main .section.blue-gradient.centered > .cards-plan-wrapper {
 .cards-plan .cards-plan-card-header {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   width: 100%;
   min-height: 44px;
 }
@@ -277,90 +274,304 @@ main .section.blue-gradient.centered > .cards-plan-wrapper {
   padding: 0;
 }
 
+.cards-plan .cards-plan-card-header .cards-plan-wishlist {
+  margin-inline-end: -10px;
+}
+
 .cards-plan .cards-plan-card-body p:last-child:has(a):not(.cards-plan-badge),
 .cards-plan .cards-plan-card-body .prosemirror-editor:last-child p:has(a):not(.cards-plan-badge) {
   margin-top: auto;
-  padding-top: 22px;
+  padding-top: 24px;
 }
 
-@media (width >= 900px) {
-  .cards-plan .slider-track {
-    gap: 8px;
+@media (width >=821px) {
+  .cards-plan .cards-plan-card-header h3 {
+    /* padding-left: 10px; */
+    font-size: var(--bajaj-font-size-mobile-body-1);
+    line-height: 30px;
+  }
+}
+
+@media (width >=900px) {
+  .cards-plan .cards-plan-features {
+    margin-top: 20px;
   }
 
-  .cards-plan .slider-track > li {
-    flex-basis: calc((100% - 16px) / 3);
-    padding-inline: clamp(18px, 2vw, 26px);
+  .cards-plan .cards-plan-features li {
+    margin-top: 28px;
+    font-size: var(--bajaj-font-size-desktop-body-2);
+    line-height: 19.98px;
   }
 
+  .cards-plan .cards-plan-features li:first-child {
+    margin-top: 0;
+  }
+
+  .cards-plan .cards-plan-features li::before {
+    margin-top: 6px;
+  }
+
+  .cards-plan .cards-plan-card-body p {
+    margin-top: 24px;
+  }
+}
+
+@media (width >=1025px) {
   .cards-plan .cards-plan-card-header h3 {
     font-size: var(--bajaj-font-size-desktop-heading-4);
-    line-height: var(--bajaj-line-height-desktop-heading-5);
   }
+}
 
+@media (width >=1281px) {
   .cards-plan .cards-plan-badge {
     font-size: var(--bajaj-font-size-desktop-body-3);
   }
 
-  .cards-plan .cards-plan-features li {
-    margin-top: 22px;
-    font-size: var(--bajaj-font-size-desktop-body-2);
-    line-height: 19.98px;
+  .cards-plan .slider-pagination {
+    gap: 4px;
+  }
+
+  .cards-plan .slider-pagination button::after {
+    width: 8px;
+    height: 8px;
   }
 }
 
+@media (width <=1280px) {
+  .cards-plan .cards-plan-badge {
+    padding: 4px 8px;
+  }
+
+  .cards-plan .slider-pagination {
+    gap: 0;
+  }
+}
+
+/* card padding steps (source: .diffcoverageBoxes .innerBoxes) */
+@media (width >=1441px) {
+  .cards-plan .slider-track>li {
+    padding: 40px 20px 30px;
+  }
+}
+
+@media (width >=1601px) {
+  .cards-plan .slider-track>li {
+    padding: 30px 28px 28px;
+  }
+}
+
+@media (width >=1801px) {
+  .cards-plan .slider-track>li {
+    padding: 36px 32px 32px;
+  }
+}
+
+/* ---- Plan band section (source: .differentinsuranceSec .wrapper) ---- */
 main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
-  --plan-illustration-height: clamp(240px, 32vw, 410px);
+  --plan-inset: 80px;
+  --plan-pad-top: 15px;
+  --plan-pad-x: 50px;
+  --plan-pad-bottom: 40px;
+  --plan-eyebrow-size: 120px;
+  --plan-img-w: 48%;
+  --plan-img-pull: 300px;
+  --plan-img-mb: -80px;
+  --plan-slider-mt: 20px;
+  --plan-slider-mb: 30px;
+  --plan-dots-offset: 42px;
+  --plan-band-top: 230px;
 
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   box-sizing: border-box;
-  width: min(1420px, calc(100% - 2 * min(var(--content-gutter), 32px)));
-  margin: 20px auto 0;
-  padding-top: 16px;
+  width: auto;
+  max-width: none;
+  margin: 35px var(--plan-inset) 0;
+  padding: var(--plan-pad-top) var(--plan-pad-x) calc(var(--plan-slider-mb) + var(--plan-pad-bottom) - var(--plan-dots-offset) + 5px);
   border-radius: 20px;
-  background: linear-gradient(
-    to bottom,
-    #1993b3,
-    #438f9b calc(0.53 * var(--plan-illustration-height)),
-    #88b6bc calc(0.61 * var(--plan-illustration-height)),
-    #96a69a calc(var(--plan-illustration-height) + 32px),
-    #c89463
-  );
+  background: linear-gradient(225deg, #116ea3, #4dadb9);
 }
 
-main .section.blue-gradient.centered:has(> .cards-plan-wrapper)
-  :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
+/* sand-bottom variant (source: .blue_brown_gradientbg), e.g. Personal Accident plans */
+main .section.blue-gradient.centered.blue-brown-gradient:has(> .cards-plan-wrapper),
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper)~.section.blue-gradient.centered:has(> .cards-plan-wrapper) {
+  background: linear-gradient(#1ea9d1, #c68f60);
+}
+
+/* soft top shade and the light horizon band behind the illustration */
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper)::before,
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper)::after {
+  content: '';
+  position: absolute;
+  z-index: -2;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper)::before {
+  top: 0;
+  height: 100%;
+  background: linear-gradient(rgb(0 0 0 / 10%), rgb(0 0 0 / 0%));
+}
+
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper)::after {
+  top: var(--plan-band-top);
+  height: 580px;
+  background: linear-gradient(rgb(255 255 255 / 0%), rgb(255 255 255 / 30%) 6%, rgb(255 255 255 / 0%));
+}
+
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper)>div {
+  max-width: none;
+  padding-inline: 0;
+}
+
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .cards-plan {
+  margin: var(--plan-slider-mt) 0 0;
+}
+
+/* big outlined title running behind the illustration */
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper) :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
   position: absolute;
   z-index: -1;
-  inset: clamp(65px, 8vw, 122px) auto auto 0;
+  inset: calc(var(--plan-pad-top) + 80px) auto auto var(--plan-pad-x);
   width: max-content;
   max-width: none;
-  font-size: clamp(55px, 9vw, 120px);
+  font-size: var(--plan-eyebrow-size);
+  line-height: 1.15;
+}
+
+/* illustration: same width steps and overlap as live (.insuranceImg) */
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper) :is(.default-content-wrapper > p:has(picture), .default-content-wrapper > .prosemirror-editor > p:has(picture)) {
+  position: relative;
+  width: var(--plan-img-w);
+  margin: calc(160px + 1.15 * var(--plan-eyebrow-size) - var(--plan-img-pull)) auto var(--plan-img-mb);
 }
 
 main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .default-content-wrapper picture img {
-  width: min(100%, 760px);
-  height: var(--plan-illustration-height);
-  object-fit: contain;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .default-content-wrapper h2 {
-  color: var(--text-color);
-  font-weight: var(--bajaj-font-weight-medium);
-  letter-spacing: 0.1em;
+  position: relative;
+  margin: 20px 0;
+  color: var(--bajaj-color-black);
+  font-size: var(--bajaj-font-size-desktop-heading-4);
+  font-weight: var(--bajaj-font-weight-semibold);
+  line-height: normal;
+  letter-spacing: 2px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  main .section.blue-gradient.centered:has(> .cards-plan-wrapper)
-    :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
-    animation: cards-plan-background-scroll 16s linear infinite;
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .cards-plan .slider-controls {
+  margin-top: calc(var(--plan-dots-offset) - 25px);
+}
+
+main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .cards-plan .slider-pagination button {
+  width: 20px;
+  height: 20px;
+}
+
+@media (width >=1441px) {
+  main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
+    --plan-pad-x: 60px;
+    --plan-img-w: 45%;
+    --plan-img-pull: 370px;
+    --plan-img-mb: -135px;
+    --plan-slider-mt: 25px;
+    --plan-dots-offset: 32px;
   }
 }
 
+@media (width >=1601px) {
+  main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
+    --plan-inset: 140px;
+    --plan-pad-top: 20px;
+    --plan-pad-x: 70px;
+    --plan-pad-bottom: 54px;
+    --plan-img-w: min(100%, 700px);
+    --plan-img-pull: 400px;
+    --plan-img-mb: -120px;
+    --plan-slider-mt: 30px;
+    --plan-dots-offset: 40px;
+    --plan-band-top: 280px;
+  }
+}
+
+@media (width >=1801px) {
+  main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
+    --plan-inset: 160px;
+    --plan-slider-mt: 40px;
+    --plan-dots-offset: 50px;
+  }
+}
+
+@media (width <=1280px) {
+  main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
+    --plan-inset: 32px;
+    --plan-pad-x: 40px;
+    --plan-img-w: 52%;
+    --plan-img-pull: 340px;
+    --plan-dots-offset: 40px;
+  }
+}
+
+@media (width <=1024px) {
+  main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
+    --plan-pad-x: 30px;
+    --plan-pad-bottom: 30px;
+    --plan-img-w: 50%;
+    --plan-img-pull: 280px;
+    --plan-img-mb: -110px;
+
+    margin-top: 50px;
+  }
+}
+
+@media (width <=820px) {
+  main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
+    --plan-inset: 0px;
+    --plan-pad-top: 50px;
+    --plan-pad-x: 0px;
+    --plan-pad-bottom: 50px;
+    --plan-img-w: 60%;
+    --plan-img-pull: 220px;
+    --plan-img-mb: -100px;
+    --plan-slider-mb: 50px;
+  }
+
+  .cards-plan .cards-plan-card-header h3 {
+    line-height: 20px;
+  }
+}
+
+@media (width <=768px) {
+  main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
+    --plan-pad-top: 25px;
+    --plan-pad-bottom: 25px;
+    --plan-eyebrow-size: 55px;
+    --plan-img-w: 100%;
+    --plan-img-pull: 240px;
+    --plan-img-mb: -90px;
+    --plan-dots-offset: 32px;
+
+    margin-top: 0;
+    border-radius: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .section.blue-gradient.centered:has(> .cards-plan-wrapper) :is(.default-content-wrapper > p:first-child, .default-content-wrapper > .prosemirror-editor:first-child > p:first-child):not(:has(img)) {
+    animation: cards-plan-background-scroll 15s linear infinite;
+  }
+}
+
+/* same motion as live: travels twice its own width every 15s */
 @keyframes cards-plan-background-scroll {
   from {
-    transform: translateX(100vw);
+    transform: translateX(100%);
   }
 
   to {

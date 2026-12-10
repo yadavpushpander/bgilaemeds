@@ -7,16 +7,17 @@
   border-bottom: 2px solid rgb(217 217 217);
 }
 
-.cards-text-grid > ul {
+.cards-text-grid>ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
   gap: 16px;
+  margin-top: 32px;
 }
 
-.cards-text-grid > ul > li {
+.cards-text-grid>ul>li {
   display: flex;
   margin: 0;
   padding: 0;
@@ -54,13 +55,13 @@
   color: rgb(19 22 25 / 69%);
 }
 
-@media (width >= 900px) {
-  .cards-text-grid > ul {
+@media (width >=900px) {
+  .cards-text-grid>ul {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .cards-text-grid .cards-text-grid-card-body p {
     font-size: var(--bajaj-font-size-desktop-body-2);
-    line-height: 27px;
+    line-height: 1.5;
   }
 }
