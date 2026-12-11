@@ -57,7 +57,7 @@
   margin: 0 31px 0 11px;
   padding: 0;
   border-radius: 50%;
-  background-color: #f6f6f6;
+  background-color: var(--bajaj-color-neutral-f6f6f6);
   color: var(--brand-primary);
   font-size: var(--bajaj-font-size-mobile-heading-3);
   font-weight: var(--bajaj-font-weight-bold);

@@ -57,7 +57,7 @@ header .nav-sections {
 }
 
 header .nav-drop {
-  border-bottom: 1px dashed rgb(69 69 69 / 20%);
+  border-bottom: 1px dashed var(--bajaj-color-overlay-text-20);
 }
 
 header .nav-drop-trigger {
@@ -123,7 +123,7 @@ header .nav-tab {
   line-height: 17px;
   white-space: nowrap;
   color: var(--bajaj-color-text-primary);
-  background-color: rgb(69 69 69 / 10%);
+  background-color: var(--bajaj-color-overlay-text-10);
 }
 
 header .nav-tab[aria-selected='true'] {
@@ -225,7 +225,7 @@ header .nav-tool-button {
 }
 
 header .nav-tool-button[aria-expanded='true'] {
-  background-color: rgb(69 69 69 / 10%);
+  background-color: var(--bajaj-color-overlay-text-10);
 }
 
 header .nav-tool-button img {
@@ -318,14 +318,14 @@ header .nav-choice {
   width: 100%;
   font-size: var(--bajaj-font-size-mobile-body-3);
   line-height: 20px;
-  color: #8f8f8f;
+  color: var(--bajaj-color-neutral-8f8f8f);
 }
 
 header .nav-choice i {
   box-sizing: border-box;
   width: 20px;
   height: 20px;
-  border: 1px solid #8f8f8f;
+  border: 1px solid var(--bajaj-color-neutral-8f8f8f);
   border-radius: 50%;
 }
 
@@ -345,7 +345,7 @@ header .nav-search-form {
   align-items: center;
   gap: 10px;
   padding: 12px 25px;
-  border: 1px solid rgb(0 93 172 / 10%);
+  border: 1px solid var(--bajaj-color-overlay-005dac1a);
   border-radius: 90px;
 }
 
@@ -413,7 +413,7 @@ header .nav-search-results {
 header .nav-search-heading {
   margin: 20px 0 5px;
   padding: 8px 0;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid var(--bajaj-color-neutral-eee);
   color: var(--bajaj-color-text-primary);
   font-size: var(--bajaj-font-size-desktop-body-2);
   font-weight: var(--bajaj-font-weight-semibold);
@@ -432,7 +432,7 @@ header .nav-search-suggestions {
 
 header .nav-search-suggestions li {
   padding: 18px 0;
-  border-bottom: 1px dashed rgb(0 0 0 / 20%);
+  border-bottom: 1px dashed var(--bajaj-color-overlay-black-20);
 }
 
 header .nav-search-suggestions a {
@@ -446,8 +446,8 @@ header .nav-search-suggestions a {
 
 header .nav-search-suggestions mark {
   border-radius: 3px;
-  background-color: #e6f2ff;
-  color: #004080;
+  background-color: var(--bajaj-color-blue-e6f2ff);
+  color: var(--bajaj-color-blue-004080);
 }
 
 /* ===== Menu panel: full screen below the bar on mobile, side drawer on desktop ===== */
@@ -486,14 +486,14 @@ header .nav-drawer-menus:empty {
 
 header .nav-drawer-group {
   padding: 32px 24px 24px;
-  border-bottom: 1px dashed rgb(0 0 0 / 20%);
+  border-bottom: 1px dashed var(--bajaj-color-overlay-black-20);
 }
 
 header .nav-drawer-label {
   margin: 0 0 20px;
   font-size: var(--bajaj-font-size-mobile-body-2);
   line-height: 19px;
-  color: #8f8f8f;
+  color: var(--bajaj-color-neutral-8f8f8f);
   text-transform: uppercase;
 }
 
@@ -636,7 +636,7 @@ body.nav-drawer-open {
   header .nav-column {
     box-sizing: border-box;
     flex: 0 0 calc(100% / 3);
-    border-right: 1px dashed rgb(0 0 0 / 40%);
+    border-right: 1px dashed var(--bajaj-color-overlay-black-40);
   }
 
   header .nav-column:last-child {
@@ -650,7 +650,7 @@ body.nav-drawer-open {
 
   /* icon-only groups (e.g. Renew, Claim) are separated by dashed rows */
   header .nav-group:not(:has(.nav-group-list), :last-child) {
-    border-bottom: 1px dashed rgb(0 0 0 / 40%);
+    border-bottom: 1px dashed var(--bajaj-color-overlay-black-40);
   }
 
   header .nav-group-title {
@@ -678,7 +678,7 @@ body.nav-drawer-open {
   }
 
   header .nav-tool-button:hover {
-    background-color: rgb(69 69 69 / 10%);
+    background-color: var(--bajaj-color-overlay-text-10);
   }
 
   header .nav-tool-button img {
@@ -729,7 +729,7 @@ body.nav-drawer-open {
 
   header .nav-drawer-backdrop.is-open {
     visibility: visible;
-    background-color: rgb(0 0 0 / 30%);
+    background-color: var(--bajaj-color-overlay-black-30);
   }
 
   header .nav-drawer {

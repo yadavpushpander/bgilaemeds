@@ -96,8 +96,8 @@ main .accordion-features :is(.accordion-features-cta a, a.accordion-features-cta
 /* intro title vs. following lines target different paragraphs; editor twins reach through .prosemirror-editor */
 /* stylelint-disable no-descending-specificity */
 .accordion-features .accordion-features-item-title,
-.accordion-features .accordion-features-intro > div > p:first-child,
-.accordion-features .accordion-features-intro > div > .prosemirror-editor:first-child p {
+.accordion-features .accordion-features-intro>div>p:first-child,
+.accordion-features .accordion-features-intro>div>.prosemirror-editor:first-child p {
   color: var(--text-color);
   font-size: var(--bajaj-font-size-mobile-heading-3);
   font-weight: var(--bajaj-font-weight-regular);
@@ -108,8 +108,8 @@ main .accordion-features :is(.accordion-features-cta a, a.accordion-features-cta
   font-size: var(--body-font-size-s);
 }
 
-.accordion-features .accordion-features-intro > div > p:nth-child(2),
-.accordion-features .accordion-features-intro > div > .prosemirror-editor:nth-child(2) p {
+.accordion-features .accordion-features-intro>div>p:nth-child(2),
+.accordion-features .accordion-features-intro>div>.prosemirror-editor:nth-child(2) p {
   margin-top: 10px;
 }
 
@@ -160,7 +160,7 @@ main .accordion-features :is(.accordion-features-cta a, a.accordion-features-cta
   display: none;
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   .accordion-features {
     padding: 31px 45px;
   }
@@ -175,9 +175,9 @@ main .accordion-features :is(.accordion-features-cta a, a.accordion-features-cta
   }
 
   .accordion-features .accordion-features-item-title,
-  .accordion-features .accordion-features-intro > div > p:first-child,
-  .accordion-features .accordion-features-intro > div > .prosemirror-editor:first-child p {
-    font-size: 28px;
+  .accordion-features .accordion-features-intro>div>p:first-child,
+  .accordion-features .accordion-features-intro>div>.prosemirror-editor:first-child p {
+    font-size: var(--bajaj-font-size-heading-28);
   }
 
   .accordion-features .accordion-features-item-subtitle,

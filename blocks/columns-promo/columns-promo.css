@@ -6,14 +6,14 @@
   color: var(--bajaj-color-white);
 }
 
-.columns-promo > div {
+.columns-promo>div {
   display: flex;
   flex-flow: row wrap;
   align-items: center;
   justify-content: space-between;
 }
 
-.columns-promo > div > div {
+.columns-promo>div>div {
   width: 100%;
 }
 
@@ -87,7 +87,7 @@ main .columns-promo .columns-promo-store a:any-link {
   display: flex;
   align-items: center;
   padding: 14px 5px;
-  border: 2px solid rgb(166 166 166);
+  border: 2px solid var(--bajaj-color-neutral-a6a6a6);
   border-radius: 12px;
   background-color: var(--bajaj-color-black);
   color: var(--bajaj-color-white);
@@ -126,7 +126,7 @@ main .columns-promo .columns-promo-store a:any-link {
 }
 
 .columns-promo .columns-promo-store-sub {
-  font-size: 7px;
+  font-size: var(--bajaj-font-size-body-7);
   font-weight: var(--bajaj-font-weight-regular);
   line-height: 7px;
 }
@@ -163,7 +163,7 @@ main .columns-promo .columns-promo-cta a:any-link:focus-visible {
   color: var(--bajaj-color-white);
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   .columns-promo {
     padding: 20px 40px;
     border-radius: 20px;
@@ -182,7 +182,7 @@ main .columns-promo .columns-promo-cta a:any-link:focus-visible {
 
   .columns-promo .columns-promo-text-col h2 {
     margin: 0 0 20px;
-    font-size: 32px;
+    font-size: var(--bajaj-font-size-heading-32);
     line-height: 33.6px;
   }
 

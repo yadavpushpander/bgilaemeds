@@ -79,7 +79,7 @@
   justify-content: center;
   margin: 0;
   padding: 12px;
-  border: 1px solid rgb(0 93 172 / 10%);
+  border: 1px solid var(--bajaj-color-overlay-005dac1a);
   border-radius: var(--radius-m);
   background: var(--gradient-light-blue), var(--bajaj-color-white);
   box-shadow: 5px 10px 10px 0 rgb(0 0 0 / 10%);
@@ -152,7 +152,7 @@
   flex: 1;
   height: 5px;
   border-radius: 90px;
-  background-color: rgb(0 0 0 / 15%);
+  background-color: var(--bajaj-color-overlay-black-15);
   overflow: hidden;
 }
 
@@ -160,7 +160,7 @@
   display: block;
   height: 100%;
   border-radius: 90px;
-  background-color: rgb(0 0 0 / 75%);
+  background-color: var(--bajaj-color-overlay-black-75);
   transition: width 0.2s;
 }
 

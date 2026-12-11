@@ -27,7 +27,7 @@ main .section.search-results-container {
   border-radius: 50px;
   padding: 10px 10px 10px 25px;
   background: transparent;
-  color: #333;
+  color: var(--bajaj-color-neutral-333);
   font-size: var(--bajaj-font-size-desktop-body-2);
   line-height: 22px;
 }
@@ -55,7 +55,7 @@ main .section.search-results-container {
   left: 3px;
   width: 11px;
   height: 11px;
-  border: 2px solid #555;
+  border: 2px solid var(--bajaj-color-neutral-555);
   border-radius: 50%;
 }
 
@@ -66,7 +66,7 @@ main .section.search-results-container {
   left: 15px;
   width: 7px;
   height: 2px;
-  background: #555;
+  background: var(--bajaj-color-neutral-555);
   transform: rotate(45deg);
 }
 
@@ -76,7 +76,7 @@ main .section.search-results-container {
 
 .search-results .search-results-summary {
   margin: 0;
-  color: #6c757d;
+  color: var(--bajaj-color-neutral-6c757d);
   font-size: var(--bajaj-font-size-desktop-body-4);
   line-height: normal;
 }
@@ -101,14 +101,14 @@ main .section.search-results-container {
   border-bottom: 2px solid transparent;
   padding: 8px 0;
   background: none;
-  color: #007bff;
+  color: var(--bajaj-color-blue-007bff);
   font-size: var(--bajaj-font-size-desktop-body-3);
   font-weight: var(--bajaj-font-weight-regular);
   cursor: pointer;
 }
 
 .search-results .search-results-tab[aria-pressed='true'] {
-  border-bottom-color: #007bff;
+  border-bottom-color: var(--bajaj-color-blue-007bff);
   font-weight: var(--bajaj-font-weight-medium);
 }
 
@@ -121,13 +121,13 @@ main .section.search-results-container {
 .search-results .search-results-list li {
   margin: 0 0 10px;
   padding: 0 0 25px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--bajaj-color-neutral-f0f0f0);
 }
 
 .search-results a.search-results-title:any-link {
   display: inline-block;
   margin: 0 0 8px;
-  color: #007bff;
+  color: var(--bajaj-color-blue-007bff);
   font-size: var(--bajaj-font-size-desktop-body-2);
   font-weight: var(--bajaj-font-weight-medium);
   line-height: 1.3;
@@ -135,15 +135,15 @@ main .section.search-results-container {
 
 .search-results .search-results-snippet {
   margin: 0;
-  color: #6c757d;
+  color: var(--bajaj-color-neutral-6c757d);
   font-size: var(--bajaj-font-size-desktop-body-4);
   line-height: 1.6;
 }
 
 .search-results .search-results-snippet mark {
   border-radius: 3px;
-  background-color: #e6f2ff;
-  color: #004080;
+  background-color: var(--bajaj-color-blue-e6f2ff);
+  color: var(--bajaj-color-blue-004080);
 }
 
 .search-results .search-results-empty[hidden] {
@@ -160,22 +160,22 @@ main .section.search-results-container {
 .search-results .search-results-page {
   width: 40px;
   height: 40px;
-  border: 1px solid #dee2e6;
+  border: 1px solid var(--bajaj-color-neutral-dee2e6);
   border-radius: 50%;
   background: var(--bajaj-color-white);
-  color: #6c757d;
+  color: var(--bajaj-color-neutral-6c757d);
   font-size: var(--bajaj-font-size-desktop-body-4);
   font-weight: var(--bajaj-font-weight-medium);
   cursor: pointer;
 }
 
 .search-results .search-results-page[aria-current='page'] {
-  border-color: #007bff;
-  background: #007bff;
+  border-color: var(--bajaj-color-blue-007bff);
+  background: var(--bajaj-color-blue-007bff);
   color: var(--bajaj-color-white);
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   .search-results .search-results-list {
     padding-inline: 30px;
   }

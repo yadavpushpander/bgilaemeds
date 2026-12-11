@@ -3,7 +3,7 @@
   margin-top: 32px;
 }
 
-.cards-big-number > ul {
+.cards-big-number>ul {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -13,7 +13,7 @@
   gap: 25.6px;
 }
 
-.cards-big-number > ul > li {
+.cards-big-number>ul>li {
   display: flex;
   align-items: center;
   gap: 16px;
@@ -39,7 +39,7 @@
   align-items: center;
   gap: 16px;
   min-width: 0;
-  color: #282828;
+  color: var(--bajaj-color-neutral-282828);
   font-size: var(--body-font-size-s);
   line-height: 24px;
 }
@@ -58,7 +58,7 @@
   width: 225px;
   margin: 0;
   color: var(--brand-primary);
-  font-size: 50px;
+  font-size: var(--bajaj-font-size-display-50);
   font-weight: var(--bajaj-font-weight-bold);
   line-height: normal;
   text-align: center;
@@ -112,18 +112,19 @@
 }
 
 @media (width > 480px) {
+
   .cards-big-number .cards-big-number-number,
   .cards-big-number .cards-big-number-card-body p.cards-big-number-number {
     width: 100px;
   }
 }
 
-@media (width >= 900px) {
-  .cards-big-number > ul {
+@media (width >=900px) {
+  .cards-big-number>ul {
     gap: 41.6px;
   }
 
-  .cards-big-number > ul > li {
+  .cards-big-number>ul>li {
     width: 47%;
     padding: 32px;
   }

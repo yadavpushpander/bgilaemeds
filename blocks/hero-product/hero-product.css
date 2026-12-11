@@ -26,7 +26,7 @@
 .hero-product h1 {
   margin: 0 0 24px;
   color: var(--bajaj-color-white);
-  font-size: 30px;
+  font-size: var(--bajaj-font-size-heading-30);
   font-weight: var(--bajaj-font-weight-medium);
   line-height: 32px;
   text-align: center;
@@ -225,7 +225,7 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
 
 @media (width >=600px) {
   .hero-product h1 {
-    font-size: 38px;
+    font-size: var(--bajaj-font-size-heading-38);
     line-height: 40px;
     text-align: left;
   }
@@ -257,7 +257,7 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
   main .section.blue-gradient.split>.hero-product-background>p:first-child,
   main .section.blue-gradient.split>.hero-product-background>.prosemirror-editor:first-child p {
     margin: 0;
-    font-size: 40px;
+    font-size: var(--bajaj-font-size-desktop-heading-2);
     line-height: 1;
   }
 
@@ -288,7 +288,7 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
   }
 
   .hero-product h1 {
-    font-size: 40px;
+    font-size: var(--bajaj-font-size-desktop-heading-2);
     font-weight: var(--bajaj-font-weight-regular);
     line-height: 45px;
   }
@@ -372,15 +372,16 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
   /* source .simplifly-title <=1140px: 94px (speed follows text width) */
   main .section.blue-gradient.split>.hero-product-background>p:first-child,
   main .section.blue-gradient.split>.hero-product-background>.prosemirror-editor:first-child p {
-    font-size: 94px;
+    font-size: var(--bajaj-font-size-display-94);
   }
 }
 
 /* source .simplifly-title <=820px: 74px */
 @media (width > 760px) and (width < 900px) {
+
   main .section.blue-gradient.split>.hero-product-background>p:first-child,
   main .section.blue-gradient.split>.hero-product-background>.prosemirror-editor:first-child p {
-    font-size: 74px;
+    font-size: var(--bajaj-font-size-display-74);
   }
 }
 

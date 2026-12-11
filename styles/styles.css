@@ -69,6 +69,59 @@
   --bajaj-color-overlay-00000080: #00000080;
   --bajaj-color-overlay-00000047: #00000047;
   --bajaj-color-overlay-005dac1a: #005dac1a;
+  --bajaj-color-surface-grey: #f1f1f1;
+  --bajaj-color-neutral-f6f6f6: #f6f6f6;
+  --bajaj-color-neutral-f0f0f0: #f0f0f0;
+  --bajaj-color-neutral-eee: #eee;
+  --bajaj-color-neutral-e5e5e5: #e5e5e5;
+  --bajaj-color-neutral-e5e0df: #e5e0df;
+  --bajaj-color-neutral-dee2e6: #dee2e6;
+  --bajaj-color-neutral-ccc: #ccc;
+  --bajaj-color-neutral-a6a6a6: #a6a6a6;
+  --bajaj-color-neutral-a5a5a5: #a5a5a5;
+  --bajaj-color-neutral-8f8f8f: #8f8f8f;
+  --bajaj-color-neutral-6c757d: #6c757d;
+  --bajaj-color-neutral-686868: #686868;
+  --bajaj-color-neutral-555: #555;
+  --bajaj-color-neutral-333: #333;
+  --bajaj-color-neutral-2f2e2e: #2f2e2e;
+  --bajaj-color-neutral-282828: #282828;
+  --bajaj-color-neutral-222: #222;
+  --bajaj-color-ink-14171a: #14171a;
+  --bajaj-color-ink-muted: rgb(19 22 25 / 69%);
+  --bajaj-color-light-blue-bg: #82b5e0;
+  --bajaj-color-brand-blue-dark: #004a8a;
+  --bajaj-color-blue-004080: #004080;
+  --bajaj-color-blue-e6f2ff: #e6f2ff;
+  --bajaj-color-blue-e1e8ff: #e1e8ff;
+  --bajaj-color-blue-1749ee: #1749ee;
+  --bajaj-color-blue-007bff: #007bff;
+  --bajaj-color-blue-1a56db: #1a56db;
+  --bajaj-color-navy-003969: rgb(0 57 105);
+  --bajaj-color-navy-02335e-50: rgb(2 51 94 / 50%);
+  --bajaj-color-red-8c0c0c: #8c0c0c;
+  --bajaj-color-pink-ff68a7: rgb(255 104 167);
+  --bajaj-color-green-2fc809: #2fc809;
+  --bajaj-color-red-f52727: #f52727;
+  --bajaj-color-slate-0f172a: #0f172a;
+  --bajaj-color-slate-334155: #334155;
+  --bajaj-color-slate-475569: #475569;
+  --bajaj-color-overlay-black-80: rgb(0 0 0 / 80%);
+  --bajaj-color-overlay-black-75: rgb(0 0 0 / 75%);
+  --bajaj-color-overlay-black-40: rgb(0 0 0 / 40%);
+  --bajaj-color-overlay-black-30: rgb(0 0 0 / 30%);
+  --bajaj-color-overlay-black-20: rgb(0 0 0 / 20%);
+  --bajaj-color-overlay-black-15: rgb(0 0 0 / 15%);
+  --bajaj-color-overlay-black-4: rgb(0 0 0 / 4%);
+  --bajaj-color-overlay-slate-65: rgb(15 23 42 / 65%);
+  --bajaj-color-overlay-text-50: rgb(69 69 69 / 50%);
+  --bajaj-color-overlay-text-20: rgb(69 69 69 / 20%);
+  --bajaj-color-overlay-text-10: rgb(69 69 69 / 10%);
+  --bajaj-color-overlay-neutral-27: rgb(205 205 205 / 27%);
+  --bajaj-color-white-54: rgb(255 255 255 / 54%);
+  --bajaj-color-white-50: rgb(255 255 255 / 50%);
+  --bajaj-color-white-25: rgb(255 255 255 / 25.5%);
+  --bajaj-color-white-20: rgb(255 255 255 / 20%);
 
   /* Gradients */
   --bajaj-gradient-blue-fade: linear-gradient(180deg, rgb(0 93 172 / 0%) 0%, rgb(0 93 172 / 20%) 100%);
@@ -86,6 +139,7 @@
   --bajaj-font-weight-medium: 500;
   --bajaj-font-weight-semibold: 600;
   --bajaj-font-weight-bold: 700;
+  --bajaj-font-weight-extrabold: 800;
 
   /* Font sizes */
   --bajaj-font-size-desktop-heading-1: 60px;
@@ -123,6 +177,25 @@
   --bajaj-font-size-mobile-button-link-normal: 16px;
   --bajaj-font-size-mobile-button-link-medium: 14px;
   --bajaj-font-size-mobile-button-link-small: 12px;
+  --bajaj-font-size-display-120: 120px;
+  --bajaj-font-size-display-100: 100px;
+  --bajaj-font-size-display-94: 94px;
+  --bajaj-font-size-display-80: 80px;
+  --bajaj-font-size-display-74: 74px;
+  --bajaj-font-size-display-55: 55px;
+  --bajaj-font-size-display-50: 50px;
+  --bajaj-font-size-heading-38: 38px;
+  --bajaj-font-size-heading-32: 32px;
+  --bajaj-font-size-heading-30: 30px;
+  --bajaj-font-size-heading-28: 28px;
+  --bajaj-font-size-body-21: 21px;
+  --bajaj-font-size-body-17: 17px;
+  --bajaj-font-size-body-15: 15px;
+  --bajaj-font-size-body-14-5: 14.5px;
+  --bajaj-font-size-body-13-5: 13.5px;
+  --bajaj-font-size-body-13: 13px;
+  --bajaj-font-size-body-12-5: 12.5px;
+  --bajaj-font-size-body-7: 7px;
 
   /* Line heights */
   --bajaj-line-height-desktop-heading-1: 68px;
@@ -287,7 +360,7 @@ body.appear {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: var(--bajaj-color-surface-grey);
 }
 
 ::-webkit-scrollbar-thumb {
@@ -300,7 +373,7 @@ body.appear {
 
 @supports not selector(::-webkit-scrollbar) {
   html {
-    scrollbar-color: var(--brand-primary-hover) #f1f1f1;
+    scrollbar-color: var(--brand-primary-hover) var(--bajaj-color-surface-grey);
   }
 }
 
@@ -334,7 +407,7 @@ h6 {
   margin-bottom: 16px;
   color: var(--heading-color);
   font-family: var(--heading-font-family);
-  font-weight: 700;
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 1.3;
   scroll-margin: 40px;
 }
@@ -343,7 +416,7 @@ h6 {
 
 h1 {
   font-size: var(--heading-font-size-xxl);
-  font-weight: 400;
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 1.125;
 }
 
@@ -353,7 +426,7 @@ h2 {
 
 h3 {
   font-size: var(--heading-font-size-l);
-  font-weight: 400;
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 1.25;
 }
 
@@ -454,8 +527,8 @@ button.button {
   border-radius: var(--radius-m);
   padding: 15px 30px;
   font-family: var(--body-font-family);
-  font-size: 16px;
-  font-weight: 700;
+  font-size: var(--bajaj-font-size-desktop-body-3);
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
@@ -477,7 +550,7 @@ main a.button.primary,
 button.button.primary {
   border-color: var(--brand-primary);
   background-color: var(--brand-primary);
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
 
 main a.button.primary:hover,
@@ -486,7 +559,7 @@ button.button.primary:hover,
 button.button.primary:focus-visible {
   border-color: var(--brand-primary-hover);
   background-color: var(--brand-primary-hover);
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
 
 /* secondary: outlined (e.g. Download, View All) */
@@ -503,7 +576,7 @@ button.button.secondary:hover,
 button.button.secondary:focus-visible {
   border-color: var(--brand-primary-hover);
   background-color: var(--brand-primary-hover);
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
 
 /* accent: brand orange (e.g. Book An Appointment) */
@@ -511,7 +584,7 @@ main a.button.accent,
 button.button.accent {
   border-color: var(--brand-accent);
   background-color: var(--brand-accent);
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
 
 main a.button.accent:hover,
@@ -520,26 +593,26 @@ button.button.accent:hover,
 button.button.accent:focus-visible {
   border-color: transparent;
   background-color: var(--brand-accent-hover);
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
 
 /* standalone CTA links authored on their own line in default content */
 main .default-content-wrapper p>a.cta-link {
   display: inline-flex;
   align-items: center;
-  border: 1px solid #454545;
+  border: 1px solid var(--bajaj-color-text-primary);
   border-radius: var(--radius-s);
   padding: 6px 14px;
   color: var(--dark-color);
   font-size: var(--bajaj-font-size-mobile-button-link-small);
-  font-weight: 700;
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 1;
   letter-spacing: -0.54px;
 }
 
 main .default-content-wrapper p>a.cta-link:hover {
   border-color: var(--dark-color);
-  background-color: #fff;
+  background-color: var(--bajaj-color-white);
 }
 
 main .section.cards-icon-link-container .default-content-wrapper p>a.cta-link {
@@ -589,7 +662,7 @@ main>.section:first-of-type {
 main .section .default-content-wrapper h2 {
   margin-bottom: 20px;
   font-size: var(--heading-font-size-xl);
-  font-weight: 600;
+  font-weight: var(--bajaj-font-weight-semibold);
   text-transform: capitalize;
 }
 
@@ -605,7 +678,7 @@ main .section:is(.cards-image-container,
   .cards-product-container,
   .tabs-tools-container) .default-content-wrapper h2 {
   color: var(--bajaj-color-black);
-  font-weight: bold;
+  font-weight: var(--bajaj-font-weight-bold);
   text-transform: none;
 }
 
@@ -626,7 +699,7 @@ main .section.light-grey .default-content-wrapper h2 {
 }
 
 main .section .default-content-wrapper p {
-  font-size: 16px;
+  font-size: var(--bajaj-font-size-desktop-body-3);
   line-height: 1.6;
 }
 
@@ -636,7 +709,7 @@ main .section:is(.cards-numbered-container, .table-bordered-container) .default-
 }
 
 main .section.table-bordered-container .default-content-wrapper p {
-  color: #555;
+  color: var(--bajaj-color-neutral-555);
 }
 
 /* section metadata: colors */
@@ -655,15 +728,15 @@ main .section.light-cyan {
 }
 
 main .section.light-blue-gradient {
-  background: var(--gradient-light-blue), #fff;
+  background: var(--gradient-light-blue), var(--bajaj-color-white);
 }
 
 main .section.light-blue {
-  background-color: #82b5e0;
+  background-color: var(--bajaj-color-light-blue-bg);
 }
 
 main .section.grey {
-  background-color: #f1f1f1;
+  background-color: var(--bajaj-color-surface-grey);
 }
 
 /* wide band: wider content, large dark heading with a muted intro (list cards) */
@@ -682,17 +755,17 @@ main .section.no-max-width>div {
 
 main .section.wide .default-content-wrapper h2 {
   margin: 0 0 12px;
-  color: #131619;
-  font-size: 24px;
-  font-weight: 600;
+  color: var(--ink-color);
+  font-size: var(--bajaj-font-size-desktop-heading-4);
+  font-weight: var(--bajaj-font-weight-semibold);
   line-height: normal;
   text-transform: none;
 }
 
 main .section.wide .default-content-wrapper p {
   margin: 0;
-  color: rgb(19 22 25 / 69%);
-  font-size: 18px;
+  color: var(--bajaj-color-ink-muted);
+  font-size: var(--bajaj-font-size-desktop-body-2);
   line-height: normal;
 }
 
@@ -705,13 +778,13 @@ main .section.wide>div+.default-content-wrapper {
 }
 
 main .section.wide>div+.default-content-wrapper p {
-  color: #000;
-  font-size: 13px;
+  color: var(--bajaj-color-black);
+  font-size: var(--bajaj-font-size-body-13);
 }
 
 main .section.blue-gradient {
   background: var(--gradient-blue);
-  color: #fff;
+  color: var(--bajaj-color-white);
   padding: 48px 0;
   overflow: hidden;
 }
@@ -729,8 +802,8 @@ main .section.teal-gradient {
 
 main .section.dark {
   background-color: var(--dark-color);
-  box-shadow: inset 0 0 150px #000;
-  color: #fff;
+  box-shadow: inset 0 0 150px var(--bajaj-color-black);
+  color: var(--bajaj-color-white);
 }
 
 main .section.blue-gradient .default-content-wrapper h1,
@@ -740,17 +813,17 @@ main .section.dark h1,
 main .section.dark h2,
 main .section.dark h3,
 main .section.dark p:not(:where(.video-player-consent p)) {
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
 
 main .section.dark .default-content-wrapper h2 {
-  font-weight: 400;
+  font-weight: var(--bajaj-font-weight-regular);
 }
 
 main .section.dark .default-content-wrapper p>a.cta-link {
   border-color: transparent;
   background-color: var(--brand-accent);
-  color: #fff;
+  color: var(--bajaj-color-white);
   font-size: var(--bajaj-font-size-mobile-button-link-medium);
   padding: 8px 32px;
   border-radius: var(--radius-m);
@@ -763,11 +836,11 @@ main .section.teal-gradient .default-content-wrapper>p:first-child,
 main .section.blue-gradient .default-content-wrapper>.prosemirror-editor:first-child p,
 main .section.teal-gradient .default-content-wrapper>.prosemirror-editor:first-child p {
   margin: 0 0 16px;
-  background: linear-gradient(#fff 0%, rgb(255 255 255 / 0%) 100%);
+  background: linear-gradient(var(--bajaj-color-white) 0%, rgb(255 255 255 / 0%) 100%);
   background-clip: text;
   color: transparent;
-  font-size: 55px;
-  font-weight: 700;
+  font-size: var(--bajaj-font-size-display-55);
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 1.15;
   letter-spacing: -1px;
 }
@@ -802,7 +875,7 @@ main .section.blue-gradient.centered .default-content-wrapper picture img {
 }
 
 main .section.blue-gradient.centered .default-content-wrapper h2 {
-  color: #000;
+  color: var(--bajaj-color-black);
   text-transform: uppercase;
   letter-spacing: 1px;
 }
@@ -836,14 +909,14 @@ main .section.dark-blue-gradient .default-content-wrapper {
 main .section.dark-blue-gradient li {
   display: flex;
   align-items: center;
-  color: #fff;
-  font-size: 16px;
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-desktop-body-3);
 }
 
 main .section.dark-blue-gradient li+li::before {
   content: ">";
   margin: 0 8px;
-  font-weight: bold;
+  font-weight: var(--bajaj-font-weight-bold);
 }
 
 main .section.dark-blue-gradient li:last-child:not(:has(a)) {
@@ -853,8 +926,8 @@ main .section.dark-blue-gradient li:last-child:not(:has(a)) {
 main .section.dark-blue-gradient a:any-link {
   display: inline-block;
   padding: 10px 16px;
-  color: rgb(255 255 255 / 54%);
-  font-size: 16px;
+  color: var(--bajaj-color-white-54);
+  font-size: var(--bajaj-font-size-desktop-body-3);
 }
 
 
@@ -864,7 +937,7 @@ main .section.dark-blue-gradient a:any-link {
 
 main .section.dark-blue-gradient li:last-child a:any-link,
 main .section.dark-blue-gradient a:hover {
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
 
 /* popular searches: pill links */
@@ -878,7 +951,7 @@ main .section.light-grey .default-content-wrapper p:has(> a + a) {
 main .section.light-grey .default-content-wrapper p:has(> a + a)>a:any-link {
   border: 1px solid var(--border-color);
   border-radius: 50px;
-  background-color: #fff;
+  background-color: var(--bajaj-color-white);
   padding: 12px 10px;
   color: var(--ink-color);
   font-size: var(--bajaj-font-size-mobile-body-4);
@@ -894,7 +967,7 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
 
   main .section.wide .default-content-wrapper h2,
   main .section.light-grey .default-content-wrapper h2 {
-    font-size: 32px;
+    font-size: var(--bajaj-font-size-heading-32);
   }
 
   main .section.light-grey .default-content-wrapper h2 {
@@ -934,13 +1007,13 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
   main .section.teal-gradient .default-content-wrapper>p:first-child,
   main .section.blue-gradient .default-content-wrapper>.prosemirror-editor:first-child p,
   main .section.teal-gradient .default-content-wrapper>.prosemirror-editor:first-child p {
-    font-size: 120px;
+    font-size: var(--bajaj-font-size-display-120);
     line-height: 1;
   }
 
   main .section.teal-gradient .default-content-wrapper>p:first-child,
   main .section.teal-gradient .default-content-wrapper>.prosemirror-editor:first-child p {
-    font-size: 80px;
+    font-size: var(--bajaj-font-size-display-80);
     line-height: 92px;
   }
 
@@ -976,7 +1049,7 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
   }
 
   main .section.dark {
-    box-shadow: inset 0 0 188px 150px #000;
+    box-shadow: inset 0 0 188px 150px var(--bajaj-color-black);
   }
 
   /* main>.section>div {

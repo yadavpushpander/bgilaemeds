@@ -4,7 +4,7 @@
   color: var(--bajaj-color-black);
   padding: 0 0 30px;
   margin: 0 0 20px;
-  border-bottom: 2px solid rgb(217 217 217);
+  border-bottom: 2px solid var(--bajaj-color-border-gray);
 }
 
 .cards-text-grid>ul {
@@ -52,7 +52,7 @@
   font-family: var(--body-font-family);
   font-size: var(--bajaj-font-size-mobile-body-3);
   line-height: 21px;
-  color: rgb(19 22 25 / 69%);
+  color: var(--bajaj-color-ink-muted);
 }
 
 @media (width >=900px) {
