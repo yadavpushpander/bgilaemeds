@@ -970,9 +970,9 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
     font-size: var(--bajaj-font-size-heading-32);
   }
 
-  main .section.light-grey .default-content-wrapper h2 {
+  /* main .section.light-grey .default-content-wrapper h2 {
     margin: 0;
-  }
+  } */
 
   main .section.tabs-faq-container .default-content-wrapper h2 {
     font-size: var(--bajaj-font-size-desktop-heading-4);

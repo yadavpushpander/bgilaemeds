@@ -816,6 +816,10 @@
             "value": "no-header"
           },
           {
+            "name": "New Header Row Color",
+            "value": "new-header-color"
+          },
+          {
             "name": "Full Width Table",
             "value": "full-width-table"
           }
