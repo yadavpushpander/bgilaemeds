@@ -1,18 +1,12 @@
-/*
- * Wishlist for logged-in visitors (login state lives in session.js).
- *
- * Items are { name, url, image?, features? }. They are kept per user in the browser for now.
- * To use Bajaj's wishlist service instead (retrieveWishlist / addToWishlist /
- * deleteFromWishlist), replace the three `store` functions below; everything else, including
- * the "wishlistchange" event the header, plan cards and wishlist page listen to, stays the same.
- *
- * Logged-out visitors who pick a plan are sent to sign in; the plan is remembered for the tab
- * and added as soon as they come back logged in (the live site does the same).
- */
-import { getUserId, goToSignIn } from './session.js';
+import { loadScript } from './aem.js';
+import { getSession, getUserId, goToSignIn } from './session.js';
 
-const storageKey = 'bgen-wishlist';
-const pendingKey = `${storageKey}:pending`;
+const pendingKey = 'bgen-wishlist:pending';
+const apiUrl = 'https://webapi.bajajgeneral.com/BagicWCMCommon/BagicWCMCoreService/Api';
+const basketRows = ['healthRow', 'motorRow', 'travelRow', 'petRow', 'homeRow', 'cyberRow'];
+const liveHost = 'www.bajajgeneralinsurance.com';
+let pendingRead;
+let clientLoad;
 
 export function productUrl(value) {
   if (typeof value !== 'string' || !value.trim()) return '';
@@ -37,57 +31,154 @@ function cleanItem(item) {
   return clean;
 }
 
-function readList(key, storage = localStorage) {
+function readPending() {
   try {
-    const items = JSON.parse(storage.getItem(key));
+    const items = JSON.parse(sessionStorage.getItem(pendingKey));
     return Array.isArray(items) ? items.map(cleanItem).filter(Boolean) : [];
   } catch {
     return [];
   }
 }
 
-/* ---------- store: swap these for the wishlist service ---------- */
-const store = {
-  async list(user) {
-    return readList(`${storageKey}:${user}`);
-  },
-  async add(user, item) {
-    const items = await store.list(user);
-    if (items.some(({ url }) => url === item.url)) return;
-    localStorage.setItem(`${storageKey}:${user}`, JSON.stringify([...items, item]));
-  },
-  async remove(user, item) {
-    const items = await store.list(user);
-    localStorage.setItem(`${storageKey}:${user}`, JSON.stringify(items.filter(({ url }) => url !== item.url)));
-  },
-};
+async function getEncryption(deleting) {
+  if (!window.EAEService && window.location.hostname === liveHost) {
+    // Reuse the live client's crypto and token setup on its own origin.
+    clientLoad ||= (window.CryptoJS
+      ? Promise.resolve()
+      : loadScript('https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js'))
+      .then(() => loadScript('/etc.clientlibs/revampbagic/clientlibs/clientlib-api.lc-d6443375d609dd712267b8692f40788a-lc.js'))
+      .catch((error) => {
+        clientLoad = null;
+        throw error;
+      });
+    await clientLoad;
+  }
+  const crypto = deleting ? window.CommonApiEncryptDecryptService : window.EAEService;
+  if (!crypto) throw new Error('Bajaj wishlist encryption service is unavailable.');
+  return crypto;
+}
+
+async function request(operation, correlationId, payload, deleting = false) {
+  const crypto = await getEncryption(deleting);
+
+  let token;
+  if (deleting) {
+    const response = await fetch('/bin/api/v2/getAccessToken.json', { credentials: 'same-origin' });
+    if (!response.ok) throw new Error('Could not retrieve the Bajaj access token.');
+    token = (await response.json()).accessToken;
+  } else {
+    token = sessionStorage.getItem('external_access_token')
+      || await window.getExternalAccessToken?.();
+  }
+  if (!token) throw new Error('Bajaj wishlist access token is unavailable.');
+
+  const response = await fetch(`${apiUrl}/${operation}`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Auth: `Bearer ${token}`,
+      BusinessCorelationId: correlationId,
+    },
+    body: JSON.stringify({ payload: crypto.encrypt(JSON.stringify(payload)) }),
+  });
+  if (!response.ok) throw new Error(`Wishlist request failed (${response.status}).`);
+  const { Response } = await response.json();
+  const result = JSON.parse(crypto.decrypt(Response));
+  if (result.error_CODE != null && String(result.error_CODE) !== '200') {
+    throw new Error('Bajaj rejected the wishlist request.');
+  }
+  return result;
+}
+
+function mobileNumber(session) {
+  if (!session?.mobileNumber) throw new Error('Bajaj wishlist requires a signed-in mobile number.');
+  return session.mobileNumber;
+}
+
+async function retrieve(session) {
+  const result = await request('retrieveWishlist', 'DSSfrehre4566', {
+    mobileNumber: mobileNumber(session),
+  });
+  return basketRows.flatMap((key) => (result.basket?.[key] ?? []).map((row) => {
+    const item = cleanItem({
+      name: row.productName,
+      url: row.productUrl,
+      image: row.icon,
+      features: row.usp,
+    });
+    return item && {
+      ...item,
+      wishlistBasketNo: row.wishlistBasketNo,
+      wishlistBasketRowNo: row.wishlistBasketRowNo,
+      row: key,
+    };
+  })).filter(Boolean);
+}
+
+function matchesPlan(saved, plan) {
+  return saved.url === plan.url || (saved.row === 'healthRow' && saved.name === plan.name);
+}
 
 function notify() {
   document.dispatchEvent(new Event('wishlistchange'));
 }
 
 export async function getWishlist() {
-  const user = getUserId();
-  return user ? store.list(user) : [];
+  const session = getSession();
+  if (!session) return [];
+  if (pendingRead?.userId === session.userId) return pendingRead.promise;
+  const promise = retrieve(session).finally(() => {
+    if (pendingRead?.promise === promise) pendingRead = null;
+  });
+  pendingRead = { userId: session.userId, promise };
+  return promise;
 }
 
-export async function isInWishlist(url) {
-  return (await getWishlist()).some((item) => item.url === url);
+export async function isInWishlist(plan) {
+  return (await getWishlist()).some((item) => matchesPlan(item, plan));
 }
 
 export async function addToWishlist(item) {
-  const user = getUserId();
+  const session = getSession();
   const clean = cleanItem(item);
-  if (!user || !clean) return false;
-  await store.add(user, clean);
+  if (!session || !clean) return false;
+  const result = await request('addToWishlist', 'aqDHEH4455', {
+    mobileNumber: mobileNumber(session),
+    customerName: session.name,
+    source: 'Websales',
+    lob: 'health',
+    healthRow: [{
+      productName: clean.name,
+      productUrl: clean.url,
+      businessType: '',
+      productCategory: '',
+      lob: 'health',
+      icon: clean.image,
+      usp: clean.features ?? [],
+    }],
+  });
+  if (String(result.error_CODE) !== '200' || result.error_MSG !== 'Success') {
+    throw new Error('Bajaj could not add the plan to the wishlist.');
+  }
+  pendingRead = null;
   notify();
   return true;
 }
 
 export async function removeFromWishlist(item) {
-  const user = getUserId();
-  if (!user) return false;
-  await store.remove(user, item);
+  const session = getSession();
+  if (!session) return false;
+  const saved = item.wishlistBasketNo != null ? item
+    : (await getWishlist()).find((plan) => matchesPlan(plan, item));
+  if (saved?.wishlistBasketNo == null || saved.wishlistBasketRowNo == null) {
+    throw new Error('The saved plan is missing its Bajaj basket identifiers.');
+  }
+  await request('deleteFromWishlist', 'CSDGHRGWY53756', {
+    mobileNumber: mobileNumber(session),
+    wishlistBasketNo: saved.wishlistBasketNo,
+    wishlistBasketRowNo: saved.wishlistBasketRowNo,
+  }, true);
+  pendingRead = null;
   notify();
   return true;
 }
@@ -105,7 +196,7 @@ function writePending(items) {
 export function addAfterSignIn(item) {
   const clean = cleanItem(item);
   if (clean) {
-    const pending = readList(pendingKey, sessionStorage).filter(({ url }) => url !== clean.url);
+    const pending = readPending().filter(({ url }) => url !== clean.url);
     writePending([...pending, clean]);
   }
   goToSignIn();
@@ -113,15 +204,15 @@ export function addAfterSignIn(item) {
 
 async function addPending() {
   if (!getUserId()) return;
-  const pending = readList(pendingKey, sessionStorage);
-  if (!pending.length) return;
-  writePending([]);
-  // one at a time: each add reads and rewrites the stored list
-  await pending.reduce((previous, item) => previous
-    .then(() => addToWishlist(item))
-    .catch(() => {
-      // An item that could not be saved can be added again from the plan cards.
-    }), Promise.resolve());
+  await readPending().reduce((previous, item) => previous.then(async () => {
+    try {
+      if (await isInWishlist(item) || await addToWishlist(item)) {
+        writePending(readPending().filter(({ url }) => url !== item.url));
+      }
+    } catch {
+      // Keep the plan pending if the live service is temporarily unavailable.
+    }
+  }), Promise.resolve());
 }
 
 addPending();

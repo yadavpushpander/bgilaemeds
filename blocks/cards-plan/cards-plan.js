@@ -23,7 +23,7 @@ function addWishlistButton(header, item) {
   status.setAttribute('role', 'status');
   status.className = 'cards-plan-wishlist-status';
   const update = async () => {
-    const active = isLoggedIn() && await isInWishlist(item.url).catch(() => false);
+    const active = isLoggedIn() && await isInWishlist(item).catch(() => false);
     button.setAttribute('aria-pressed', String(active));
   };
   button.addEventListener('click', async () => {
@@ -32,6 +32,7 @@ function addWishlistButton(header, item) {
       addAfterSignIn(item);
       return;
     }
+    button.disabled = true;
     try {
       if (button.getAttribute('aria-pressed') === 'true') {
         if (!await confirmRemoval()) return;
@@ -43,6 +44,8 @@ function addWishlistButton(header, item) {
       }
     } catch {
       status.textContent = 'Unable to update your wishlist. Please try again.';
+    } finally {
+      button.disabled = false;
     }
   });
   document.addEventListener('wishlistchange', update);
