@@ -46,7 +46,10 @@
   vertical-align: bottom;
   line-height: normal;
   background: linear-gradient(360deg, rgb(182 217 242 / 20%) 0%, rgb(182 217 242 / 0%) 100%);
-  background: var(--bajaj-color-neutral-e5e0df);
+}
+
+.table-bordered.new-header-color th {
+  background-color: var(--bajaj-color-red-f52727);
 }
 
 .table-bordered td {
