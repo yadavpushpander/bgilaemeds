@@ -224,14 +224,15 @@ function buildDialog() {
   dialog = document.createElement('dialog');
   dialog.className = 'wishlist-confirm';
   dialog.setAttribute('aria-labelledby', 'wishlist-confirm-title');
+  dialog.setAttribute('aria-describedby', 'wishlist-confirm-text');
   dialog.innerHTML = `
     <form method="dialog">
-      <button class="wishlist-confirm-close" value="cancel" aria-label="Close"></button>
-      <p class="wishlist-confirm-title" id="wishlist-confirm-title">You want to delete from Wishlist ?</p>
-      <p class="wishlist-confirm-text">This action will permanently delete the item from your Wishlist. You can add it back later.</p>
-      <div class="wishlist-confirm-actions">
-        <button class="button secondary" value="cancel">Cancel</button>
-        <button class="button primary" value="delete">Delete</button>
+      <img class="wishlist-confirm-banner" src="/images/wishlist/remove-banner.webp" width="390" height="236" alt="">
+      <button class="wishlist-confirm-close" value="cancel" aria-label="Close" autofocus></button>
+      <div class="wishlist-confirm-content">
+        <h2 class="wishlist-confirm-title" id="wishlist-confirm-title">You want to delete from Wishlist ?</h2>
+        <p class="wishlist-confirm-text" id="wishlist-confirm-text">This action will permanently delete the item from your Wishlist. You can add it back later.</p>
+        <button class="button primary wishlist-confirm-remove" value="delete">Remove</button>
       </div>
     </form>`;
   document.body.append(dialog);

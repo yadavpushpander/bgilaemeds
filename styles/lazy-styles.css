@@ -36,12 +36,13 @@
 /* wishlist: remove confirmation (scripts/wishlist.js) */
 .wishlist-confirm {
   box-sizing: border-box;
-  width: min(440px, calc(100% - 32px));
+  width: min(423px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100% - 32px);
   border: 0;
-  border-radius: var(--radius-m);
-  padding: 32px 24px 24px;
+  padding: 0;
+  background: var(--bajaj-color-white);
   color: var(--text-color);
-  text-align: center;
 }
 
 .wishlist-confirm::backdrop {
@@ -52,14 +53,21 @@
   position: relative;
 }
 
+.wishlist-confirm-banner {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .wishlist-confirm-close {
   position: absolute;
-  top: -20px;
-  right: -8px;
-  width: 24px;
-  height: 24px;
+  top: 20px;
+  right: 13px;
+  width: 40px;
+  height: 40px;
   border: 0;
-  background: none;
+  border-radius: 50%;
+  background: var(--bajaj-color-black);
   cursor: pointer;
 }
 
@@ -67,11 +75,12 @@
 .wishlist-confirm-close::after {
   content: '';
   position: absolute;
-  top: 11px;
-  left: 4px;
-  width: 16px;
+  top: 19px;
+  left: 13px;
+  width: 14px;
   height: 2px;
-  background: var(--text-color);
+  border-radius: 1px;
+  background: var(--bajaj-color-white);
   transform: rotate(45deg);
 }
 
@@ -79,20 +88,36 @@
   transform: rotate(-45deg);
 }
 
+.wishlist-confirm-close:focus-visible {
+  outline: 2px solid var(--bajaj-color-white);
+  outline-offset: 2px;
+}
+
+.wishlist-confirm-content {
+  padding: 0 16px 10px;
+}
+
 .wishlist-confirm-title {
-  margin: 0 0 12px;
+  margin: 0 0 16px;
   color: var(--bajaj-color-black);
-  font-size: var(--bajaj-font-size-mobile-heading-3);
+  font-size: 28px;
   font-weight: var(--bajaj-font-weight-medium);
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .wishlist-confirm-text {
-  margin: 0 0 24px;
-  font-size: var(--bajaj-font-size-mobile-body-3);
+  margin: 0 0 14px;
+  color: #444;
+  font-size: 18px;
+  line-height: 1.4;
 }
 
-.wishlist-confirm-actions {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
+.wishlist-confirm .wishlist-confirm-remove {
+  width: 100%;
+  min-height: 53px;
+  border-radius: 10px;
+  font-size: 16px;
 }
