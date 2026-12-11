@@ -141,4 +141,9 @@
   .cards-list.single>.cards-list-cards {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  /* odd number of cards (3, 5, ...): the last one fills the row */
+  .cards-list>.cards-list-cards>li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
