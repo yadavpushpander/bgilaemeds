@@ -1,7 +1,7 @@
 /* stylelint-disable no-descending-specificity -- card and list-item rules target different elements */
 
 /* mobile: horizontally swipeable row of white cards */
-.cards-list > .cards-list-cards {
+.cards-list>.cards-list-cards {
   display: flex;
   gap: 16px;
   margin: 0;
@@ -12,11 +12,11 @@
   scrollbar-width: none;
 }
 
-.cards-list > .cards-list-cards::-webkit-scrollbar {
+.cards-list>.cards-list-cards::-webkit-scrollbar {
   display: none;
 }
 
-.cards-list .cards-list-cards > li {
+.cards-list .cards-list-cards>li {
   box-sizing: border-box;
   flex: 0 0 85%;
   margin: 0;
@@ -41,11 +41,11 @@
 
 .cards-list .cards-list-body p {
   margin: 0 0 16px;
-  font-size: 15px;
+  font-size: var(--bajaj-font-size-body-15);
   line-height: 24px;
 }
 
-.cards-list .cards-list-body > :last-child {
+.cards-list .cards-list-body> :last-child {
   margin-bottom: 0;
 }
 
@@ -56,24 +56,24 @@
   counter-reset: cards-list-step;
 }
 
-.cards-list .cards-list-body :is(ol, ul) > li {
+.cards-list .cards-list-body :is(ol, ul)>li {
   position: relative;
   margin: 0 0 16px;
-  font-size: 15px;
+  font-size: var(--bajaj-font-size-body-15);
   line-height: 24px;
 }
 
-.cards-list .cards-list-body :is(ol, ul) > li:last-child {
+.cards-list .cards-list-body :is(ol, ul)>li:last-child {
   margin-bottom: 0;
 }
 
-.cards-list .cards-list-body ol > li {
+.cards-list .cards-list-body ol>li {
   min-height: 26px;
   padding-left: 38px;
   counter-increment: cards-list-step;
 }
 
-.cards-list .cards-list-body ol > li::before {
+.cards-list .cards-list-body ol>li::before {
   content: counter(cards-list-step);
   position: absolute;
   top: 0;
@@ -84,17 +84,17 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background-color: var(--cards-list-accent, #82b5e0);
-  font-size: 13px;
+  background-color: var(--cards-list-accent, var(--bajaj-color-light-blue-bg));
+  font-size: var(--bajaj-font-size-body-13);
   font-weight: var(--bajaj-font-weight-bold);
   line-height: 20.8px;
 }
 
-.cards-list .cards-list-body ul > li {
+.cards-list .cards-list-body ul>li {
   padding-left: 22px;
 }
 
-.cards-list .cards-list-body ul > li::before {
+.cards-list .cards-list-body ul>li::before {
   content: '';
   position: absolute;
   top: 8px;
@@ -102,7 +102,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background-color: var(--cards-list-accent, #82b5e0);
+  background-color: var(--cards-list-accent, var(--bajaj-color-light-blue-bg));
 }
 
 .cards-list .cards-list-body :is(strong, b) {
@@ -119,17 +119,17 @@
 }
 
 /* a single card spans the full width */
-.cards-list.single > .cards-list-cards {
+.cards-list.single>.cards-list-cards {
   overflow: visible;
 }
 
-.cards-list.single .cards-list-cards > li {
+.cards-list.single .cards-list-cards>li {
   flex: 1 1 auto;
   margin: 0 20px;
 }
 
-@media (width >= 900px) {
-  .cards-list > .cards-list-cards {
+@media (width >=900px) {
+  .cards-list>.cards-list-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
@@ -138,7 +138,7 @@
     scroll-snap-type: none;
   }
 
-  .cards-list.single > .cards-list-cards {
+  .cards-list.single>.cards-list-cards {
     grid-template-columns: minmax(0, 1fr);
   }
 }

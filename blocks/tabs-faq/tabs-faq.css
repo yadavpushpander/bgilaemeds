@@ -57,7 +57,7 @@
 /* question / answer items */
 .tabs-faq .tabs-faq-item {
   padding: 15px 0;
-  border-top: 1px dashed rgb(0 0 0 / 40%);
+  border-top: 1px dashed var(--bajaj-color-overlay-black-40);
 }
 
 .tabs-faq .tabs-faq-question {

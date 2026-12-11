@@ -85,7 +85,7 @@ main .wishlist .wishlist-message a.button:any-link {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  border: 1px solid rgb(0 93 172 / 10%);
+  border: 1px solid var(--bajaj-color-overlay-005dac1a);
   border-radius: var(--radius-m);
   padding: 24px 18px;
   background: var(--gradient-light-blue), var(--bajaj-color-white);
@@ -176,7 +176,7 @@ main .wishlist a.wishlist-item-buy:any-link {
   display: none;
 }
 
-@media (width >= 768px) {
+@media (width >=768px) {
   .wishlist .wishlist-items {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -195,9 +195,9 @@ main .wishlist a.wishlist-item-buy:any-link {
   }
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   .wishlist .wishlist-message h2 {
-    font-size: 32px;
+    font-size: var(--bajaj-font-size-heading-32);
   }
 
   .wishlist .wishlist-message p,
@@ -214,7 +214,7 @@ main .wishlist a.wishlist-item-buy:any-link {
 
   .wishlist .wishlist-title {
     margin-bottom: 52px;
-    font-size: 32px;
+    font-size: var(--bajaj-font-size-heading-32);
   }
 
   .wishlist .wishlist-count {

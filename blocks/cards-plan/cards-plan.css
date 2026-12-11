@@ -33,7 +33,7 @@
   border: 0;
   border-radius: 50%;
   background: transparent;
-  color: #a5a5a5;
+  color: var(--bajaj-color-neutral-a5a5a5);
   cursor: pointer;
 }
 
@@ -47,7 +47,7 @@
 }
 
 .cards-plan .cards-plan-wishlist[aria-pressed='true'] svg {
-  color: #8c0c0c;
+  color: var(--bajaj-color-red-8c0c0c);
   fill: currentcolor;
 }
 
@@ -69,7 +69,7 @@
   flex: 0 0 calc((100% + 10px) / var(--plan-cards) - 10px);
   margin: 0;
   padding: 32px 18px 26px;
-  border: 1px solid rgb(0 93 172 / 10%);
+  border: 1px solid var(--bajaj-color-overlay-005dac1a);
   border-radius: var(--radius-m);
   background: var(--bajaj-gradient-blue-fade), var(--bajaj-color-white);
   box-shadow: 0 10px 30px 0 rgb(0 0 0 / 14%);
@@ -117,7 +117,7 @@
   right: 2px;
   padding: 5px 10px;
   border-radius: 0 10px;
-  background-color: rgb(255 104 167);
+  background-color: var(--bajaj-color-pink-ff68a7);
   color: var(--bajaj-color-white);
   font-size: var(--bajaj-font-size-mobile-body-3);
   font-weight: var(--bajaj-font-weight-medium);
@@ -163,7 +163,7 @@
 main .cards-plan .cards-plan-card-body a:any-link {
   display: inline-block;
   padding: 6px 14px;
-  border: 1px solid rgb(69 69 69 / 50%);
+  border: 1px solid var(--bajaj-color-overlay-text-50);
   border-radius: var(--radius-s);
   background: none;
   color: var(--text-color);
@@ -203,7 +203,7 @@ main .cards-plan .cards-plan-card-body a:any-link {
   box-sizing: border-box;
   width: 8px;
   height: 8px;
-  border: 1px solid rgb(255 255 255 / 50%);
+  border: 1px solid var(--bajaj-color-white-50);
   border-radius: 50%;
   background: transparent;
   content: '';
@@ -372,7 +372,7 @@ main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
   --plan-pad-top: 15px;
   --plan-pad-x: 50px;
   --plan-pad-bottom: 40px;
-  --plan-eyebrow-size: 120px;
+  --plan-eyebrow-size: var(--bajaj-font-size-display-120);
   --plan-img-w: 48%;
   --plan-img-pull: 300px;
   --plan-img-mb: -80px;
@@ -551,7 +551,7 @@ main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .cards-plan .sli
   main .section.blue-gradient.centered:has(> .cards-plan-wrapper) {
     --plan-pad-top: 25px;
     --plan-pad-bottom: 25px;
-    --plan-eyebrow-size: 55px;
+    --plan-eyebrow-size: var(--bajaj-font-size-display-55);
     --plan-img-w: 100%;
     --plan-img-pull: 240px;
     --plan-img-mb: -90px;

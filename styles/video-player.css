@@ -6,11 +6,11 @@
   padding: 0;
   overflow: visible;
   border: 0;
-  background: #000;
+  background: var(--bajaj-color-black);
 }
 
 .video-player-dialog::backdrop {
-  background: rgb(0 0 0 / 80%);
+  background: var(--bajaj-color-overlay-black-80);
 }
 
 .video-player-dialog :is(iframe, video) {
@@ -33,9 +33,9 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #000;
-  color: #fff;
-  font-size: 24px;
+  background: var(--bajaj-color-black);
+  color: var(--bajaj-color-white);
+  font-size: var(--bajaj-font-size-desktop-heading-4);
   line-height: 1;
   cursor: pointer;
 }
@@ -53,8 +53,8 @@ html:has(.video-player-dialog[open]) {
   max-height: calc(100dvh - 48px);
   overflow: auto;
   padding: 24px;
-  background: #fff;
-  color: #222;
+  background: var(--bajaj-color-white);
+  color: var(--bajaj-color-neutral-222);
   text-align: center;
 }
 
@@ -65,18 +65,18 @@ html:has(.video-player-dialog[open]) {
   place-items: center;
   margin-bottom: 12px;
   border-radius: 50%;
-  background: #e1e8ff;
-  color: #1749ee;
+  background: var(--bajaj-color-blue-e1e8ff);
+  color: var(--bajaj-color-blue-1749ee);
 }
 
-.video-player-dialog .video-player-consent > p {
+.video-player-dialog .video-player-consent>p {
   max-width: 500px;
   margin: 0 0 12px;
   color: inherit;
-  font-size: 14px;
+  font-size: var(--bajaj-font-size-desktop-body-4);
 }
 
-.video-player-dialog .video-player-consent > p:empty {
+.video-player-dialog .video-player-consent>p:empty {
   margin: 0;
 }
 
@@ -92,16 +92,16 @@ html:has(.video-player-dialog[open]) {
   padding: 8px 18px;
   border: 1px solid currentcolor;
   border-radius: 8px;
-  background: #fff;
-  color: #222;
+  background: var(--bajaj-color-white);
+  color: var(--bajaj-color-neutral-222);
   font: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--bajaj-font-size-desktop-body-4);
+  font-weight: var(--bajaj-font-weight-semibold);
   cursor: pointer;
 }
 
 .video-player-consent .video-player-consent-actions button:first-child {
   border-color: var(--brand-primary);
   background: var(--brand-primary);
-  color: #fff;
+  color: var(--bajaj-color-white);
 }
