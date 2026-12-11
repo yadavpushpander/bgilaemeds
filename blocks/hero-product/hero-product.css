@@ -273,7 +273,7 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
   .hero-product-wrapper:has(+ .accordion-features-wrapper) .hero-product-image {
     /* max-width: 400px; */
     align-self: center;
-    padding: 16px 35px 0;
+    padding: 50px 20px 0;
   }
 
   main .section.blue-gradient.split>.hero-product-wrapper+.accordion-features-wrapper {
