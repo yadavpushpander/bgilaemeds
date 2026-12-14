@@ -3,8 +3,8 @@
  *  1. Adobe Client Data Layer "pageLoad" event (same shape as the live site)
  *  2. GoTrust consent shim + cookie banner (privacyhub.bajajgeneral.com)
  *  3. Adobe Launch (Adobe Analytics, Web SDK, Audience Manager, and the Google /
- *     Facebook tags that Launch manages, which honour GoTrust consent mode);
- *     (UAT build, see site-config.js)
+ *     Facebook tags that Launch manages, which honour GoTrust consent mode),
+ *     using the UAT build (see site-config.js)
  *  4. New Relic browser monitoring (production only)
  *
  * Load order matches the live site: the data layer and the consent shim come first,
