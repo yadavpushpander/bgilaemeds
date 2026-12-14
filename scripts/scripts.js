@@ -14,6 +14,7 @@ import {
 import './session.js';
 // marks a visitor's first visit (sticky quote bar and scroll popup show only then)
 import './first-visit.js';
+import { addPageSchema } from './schema.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -136,6 +137,7 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  addPageSchema();
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);

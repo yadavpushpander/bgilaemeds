@@ -20,6 +20,13 @@
         "name": "keywords",
         "multi": true,
         "label": "Keywords"
+      },
+      {
+        "component": "text-area",
+        "valueType": "string",
+        "name": "json-ld",
+        "label": "Page Schema (JSON-LD)",
+        "description": "Page-level schema.org JSON: one object, an array of objects, or a @graph. Block schemas (FAQ, HowTo) are added by the blocks themselves."
       }
     ]
   },
