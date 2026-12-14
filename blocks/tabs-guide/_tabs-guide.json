@@ -91,6 +91,13 @@
           "name": "consent-settings-label",
           "label": "Cookie settings button label",
           "valueType": "string"
+        },
+        {
+          "component": "text-area",
+          "valueType": "string",
+          "name": "howto-names",
+          "label": "HowTo schema names",
+          "description": "Optional. One full name per line, in tab order, e.g. How to Buy Bajaj Health Insurance Online. Empty lines use the tab label."
         }
       ]
     },

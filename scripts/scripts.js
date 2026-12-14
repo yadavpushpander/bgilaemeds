@@ -16,7 +16,8 @@ import './session.js';
 import './first-visit.js';
 // environment values: VAPT globals and the Launch build (prod or dev / UAT)
 import './site-config.js';
-import { addPageSchema } from './schema.js';
+import { addPageSchema, addPlanListSchema } from './schema.js';
+import applySeoMeta from './seo-meta.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -140,6 +141,7 @@ async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
   addPageSchema();
+  applySeoMeta();
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
@@ -166,6 +168,7 @@ async function loadLazy(doc) {
 
   const main = doc.querySelector('main');
   await loadSections(main);
+  addPlanListSchema();
 
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;

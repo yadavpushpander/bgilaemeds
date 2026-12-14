@@ -373,13 +373,47 @@ main>.section:has(.cards-product.product-card-carousel) {
   }
 }
 
+/* desktop: as on the live site, the track runs to the block edges behind 60px fades,
+   cards are 30% of the track (plus margins), so the 4th card peeks out on the right */
 @media (width >=900px) {
   .cards-product.product-card-carousel {
-    padding-inline: 52px;
+    max-width: 1200px;
+    margin-inline: auto;
+    overflow: hidden;
+    padding-inline: 0;
+  }
+
+  .cards-product.product-card-carousel::before,
+  .cards-product.product-card-carousel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    z-index: 5;
+    width: 60px;
+    background: var(--gradient-light-blue), var(--bajaj-color-white);
+    pointer-events: none;
+  }
+
+  .cards-product.product-card-carousel::before {
+    left: 0;
+  }
+
+  .cards-product.product-card-carousel::after {
+    right: 0;
+  }
+
+  .cards-product.product-card-carousel .slider-track {
+    padding-inline: 60px;
+    scroll-padding-inline: 60px;
   }
 
   .cards-product.product-card-carousel .slider-track>li {
-    flex-basis: calc((100% - 40px) / 3);
+    flex-basis: calc((100% + 20px) * 0.3);
+  }
+
+  .cards-product.product-card-carousel .slider-controls {
+    z-index: 6;
   }
 }
 
@@ -396,5 +430,12 @@ main>.section:has(.cards-product.product-card-carousel) {
 
   .cards-product.product-card-carousel .slider-controls button {
     pointer-events: auto;
+  }
+}
+
+/* desktop arrows sit 1px / 10px inside the slider edges, as on the live site */
+@media (width >=900px) {
+  .cards-product.product-card-carousel .slider-controls {
+    inset-inline: 1px 10px;
   }
 }
