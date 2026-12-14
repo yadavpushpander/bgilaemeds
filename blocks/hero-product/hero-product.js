@@ -71,7 +71,19 @@ function buildQuoteForm(termsLink, settings) {
     }
   }
 
+  // block disallowed characters as they are typed or pasted (QA: no special characters)
+  const disallowed = { name: '[^\\p{L}\\p{M} ]', mobile: '\\D', pincode: '\\D' };
   form.addEventListener('input', ({ target }) => {
+    if (disallowed[target.name]) {
+      const strip = new RegExp(disallowed[target.name], 'gu');
+      const { value, selectionStart } = target;
+      const clean = value.replace(strip, '');
+      if (clean !== value) {
+        const pos = value.slice(0, selectionStart).replace(strip, '').length;
+        target.value = clean;
+        target.setSelectionRange(pos, pos);
+      }
+    }
     target.setCustomValidity('');
     status.textContent = '';
   });
