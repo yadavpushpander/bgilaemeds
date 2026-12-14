@@ -109,7 +109,7 @@
 
 .table-bordered td>a:only-child:hover,
 .table-bordered td p>a:only-child:hover {
-  background-color: #34A6F4;
+  background-color: var(--bajaj-color-sky-blue);
 }
 
 @media (width >=600px) {

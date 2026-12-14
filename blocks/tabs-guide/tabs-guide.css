@@ -263,7 +263,7 @@ main .tabs-guide a.button:hover {
 }
 
 main>.section:has(.tabs-guide.coverage-grid) {
-  background-color: #F6F9FD;
+  background-color: var(--light-color);
 }
 
 .tabs-guide.coverage-grid {
@@ -312,7 +312,7 @@ main>.section:has(.tabs-guide.coverage-grid) {
 
 .tabs-guide.coverage-grid .tabs-guide-panel p:not(.tabs-guide-media) {
   margin: 12px 0 0;
-  color: #131619B0;
+  color: var(--bajaj-color-ink-muted);
   line-height: 1.5;
 }
 
