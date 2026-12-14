@@ -1,6 +1,24 @@
 let sliderCount = 0;
 
 /**
+ * Copies an item for the seamless loop: hidden from assistive tech, not focusable,
+ * and without ids or Universal Editor instrumentation (so it is never edited twice).
+ */
+function cloneItem(item) {
+  const clone = item.cloneNode(true);
+  clone.classList.add('slider-clone');
+  clone.setAttribute('aria-hidden', 'true');
+  [clone, ...clone.querySelectorAll('*')].forEach((el) => {
+    el.removeAttribute('id');
+    [...el.attributes].forEach(({ name }) => {
+      if (name.startsWith('data-aue') || name.startsWith('data-richtext')) el.removeAttribute(name);
+    });
+    if (el.matches('a, button, input, select, textarea, [tabindex]')) el.setAttribute('tabindex', '-1');
+  });
+  return clone;
+}
+
+/**
  * Shared horizontal slider behaviour for blocks that render a scroll-snap track.
  * Adds previous/next buttons and a progress bar after the track, and keeps them
  * in sync with the scroll position. Controls are hidden (via data-overflow) when
@@ -10,9 +28,16 @@ let sliderCount = 0;
  * @param {Object} [opts]
  * @param {string} [opts.label] accessible label for the slider region
  * @param {boolean} [opts.dots] use page buttons instead of arrows and a progress bar
+ * @param {boolean} [opts.loop] seamless infinite loop (source sliders with infinite: true):
+ *   copies of the items sit before and after the real ones, and the track is silently
+ *   moved back onto the real items after each scroll, so there is never an end
+ * @param {number|function(): number} [opts.swipeStep] items moved by one trackpad swipe:
+ *   each horizontal swipe glides a whole step (source .mousescrollSlide wheel handler)
  * @returns {Element} the controls element
  */
-export default function initSlider(block, track, { label = 'Slider', dots = false } = {}) {
+export default function initSlider(block, track, {
+  label = 'Slider', dots = false, loop = false, swipeStep = 0,
+} = {}) {
   track.classList.add('slider-track');
   track.setAttribute('tabindex', '0');
   track.setAttribute('aria-label', label);
@@ -38,18 +63,56 @@ export default function initSlider(block, track, { label = 'Slider', dots = fals
   pagination.className = 'slider-pagination';
   if (dots) controls.replaceChildren(pagination);
 
+  const items = [...track.children];
+  const count = items.length;
+
+  // seamless loop: one full set of copies on each side of the real items
+  const before = loop ? items.map(cloneItem) : [];
+  const after = loop ? items.map(cloneItem) : [];
+  track.prepend(...before);
+  track.append(...after);
+  let looping = false; // copies shown (only while the real items overflow)
+  let shift = 0; // scroll position of the first real item
+  let setWidth = 0; // width of one full set of items, gaps included
+  const showClones = (show) => {
+    [...before, ...after].forEach((clone) => { clone.style.display = show ? '' : 'none'; });
+  };
+
   let width;
   let size;
-  let max;
+  let max; // scroll range of the real items
   let stride;
+  let scrollWidth;
   let activeDot;
 
-  // progress is page based: one segment per "page" of fully visible items,
-  // filled up to the current page (e.g. 1/3 at the start of a 3-page slider)
+  // position within the real items, whichever copy is on screen
+  const position = (left = track.scrollLeft) => {
+    if (!looping || setWidth <= 0) return left;
+    return (((left - shift) % setWidth) + setWidth) % setWidth;
+  };
+
+  // move without animation or snapping (used to hop between copies)
+  const jump = (left) => {
+    track.style.scrollSnapType = 'none';
+    track.style.scrollBehavior = 'auto';
+    track.scrollLeft = left;
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (track.classList.contains('is-dragging')) return;
+      track.style.scrollSnapType = '';
+      track.style.scrollBehavior = '';
+    }));
+  };
+
+  let measure;
+  // progress is page based: one segment per "page" of fully visible items, and only
+  // the current page's segment is filled (source slick dots: one bar per page)
   const update = () => {
+    if (track.clientWidth !== width || Math.abs(track.scrollWidth - scrollWidth) > 1) {
+      measure();
+      return;
+    }
     const overflow = max > 1;
-    const { scrollLeft } = track;
-    const count = track.children.length;
+    const scrollLeft = position();
     if (dots) {
       const pages = overflow && stride > 0 ? Math.ceil(max / stride) + 1 : 1;
       if (pagination.children.length !== pages) {
@@ -60,7 +123,7 @@ export default function initSlider(block, track, { label = 'Slider', dots = fals
           button.setAttribute('aria-controls', track.id);
           button.addEventListener('click', () => {
             track.scrollTo({
-              left: index ? Math.min(max, index * stride) : 0,
+              left: shift + (index ? Math.min(max, index * stride) : 0),
               behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
             });
           });
@@ -88,34 +151,160 @@ export default function initSlider(block, track, { label = 'Slider', dots = fals
     const perPage = size > 0 ? Math.max(1, Math.floor((width + 1) / size)) : count;
     const pages = overflow ? Math.max(1, Math.ceil(count / Math.max(perPage, 1))) : 1;
     let page = pages - 1;
-    if (overflow && scrollLeft < max - 1) {
+    if (looping) {
+      const first = size > 0 ? Math.round(scrollLeft / size) % count : 0;
+      page = Math.min(pages - 1, Math.floor(first / perPage));
+    } else if (overflow && scrollLeft < max - 1) {
       const first = size > 0 ? Math.round(scrollLeft / size) : 0;
       page = Math.min(pages - 1, Math.floor(first / perPage));
     }
     if (controls.dataset.page !== String(page + 1) || controls.dataset.pages !== String(pages)) {
-      bar.style.width = `${((page + 1) / pages) * 100}%`;
+      bar.style.width = `${100 / pages}%`;
+      bar.style.marginLeft = `${(page * 100) / pages}%`;
       controls.dataset.pages = pages;
       controls.dataset.page = page + 1;
     }
-    prev.disabled = !overflow || scrollLeft <= 1;
-    next.disabled = !overflow || scrollLeft >= max - 1;
+    prev.disabled = !overflow || (!looping && scrollLeft <= 1);
+    next.disabled = !overflow || (!looping && scrollLeft >= max - 1);
   };
 
-  const measure = () => {
+  measure = () => {
+    const keep = position();
     width = track.clientWidth;
-    max = track.scrollWidth - width;
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const item = track.firstElementChild;
-    size = item ? item.getBoundingClientRect().width + gap : width;
+    size = items[0] ? items[0].getBoundingClientRect().width + gap : width;
     stride = size > 0 ? size * Math.max(1, Math.floor((width + gap + 1) / size)) : 0;
+    if (loop) {
+      // the copies are only needed while the real items do not all fit
+      showClones(false);
+      max = track.scrollWidth - width;
+      looping = max > 1;
+      showClones(looping);
+      if (looping) {
+        shift = items[0].offsetLeft - track.firstElementChild.offsetLeft;
+        setWidth = after[0].offsetLeft - items[0].offsetLeft;
+        jump(shift + Math.min(keep, setWidth - 1));
+      } else {
+        shift = 0;
+        setWidth = 0;
+      }
+    } else {
+      max = track.scrollWidth - width;
+    }
+    scrollWidth = track.scrollWidth;
     block.dataset.overflow = max > 1;
     update();
   };
 
-  prev.addEventListener('click', () => track.scrollBy({ left: -size, behavior: 'smooth' }));
-  next.addEventListener('click', () => track.scrollBy({ left: size, behavior: 'smooth' }));
-  track.addEventListener('scroll', update, { passive: true });
-  if (window.ResizeObserver) new ResizeObserver(measure).observe(track);
+  // after a scroll settles on a copy, hop to the same spot on the real items
+  let settle = null;
+  const recentre = () => {
+    if (!looping || track.classList.contains('is-dragging')) return;
+    const left = track.scrollLeft;
+    if (left < shift - 1 || left > shift + setWidth - 1) jump(shift + position(left));
+  };
+  track.addEventListener('scroll', () => {
+    update();
+    if (!looping) return;
+    clearTimeout(settle);
+    settle = setTimeout(recentre, 150);
+  }, { passive: true });
+
+  // glide by a distance; in the loop, first hop to the matching copy when the
+  // glide would run past the copies (big steps such as four cards at once)
+  const glide = (delta) => {
+    if (!looping) {
+      track.scrollBy({ left: delta, behavior: 'smooth' });
+      return;
+    }
+    let left = track.scrollLeft;
+    if (left + delta > track.scrollWidth - width) left -= setWidth;
+    else if (left + delta < 0) left += setWidth;
+    if (left !== track.scrollLeft) jump(left);
+    track.scrollTo({ left: left + delta, behavior: 'smooth' });
+  };
+  const go = (direction) => glide(direction * size);
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+
+  // mouse drag (source sliders are draggable); touch and trackpads scroll natively
+  let drag = null;
+  const endDrag = () => {
+    if (!drag) return;
+    const { moved } = drag;
+    drag = null;
+    track.classList.remove('is-dragging');
+    if (!moved) return;
+    // glide to the nearest item, then give snapping back (and recentre the loop)
+    const base = looping ? shift : 0;
+    const limit = looping ? track.scrollWidth - width : max;
+    const steps = size > 0 ? Math.round((track.scrollLeft - base) / size) : 0;
+    const left = size > 0 ? base + steps * size : track.scrollLeft;
+    track.scrollTo({ left: Math.min(limit, Math.max(0, left)), behavior: 'smooth' });
+    setTimeout(() => {
+      track.style.scrollSnapType = '';
+      track.style.scrollBehavior = '';
+      recentre();
+    }, 600);
+    // the click that ends a drag does nothing
+    track.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    }, { capture: true, once: true });
+  };
+  track.addEventListener('pointerdown', (e) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0 || max <= 1) return;
+    drag = { x: e.clientX, left: track.scrollLeft, moved: false };
+  });
+  track.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 5) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      track.classList.add('is-dragging');
+      track.style.scrollSnapType = 'none';
+      track.style.scrollBehavior = 'auto';
+      track.setPointerCapture(e.pointerId);
+    }
+    track.scrollLeft = drag.left - dx;
+  });
+  track.addEventListener('pointerup', endDrag);
+  track.addEventListener('pointercancel', endDrag);
+  track.addEventListener('dragstart', (e) => e.preventDefault());
+
+  // trackpad: one horizontal swipe moves one step, however far the fingers travel
+  if (swipeStep) {
+    let swiping = false;
+    let idle = null;
+    track.addEventListener('wheel', (e) => {
+      if (max <= 1 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      e.preventDefault();
+      clearTimeout(idle);
+      idle = setTimeout(() => { swiping = false; }, 120); // a swipe ends when its events stop
+      if (swiping || Math.abs(e.deltaX) < 4) return;
+      swiping = true;
+      const step = typeof swipeStep === 'function' ? swipeStep() : swipeStep;
+      glide(Math.sign(e.deltaX) * step * size);
+    }, { passive: false });
+  }
+
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(() => measure());
+    observer.observe(track);
+    items.forEach((item) => observer.observe(item));
+  }
+  // layout can still settle after this runs (late styles, images, lazy sections):
+  // measure again when images load and when the slider comes into view
+  items.forEach((item) => item.querySelectorAll('img').forEach((img) => {
+    if (!img.complete) img.addEventListener('load', () => measure(), { once: true });
+  }));
+  if (window.IntersectionObserver) {
+    new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) measure();
+    }).observe(track);
+  }
+  window.addEventListener('load', () => measure(), { once: true });
   measure();
 
   return controls;

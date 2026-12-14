@@ -50,7 +50,8 @@ const isDesktop = window.matchMedia('(width >= 1200px)');
 function sheetElement(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   Object.entries(attrs).forEach(([k, v]) => {
-    if (v !== undefined && v !== null && v !== '') node.setAttribute(k, v);
+    // an empty alt is kept: it marks a decorative image (dropping it leaves the image unnamed)
+    if (v !== undefined && v !== null && (v !== '' || k === 'alt')) node.setAttribute(k, v);
   });
   children.forEach((c) => {
     if (c === null || c === undefined || c === '') return;

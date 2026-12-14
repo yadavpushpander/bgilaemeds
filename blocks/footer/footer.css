@@ -385,7 +385,9 @@ footer .footer-copyright {
 footer .footer-copyright p {
   font-size: var(--bajaj-font-size-mobile-body-3);
   line-height: 18px;
-  color: var(--bajaj-color-light-blue);
+
+  /* a touch lighter than the light-blue token so it passes WCAG AA (4.5:1) on the blue bar */
+  color: #c4e1f5;
 }
 
 /* ===== Desktop ===== */
