@@ -90,10 +90,13 @@ function readHowToNames(block) {
   const row = [...block.children].find((r) => r.children.length === 2
     && r.firstElementChild.textContent.trim() === 'howto-names');
   if (!row) return [];
-  const cell = row.lastElementChild;
-  const parts = cell.querySelector('li, p')
-    ? [...cell.querySelectorAll('li, p')].map((el) => el.innerText || el.textContent)
-    : (cell.innerText || cell.textContent).split(/\r?\n/);
+  // lines come as <p>/<li> elements, <br>-separated text or plain new lines
+  const cell = row.lastElementChild.cloneNode(true);
+  cell.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+  const blocks = [...cell.querySelectorAll('p, li')];
+  const parts = blocks.length
+    ? blocks.flatMap((el) => el.textContent.split(/\r?\n/))
+    : cell.textContent.split(/\r?\n/);
   row.remove();
   return parts.map((s) => s.replace(/\s+/g, ' ').trim());
 }
