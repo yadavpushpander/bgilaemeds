@@ -13,8 +13,7 @@
  * the keys and cookies above; an HttpOnly auth_token can only be cleared by Bajaj's servers.
  *
  * Preview only (localhost and *.aem.page): `?test-login=on` simulates a logged-in visitor,
- * `?test-login=off` logs out, and sign-in actions log in as the test user instead of leaving
- * for the live sign-in page. None of this runs on the live site.
+ * and `?test-login=off` logs out. Sign-in actions open the live sign-in page.
  */
 
 export const signInUrl = 'https://www.bajajgeneralinsurance.com/customer-signin.html';
@@ -129,12 +128,6 @@ applyTestLogin();
 /** Leaves for sign-in; the visitor lands on `returnUrl` (default: this page) afterwards. */
 export function goToSignIn(returnUrl = window.location.href) {
   writeSession(redirectKey, returnUrl);
-  if (isPreviewHost) {
-    const url = new URL(returnUrl, window.location.href);
-    url.searchParams.set(testParam, 'on');
-    window.location.assign(url);
-    return;
-  }
   window.location.assign(signInUrl);
 }
 
