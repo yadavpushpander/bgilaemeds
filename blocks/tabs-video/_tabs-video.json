@@ -108,6 +108,24 @@
           "name": "videoUrl",
           "label": "Video URL",
           "description": "A YouTube URL or a direct MP4 or WebM URL."
+        },
+        {
+          "component": "select",
+          "name": "language",
+          "label": "Language",
+          "valueType": "string",
+          "value": "en",
+          "description": "English items show under EN, Hindi items under अ. Author the Hindi videos, tab labels and captions separately.",
+          "options": [
+            {
+              "name": "English",
+              "value": "en"
+            },
+            {
+              "name": "Hindi",
+              "value": "hi"
+            }
+          ]
         }
       ]
     }
