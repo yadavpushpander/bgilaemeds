@@ -1,4 +1,5 @@
 import { moveInstrumentation } from '../../scripts/scripts.js';
+import { addBlockSchema, schemaText } from '../../scripts/schema.js';
 
 let blockCount = 0;
 
@@ -156,4 +157,16 @@ export default async function decorate(block) {
 
   block.replaceChildren(tablist, ...panels);
   if (panels.length) selectTab(tablist, panels, 0);
+
+  // FAQPage schema from every question in every tab (source: live FAQPage JSON-LD)
+  const questions = [...block.querySelectorAll('.tabs-faq-item')]
+    .map((item) => ({
+      '@type': 'Question',
+      name: schemaText(item.querySelector('.tabs-faq-question')),
+      acceptedAnswer: { '@type': 'Answer', text: schemaText(item.querySelector('.tabs-faq-answer')) },
+    }))
+    .filter((q) => q.name && q.acceptedAnswer.text);
+  if (questions.length) {
+    addBlockSchema(block, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: questions });
+  }
 }

@@ -1,5 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
+import { addBlockSchema, schemaText } from '../../scripts/schema.js';
 import { bindVideo, getPlayerSource, readVideoConsentCopy } from '../../scripts/video-player.js';
 
 let blockCount = 0;
@@ -72,6 +73,30 @@ function groupCoverageEntries(panel) {
       if (entry) entry.append(child);
     });
   });
+}
+
+/**
+ * HowTo schema, one per tab whose panel has numbered steps (source: live HowTo JSON-LD).
+ * @param {Element} tablist the tab buttons
+ * @param {Element[]} panels the tab panels
+ * @returns {object[]} HowTo items
+ */
+function buildHowTo(tablist, panels) {
+  return panels.map((panel, i) => {
+    const steps = [...(panel.querySelector('ol.tabs-guide-steps')?.children || [])]
+      .map((li) => schemaText(li))
+      .filter(Boolean)
+      .map((text, index) => ({
+        '@type': 'HowToStep', position: index + 1, name: text, text,
+      }));
+    if (!steps.length) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: schemaText(tablist.children[i]),
+      step: steps,
+    };
+  }).filter(Boolean);
 }
 
 function selectTab(tablist, panels, index, focus = false) {
@@ -176,6 +201,7 @@ export default async function decorate(block) {
   block.prepend(tablist);
   if (title) block.prepend(title);
   if (panels.length) selectTab(tablist, panels, 0);
+  if (!block.classList.contains('coverage-grid')) addBlockSchema(block, buildHowTo(tablist, panels));
 
   const section = block.closest('.section');
   if (section && window.IntersectionObserver) {
