@@ -88,27 +88,95 @@ function splitTiles(cell) {
   return { intro, items: tiles.map((t) => buildItem(t.media, t.text)) };
 }
 
+/** language groups, in toggle order; items without a language are English */
+const LANGUAGES = [
+  { code: 'en', label: 'EN', name: 'English' },
+  { code: 'hi', label: 'अ', name: 'हिंदी' },
+];
+
+const LANGUAGE_VALUE = /^(en|english|hi|hindi)$/i;
+
 /**
- * Video tabs. Each row is one video tile: tab label | poster image | caption | optional video URL.
+ * The language cell is the row's last cell (never the label cell) when it holds en / hi;
+ * empty cells before it may be left out of the markup, so its position varies.
+ * @returns {{ lang: string, langCell: Element|null }}
+ */
+function readLanguage(cells) {
+  const last = cells.length >= 2 ? cells[cells.length - 1] : null;
+  const value = last?.textContent.trim() || '';
+  if (!last || !LANGUAGE_VALUE.test(value)) return { lang: 'en', langCell: null };
+  return { lang: /^hi/i.test(value) ? 'hi' : 'en', langCell: last };
+}
+
+/**
+ * EN / अ switch, placed next to the section's View All link (as on the live site),
+ * or above the tabs when the section has no such link.
+ */
+function buildLanguageToggle(block, wrappers) {
+  const toggle = document.createElement('div');
+  toggle.className = 'tabs-video-lang-toggle';
+  toggle.setAttribute('role', 'group');
+  toggle.setAttribute('aria-label', 'Video language');
+  toggle.dataset.active = LANGUAGES[0].code;
+  LANGUAGES.filter(({ code }) => wrappers.has(code)).forEach(({ code, label, name }) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tabs-video-lang-option';
+    button.textContent = label;
+    button.lang = code;
+    button.setAttribute('aria-label', name);
+    button.setAttribute('aria-pressed', code === toggle.dataset.active);
+    button.addEventListener('click', () => {
+      toggle.dataset.active = code;
+      toggle.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === button));
+      wrappers.forEach((wrapper, lang) => { wrapper.hidden = lang !== code; });
+    });
+    toggle.append(button);
+  });
+
+  const header = block.closest('.section')?.querySelector('.default-content-wrapper');
+  const viewAll = header?.querySelector('a.cta-link, a.button')?.closest('p');
+  if (viewAll) {
+    const actions = document.createElement('div');
+    actions.className = 'tabs-video-actions';
+    viewAll.before(actions);
+    actions.append(toggle, viewAll);
+  } else {
+    block.prepend(toggle);
+  }
+}
+
+/**
+ * Video tabs. Each row is one video tile:
+ * tab label | poster image | caption | optional video URL | optional language (en / hi).
  * Rows sharing a tab label (or leaving it empty) form one panel, rendered as a slider.
  * A row with only tab label | rich text is split into tiles by pictures.
+ * Hindi items are authored separately; when there are any, an EN / अ toggle switches
+ * between the English and the Hindi set of tabs.
  * @param {Element} block the block element
  */
 export default async function decorate(block) {
   blockCount += 1;
-  const tablist = document.createElement('div');
-  tablist.className = 'tabs-video-list';
-  tablist.setAttribute('role', 'tablist');
-
-  const panels = [];
-  const byLabel = new Map();
   const consentCopy = readVideoConsentCopy(block);
-  let lastLabel = null;
+  const groups = new Map();
 
-  const panelFor = (labelText, labelCell) => {
+  const groupFor = (lang) => {
+    if (!groups.has(lang)) {
+      const tablist = document.createElement('div');
+      tablist.className = 'tabs-video-list';
+      tablist.setAttribute('role', 'tablist');
+      groups.set(lang, {
+        tablist, panels: [], byLabel: new Map(), lastLabel: null,
+      });
+    }
+    return groups.get(lang);
+  };
+
+  const panelFor = (group, lang, labelText, labelCell) => {
+    const { tablist, panels, byLabel } = group;
     if (byLabel.has(labelText)) return byLabel.get(labelText);
     const index = panels.length;
-    const id = `tabs-video-${blockCount}-panel-${index + 1}`;
+    const id = `tabs-video-${blockCount}-${lang}-panel-${index + 1}`;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'tabs-video-tab';
@@ -135,15 +203,18 @@ export default async function decorate(block) {
   };
 
   [...block.children].forEach((row) => {
-    const cells = [...row.children];
+    const allCells = [...row.children];
     const authoredItem = row.hasAttribute('data-aue-resource');
-    const labelText = cells[0]?.textContent.trim() || lastLabel || (authoredItem ? 'Video' : '');
+    const { lang, langCell } = readLanguage(allCells);
+    const cells = allCells.filter((cell) => cell !== langCell);
+    const group = groupFor(lang);
+    const labelText = cells[0]?.textContent.trim() || group.lastLabel || (authoredItem ? 'Video' : '');
     if (!labelText || (cells.length < 2 && !authoredItem)) {
       row.remove();
       return;
     }
-    lastLabel = labelText;
-    const panel = panelFor(labelText, cells[0]);
+    group.lastLabel = labelText;
+    const panel = panelFor(group, lang, labelText, cells[0]);
     const items = panel.querySelector('.tabs-video-items');
 
     if (cells.length >= 3 || authoredItem) {
@@ -172,26 +243,54 @@ export default async function decorate(block) {
     row.remove();
   });
 
-  tablist.addEventListener('keydown', (e) => {
-    const current = [...tablist.children].indexOf(document.activeElement);
-    if (current < 0) return;
-    const last = panels.length - 1;
-    const keys = {
-      ArrowRight: current === last ? 0 : current + 1,
-      ArrowLeft: current === 0 ? last : current - 1,
-      Home: 0,
-      End: last,
-    };
-    if (!(e.key in keys)) return;
-    e.preventDefault();
-    selectTab(tablist, panels, keys[e.key], true);
+  // drop groups that ended up without panels (e.g. only removed rows)
+  [...groups.keys()].forEach((lang) => {
+    if (!groups.get(lang).panels.length) groups.delete(lang);
   });
 
-  block.replaceChildren(tablist, ...panels);
-  if (!panels.length && block.hasAttribute('data-aue-resource')) {
-    const placeholder = document.createElement('p');
-    placeholder.textContent = 'Add a Tabs Video Item to begin.';
-    block.replaceChildren(placeholder);
+  groups.forEach(({ tablist, panels }) => {
+    tablist.addEventListener('keydown', (e) => {
+      const current = [...tablist.children].indexOf(document.activeElement);
+      if (current < 0) return;
+      const last = panels.length - 1;
+      const keys = {
+        ArrowRight: current === last ? 0 : current + 1,
+        ArrowLeft: current === 0 ? last : current - 1,
+        Home: 0,
+        End: last,
+      };
+      if (!(e.key in keys)) return;
+      e.preventDefault();
+      selectTab(tablist, panels, keys[e.key], true);
+    });
+  });
+
+  if (groups.size > 1) {
+    // one wrapper per language; English first and visible
+    const wrappers = new Map();
+    LANGUAGES.filter(({ code }) => groups.has(code)).forEach(({ code }, i) => {
+      const { tablist, panels } = groups.get(code);
+      const wrapper = document.createElement('div');
+      wrapper.className = 'tabs-video-lang';
+      wrapper.dataset.lang = code;
+      wrapper.lang = code;
+      wrapper.hidden = i > 0;
+      wrapper.append(tablist, ...panels);
+      wrappers.set(code, wrapper);
+    });
+    block.replaceChildren(...wrappers.values());
+    buildLanguageToggle(block, wrappers);
+  } else if (groups.size === 1) {
+    const [[lang, { tablist, panels }]] = [...groups];
+    block.replaceChildren(tablist, ...panels);
+    if (lang !== 'en') block.lang = lang;
+  } else {
+    block.replaceChildren();
+    if (block.hasAttribute('data-aue-resource')) {
+      const placeholder = document.createElement('p');
+      placeholder.textContent = 'Add a Tabs Video Item to begin.';
+      block.append(placeholder);
+    }
   }
   block.querySelectorAll('.tabs-video-item-link').forEach((link) => bindVideo(link, block, consentCopy));
 
@@ -203,9 +302,11 @@ export default async function decorate(block) {
     img.closest('picture').replaceWith(optimized);
   });
 
-  panels.forEach((panel, i) => {
-    const label = tablist.children[i].textContent;
-    initSlider(panel, panel.querySelector('.tabs-video-items'), { label });
+  groups.forEach(({ tablist, panels }) => {
+    panels.forEach((panel, i) => {
+      const label = tablist.children[i].textContent;
+      initSlider(panel, panel.querySelector('.tabs-video-items'), { label });
+    });
+    selectTab(tablist, panels, 0);
   });
-  if (panels.length) selectTab(tablist, panels, 0);
 }
