@@ -36,8 +36,9 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.tabs-tools button:hover{
-  border: 1px solid #454545;
+
+.tabs-tools .tabs-tools-tab:hover {
+  border: 1px solid var(--bajaj-color-text-primary);
 }
 
 .tabs-tools .tabs-tools-tab[aria-selected='true'] {
