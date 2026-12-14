@@ -65,5 +65,10 @@ export default function decorate(block) {
   });
 
   block.replaceChildren(slides);
-  initSlider(block, slides, { label: 'Customer reviews' });
+  initSlider(block, slides, {
+    label: 'Customer reviews',
+    loop: true,
+    // source slidesToScroll 2 on desktop, one review below
+    swipeStep: () => (window.innerWidth > 1030 ? 2 : 1),
+  });
 }

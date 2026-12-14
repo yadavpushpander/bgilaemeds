@@ -244,7 +244,20 @@
   display: none;
 }
 
-/* EN / अ toggle next to View All (source #insurancetoggleButton) */
+/* EN / अ toggle next to View All (source #insurancetoggleButton).
+   The heading row keeps the section's heading + CTA layout: heading left, actions right */
+main .section .default-content-wrapper:has(> .tabs-video-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+main .section .default-content-wrapper:has(> .tabs-video-actions) > * {
+  margin-bottom: 0;
+}
+
 main .section .default-content-wrapper .tabs-video-actions {
   display: flex;
   align-items: center;
@@ -306,10 +319,14 @@ main .section .default-content-wrapper .tabs-video-actions > p {
   text-align: center;
   text-transform: uppercase;
   cursor: pointer;
-  transition: color 0.3s;
+  transition: color 0.3s, background-color 0.3s;
 }
 
 .tabs-video-lang-option[aria-pressed='true'] {
+  border-radius: 52px;
+
+  /* same white as the sliding pill, so the dark label is read against white (contrast checkers) */
+  background-color: var(--bajaj-color-white);
   color: var(--bajaj-color-text-primary);
   cursor: default;
 }
@@ -346,5 +363,26 @@ main .section .default-content-wrapper .tabs-video-actions > p {
   .tabs-video-lang-toggle::before,
   .tabs-video-lang-option {
     transition: none;
+  }
+}
+
+/* spacing: heading row -> tabs -> videos (source .headingBox / .filterBox margins) */
+main .section.tabs-video-container > .default-content-wrapper + .tabs-video-wrapper {
+  margin-top: 20px;
+}
+
+@media (width > 1440px) {
+  .tabs-video .tabs-video-list {
+    margin-bottom: 24px;
+  }
+}
+
+@media (width > 1600px) {
+  main .section.tabs-video-container > .default-content-wrapper + .tabs-video-wrapper {
+    margin-top: 60px;
+  }
+
+  .tabs-video .tabs-video-list {
+    margin-bottom: 30px;
   }
 }

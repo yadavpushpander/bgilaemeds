@@ -305,6 +305,19 @@
     ]
   },
   {
+    "id": "bottom-marquee",
+    "fields": [
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Notice text",
+        "description": "Scrolls in the green strip fixed to the bottom of the page. Leave empty to hide the strip.",
+        "value": ""
+      }
+    ]
+  },
+  {
     "id": "cards-accent-card",
     "fields": [
       {

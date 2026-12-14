@@ -64,6 +64,12 @@
   display: block;
   width: 100%;
   height: auto;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* image zoom on card hover (source .claimprocesseBox:hover img) */
+.cards-product:not(.product-card-carousel) .slider-track>li:hover .cards-product-card-image img {
+  transform: scale(1.1);
 }
 
 /* text (source .claimprocessCardInfo) */
