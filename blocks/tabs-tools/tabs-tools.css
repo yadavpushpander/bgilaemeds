@@ -37,6 +37,10 @@
   cursor: pointer;
 }
 
+.tabs-tools .tabs-tools-tab:hover {
+  border: 1px solid var(--bajaj-color-text-primary);
+}
+
 .tabs-tools .tabs-tools-tab[aria-selected='true'] {
   border-color: var(--brand-primary);
   background-color: var(--brand-primary);
@@ -170,7 +174,7 @@
   }
 
   .tabs-tools .slider-track>li {
-    flex-basis: calc(100% / 3.14 - 10px);
+    flex-basis: calc(60% / 3.14 - 10px);
     padding: 20px;
     border-radius: 20px;
   }
@@ -258,7 +262,7 @@
   }
 
   .tabs-tools .slider-track>li {
-    flex-basis: calc(100% / 3 - 16px);
+    flex-basis: calc(60% / 3 - 16px);
     padding: 32px;
   }
 

@@ -2,6 +2,7 @@
 :root {
   /* Design system colors */
   --bajaj-color-brand-blue: #005dac;
+  --bajaj-color-sky-blue: #34a6f4;
   --bajaj-color-brand-orange: #f58220;
   --bajaj-color-text-primary: #454545;
   --bajaj-color-text-strong: #131313;
@@ -10,6 +11,7 @@
   --bajaj-color-white: #fff;
   --bajaj-color-light-blue: #b6d9f2;
   --bajaj-color-surface-light: #f6f9fd;
+  --bajaj-color-surface-blush: #fff5f5;
   --bajaj-color-border-gray: #d9d9d9;
   --bajaj-color-success-green: #0a5;
   --bajaj-color-error-red: #ff3a44;
@@ -170,6 +172,7 @@
   --bajaj-font-size-mobile-body-2: 16px;
   --bajaj-font-size-mobile-body-3: 14px;
   --bajaj-font-size-mobile-body-4: 12px;
+  --bajaj-font-size-caption: 11px;
   --bajaj-font-size-mobile-body-5: 10px;
   --bajaj-font-size-mobile-body-6: 8px;
   --bajaj-font-size-mobile-price-cut-1: 10px;

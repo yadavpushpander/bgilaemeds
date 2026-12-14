@@ -155,6 +155,10 @@ export default async function decorate(block) {
     selectTab(tablist, panels, keys[e.key], true);
   });
 
+  // one open answer at a time within each tab
+  panels.forEach((p, i) => p.querySelectorAll('details').forEach((d) => {
+    d.setAttribute('name', `tabs-faq-${blockCount}-${i}`);
+  }));
   block.replaceChildren(tablist, ...panels);
   if (panels.length) selectTab(tablist, panels, 0);
 

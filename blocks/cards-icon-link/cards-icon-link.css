@@ -122,7 +122,7 @@
   }
 
   .cards-icon-link .slider-track>li {
-    flex-basis: calc(100% / 3.14 - 10px);
+    flex-basis: calc(60% / 3.14 - 10px);
     padding: 20px;
     border-radius: 20px;
   }
@@ -149,7 +149,7 @@
   }
 
   .cards-icon-link .slider-track>li {
-    flex-basis: calc(100% / 3 - 16px);
+    flex-basis: calc(60% / 3 - 16px);
     padding: 32px;
   }
 
