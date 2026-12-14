@@ -81,7 +81,24 @@ function groupCoverageEntries(panel) {
  * @param {Element[]} panels the tab panels
  * @returns {object[]} HowTo items
  */
-function buildHowTo(tablist, panels) {
+/**
+ * Reads and removes the optional block field "howto-names" (key-value row): one full
+ * HowTo name per line, in tab order.
+ * @returns {string[]} the names (empty strings fall back to the tab label)
+ */
+function readHowToNames(block) {
+  const row = [...block.children].find((r) => r.children.length === 2
+    && r.firstElementChild.textContent.trim() === 'howto-names');
+  if (!row) return [];
+  const cell = row.lastElementChild;
+  const parts = cell.querySelector('li, p')
+    ? [...cell.querySelectorAll('li, p')].map((el) => el.innerText || el.textContent)
+    : (cell.innerText || cell.textContent).split(/\r?\n/);
+  row.remove();
+  return parts.map((s) => s.replace(/\s+/g, ' ').trim());
+}
+
+function buildHowTo(tablist, panels, names = []) {
   return panels.map((panel, i) => {
     const steps = [...(panel.querySelector('ol.tabs-guide-steps')?.children || [])]
       .map((li) => schemaText(li))
@@ -93,7 +110,7 @@ function buildHowTo(tablist, panels) {
     return {
       '@context': 'https://schema.org',
       '@type': 'HowTo',
-      name: schemaText(tablist.children[i]),
+      name: names[i] || schemaText(tablist.children[i]),
       step: steps,
     };
   }).filter(Boolean);
@@ -117,6 +134,7 @@ function selectTab(tablist, panels, index, focus = false) {
 export default async function decorate(block) {
   blockCount += 1;
   const consentCopy = readVideoConsentCopy(block);
+  const howToNames = readHowToNames(block);
   const tablist = document.createElement('div');
   tablist.className = 'tabs-guide-list';
   tablist.setAttribute('role', 'tablist');
@@ -201,7 +219,7 @@ export default async function decorate(block) {
   block.prepend(tablist);
   if (title) block.prepend(title);
   if (panels.length) selectTab(tablist, panels, 0);
-  if (!block.classList.contains('coverage-grid')) addBlockSchema(block, buildHowTo(tablist, panels));
+  if (!block.classList.contains('coverage-grid')) addBlockSchema(block, buildHowTo(tablist, panels, howToNames));
 
   const section = block.closest('.section');
   if (section && window.IntersectionObserver) {
