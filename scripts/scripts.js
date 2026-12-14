@@ -14,6 +14,8 @@ import {
 import './session.js';
 // marks a visitor's first visit (sticky quote bar and scroll popup show only then)
 import './first-visit.js';
+// environment values: VAPT globals and the Launch build (prod or dev / UAT)
+import './site-config.js';
 import { addPageSchema } from './schema.js';
 
 /**
@@ -175,9 +177,10 @@ async function loadLazy(doc) {
   loadFonts();
 
   // Initialize the data layer and cookie consent during page startup.
-  import('./martech.js').then(({ initDataLayer, loadConsent }) => {
+  import('./martech.js').then(({ initDataLayer, loadConsent, loadNewRelic }) => {
     initDataLayer();
     loadConsent();
+    loadNewRelic();
   });
 }
 

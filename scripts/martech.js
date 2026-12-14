@@ -3,11 +3,15 @@
  *  1. Adobe Client Data Layer "pageLoad" event (same shape as the live site)
  *  2. GoTrust consent shim + cookie banner (privacyhub.bajajgeneral.com)
  *  3. Adobe Launch (Adobe Analytics, Web SDK, Audience Manager, and the Google /
- *     Facebook tags that Launch manages, which honour GoTrust consent mode)
+ *     Facebook tags that Launch manages, which honour GoTrust consent mode),
+ *     using the UAT build (see site-config.js)
+ *  4. New Relic browser monitoring (production only)
  *
  * Load order matches the live site: the data layer and the consent shim come first,
  * Launch only after the shim has loaded.
  */
+
+import { ENV, LAUNCH_URL } from './site-config.js';
 
 export const MARTECH_CONFIG = {
   consent: {
@@ -19,7 +23,31 @@ export const MARTECH_CONFIG = {
       domain_id: '4',
     },
   },
-  launch: 'https://assets.adobedtm.com/e46a503b2bb2/415aac88fda9/launch-248e8f6add2a.min.js',
+  launch: LAUNCH_URL,
+  newRelic: {
+    loader: 'https://js-agent.newrelic.com/nr-loader-spa-1.319.0.min.js',
+    init: {
+      browser_consent_mode: { enabled: false },
+      privacy: { cookies_enabled: true },
+      distributed_tracing: { enabled: true },
+      performance: { capture_measures: true },
+      ajax: { deny_list: ['bam.nr-data.net'] },
+    },
+    loader_config: {
+      accountID: '6375683',
+      trustKey: '6375683',
+      agentID: '1120555945',
+      licenseKey: 'NRJS-e4a08b49f03fcbfaee3',
+      applicationID: '1120555945',
+    },
+    info: {
+      beacon: 'bam.nr-data.net',
+      errorBeacon: 'bam.nr-data.net',
+      licenseKey: 'NRJS-e4a08b49f03fcbfaee3',
+      applicationID: '1120555945',
+      sa: 1,
+    },
+  },
   homePageName: 'general-insurance',
   language: 'English',
 };
@@ -124,6 +152,25 @@ export async function loadLaunch() {
   } catch (e) {
     // eslint-disable-next-line no-console
     console.warn('Adobe Launch failed to load', e);
+  }
+}
+
+/**
+ * Loads New Relic browser monitoring, on production only (its account is the live site's).
+ * @returns {Promise<void>}
+ */
+export async function loadNewRelic() {
+  if (ENV !== 'prod' || window.NREUM?.loader_config) return;
+  const { init, loader_config: loaderConfig, info } = MARTECH_CONFIG.newRelic;
+  window.NREUM = window.NREUM || {};
+  window.NREUM.init = init;
+  window.NREUM.loader_config = loaderConfig;
+  window.NREUM.info = info;
+  try {
+    await loadExternalScript(MARTECH_CONFIG.newRelic.loader);
+  } catch (e) {
+    // eslint-disable-next-line no-console
+    console.warn('New Relic failed to load', e);
   }
 }
 
