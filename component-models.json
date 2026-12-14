@@ -729,6 +729,13 @@
         "label": "Quote form consent label"
       },
       {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "quote-privacy-popup",
+        "label": "Quote form privacy policy popup",
+        "description": "Opens when the consent text is clicked. Add a heading, the policy text and a link (e.g. Privacy Policy). Leave empty for no popup."
+      },
+      {
         "component": "text",
         "valueType": "string",
         "name": "quote-terms-label",

@@ -1,3 +1,84 @@
+/* privacy policy popup, same as the live site */
+.hero-product-privacy-popup {
+  box-sizing: border-box;
+  width: min(440px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  padding: 26px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: var(--bajaj-color-white);
+  color: var(--ink-color);
+}
+
+.hero-product-privacy-popup::backdrop {
+  background: rgb(0 0 0 / 30%);
+}
+
+.hero-product-privacy-popup-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bajaj-color-black);
+  cursor: pointer;
+}
+
+.hero-product-privacy-popup-close::before,
+.hero-product-privacy-popup-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1.5px;
+  background: var(--bajaj-color-white);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.hero-product-privacy-popup-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.hero-product-privacy-popup .hero-product-privacy-popup-body {
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  font-size: var(--bajaj-font-size-mobile-body-3);
+  line-height: 1.5;
+}
+
+.hero-product-privacy-popup .hero-product-privacy-popup-body > :first-child {
+  margin-top: 0;
+  padding-right: 48px;
+}
+
+.hero-product-privacy-popup .hero-product-privacy-popup-body :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0 0 4px;
+  color: var(--bajaj-color-black);
+  font-size: var(--bajaj-font-size-heading-32);
+  font-weight: var(--bajaj-font-weight-regular);
+  line-height: 1.2;
+}
+
+.hero-product-privacy-popup .hero-product-privacy-popup-body p {
+  margin: 0 0 8px;
+}
+
+.hero-product-privacy-popup-link {
+  margin: 8px 0 0;
+  text-align: end;
+}
+
+.hero-product-privacy-popup .hero-product-privacy-popup-body a:any-link {
+  color: var(--brand-primary);
+  font-weight: var(--bajaj-font-weight-semibold);
+  text-decoration: underline;
+}
+
 /* hero-product: H1 title, Get Quote CTA and illustration (section gradient/split are global) */
 .hero-product {
   display: flex;
@@ -164,8 +245,24 @@ main :is(.hero-product .hero-product-content, .accordion-features) .hero-product
   color: var(--brand-primary-hover);
 }
 
+/* consent text: opens the privacy policy popup (live: blue text, no underline) */
+:is(.hero-product, .accordion-features) .hero-product-quote-consent-text {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+:is(.hero-product, .accordion-features) .hero-product-quote-consent-text:is(:hover, :focus-visible) {
+  color: var(--brand-primary-hover);
+  text-decoration: underline;
+}
+
 /* submit: source .ctabody a (20px/700, 20px padding, 10px radius; 16px at <=760px) */
-:is(.hero-product, .accordion-features) .hero-product-quote-form button {
+:is(.hero-product, .accordion-features) .hero-product-quote-form button[type='submit'] {
   box-sizing: border-box;
   width: 100%;
   margin: 4px 0 0;
@@ -183,16 +280,16 @@ main :is(.hero-product .hero-product-content, .accordion-features) .hero-product
   transition: background-color 0.3s ease-in;
 }
 
-:is(.hero-product, .accordion-features) .hero-product-quote-form button:is(:hover, :focus-visible) {
+:is(.hero-product, .accordion-features) .hero-product-quote-form button[type='submit']:is(:hover, :focus-visible) {
   background: var(--brand-primary-hover);
 }
 
-:is(.hero-product, .accordion-features) .hero-product-quote-form button:focus-visible {
+:is(.hero-product, .accordion-features) .hero-product-quote-form button[type='submit']:focus-visible {
   outline: 2px solid var(--brand-primary);
   outline-offset: 2px;
 }
 
-:is(.hero-product, .accordion-features) .hero-product-quote-form button:disabled {
+:is(.hero-product, .accordion-features) .hero-product-quote-form button[type='submit']:disabled {
   opacity: 0.65;
   cursor: wait;
 }
@@ -218,7 +315,7 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
 }
 
 @media (width > 760px) {
-  :is(.hero-product, .accordion-features) .hero-product-quote-form button {
+  :is(.hero-product, .accordion-features) .hero-product-quote-form button[type='submit'] {
     font-size: var(--bajaj-font-size-desktop-body-1);
   }
 }

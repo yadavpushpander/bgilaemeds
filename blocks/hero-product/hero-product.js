@@ -14,8 +14,48 @@ function buildQuoteRedirect(configuredUrl, payload) {
   return url.href;
 }
 
+let privacyPopup;
+let popupOpener;
+
+function openPrivacyPopup(content, opener) {
+  if (!privacyPopup) {
+    privacyPopup = document.createElement('dialog');
+    privacyPopup.className = 'hero-product-privacy-popup';
+    privacyPopup.setAttribute('aria-label', 'Privacy policy');
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'hero-product-privacy-popup-close';
+    close.setAttribute('aria-label', 'Close');
+    close.addEventListener('click', () => privacyPopup.close());
+    const body = document.createElement('div');
+    body.className = 'hero-product-privacy-popup-body';
+    body.append(...content.map((node) => node.cloneNode(true)));
+    body.querySelectorAll('a[href]').forEach((link) => {
+      link.target = '_blank';
+      link.rel = 'noopener';
+    });
+    // a paragraph holding only a link sits on the right, like the live popup
+    body.querySelectorAll('p').forEach((p) => {
+      const link = p.querySelector(':scope > a:only-child');
+      if (link && p.textContent.trim() === link.textContent.trim()) p.classList.add('hero-product-privacy-popup-link');
+    });
+    privacyPopup.append(close, body);
+    // click on the grey backdrop closes it
+    privacyPopup.addEventListener('click', (event) => {
+      if (event.target === privacyPopup) privacyPopup.close();
+    });
+    privacyPopup.addEventListener('close', () => popupOpener?.focus());
+    document.body.append(privacyPopup);
+  }
+  popupOpener = opener;
+  privacyPopup.showModal();
+}
+
 function buildQuoteForm(termsLink, settings) {
-  const copy = (key, fallback) => settings.get(`quote-${key}`) || fallback;
+  const copy = (key, fallback) => {
+    const value = settings.get(`quote-${key}`);
+    return typeof value === 'string' && value ? value : fallback;
+  };
   const form = document.createElement('form');
   form.className = 'hero-product-quote-form';
   form.setAttribute('aria-label', 'Get Quote');
@@ -57,17 +97,32 @@ function buildQuoteForm(termsLink, settings) {
   const button = form.querySelector('button');
   button.textContent = copy('submit-label', 'Submit');
   const status = form.querySelector('[role="status"]');
+  // consent text opens the privacy policy popup (authored rich text), same as the live site
+  const popupContent = settings.get('quote-privacy-popup');
+  if (Array.isArray(popupContent)) {
+    const consentRow = document.createElement('div');
+    consentRow.className = consent.className;
+    const checkbox = consent.querySelector('input');
+    checkbox.setAttribute('aria-label', consentLabel);
+    const opener = document.createElement('button');
+    opener.type = 'button';
+    opener.className = 'hero-product-quote-consent-text';
+    opener.textContent = consentLabel;
+    opener.setAttribute('aria-haspopup', 'dialog');
+    opener.addEventListener('click', () => openPrivacyPopup(popupContent, opener));
+    consentRow.append(checkbox, opener);
+    consent.replaceWith(consentRow);
+  }
   if (termsLink) {
     termsLink.textContent = copy('terms-label', termsLink.textContent || 'Terms & Conditions');
+    termsLink.classList.add('hero-product-quote-terms');
+    const consentRow = form.querySelector('.hero-product-quote-consent');
     if (termsLabelPattern.test(consentLabel) || consentLabel === termsLink.textContent) {
-      const consentRow = document.createElement('div');
-      consentRow.className = consent.className;
-      const checkbox = consent.querySelector('input');
-      checkbox.setAttribute('aria-label', consentLabel);
-      consentRow.append(checkbox, termsLink);
-      consent.replaceWith(consentRow);
+      consentRow.querySelector('input').setAttribute('aria-label', consentLabel);
+      consentRow.querySelector(':scope > span')?.replaceWith(termsLink);
     } else {
-      consent.before(termsLink);
+      // below the consent checkbox, same as the live site
+      consentRow.after(termsLink);
     }
   }
 
@@ -147,6 +202,9 @@ export default function decorate(block) {
         const href = ['quote-redirect-url', 'quote-terms-url'].includes(key)
           && valueCell.querySelector('a[href]:not([href=""])')?.href;
         settings.set(key, href || valueCell.textContent.trim());
+        if (key === 'quote-privacy-popup' && valueCell.textContent.trim()) {
+          settings.set(key, [...valueCell.childNodes]);
+        }
         row.remove();
         return;
       }
