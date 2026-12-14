@@ -211,13 +211,16 @@ header .nav-tool {
   line-height: 0;
 }
 
+/* icon buttons: live is 32px (mobile) / 35px (desktop) squares, icons fill them */
 header .nav-tool-button {
   position: relative;
   box-sizing: border-box;
-  display: block;
-  /* width: 32px;
-  height: 32px; */
-  padding: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   border-radius: 50%;
   overflow: visible;
   line-height: normal;
@@ -229,22 +232,38 @@ header .nav-tool-button[aria-expanded='true'] {
 }
 
 header .nav-tool-button img {
+  --icon-scale: 1;
+
   display: block;
-  width: 39px;
-  height: 38px;
+  flex: none;
+  width: calc(100% * var(--icon-scale));
+  height: calc(100% * var(--icon-scale));
   max-width: none;
-  margin: -10px -8px -6px;
+  margin: 0;
+}
+
+/* the SVGs draw bigger than live's sprite icons: scale each to live's drawn size */
+header .nav-tool-button img[src*='icon-bell'] { --icon-scale: 0.82; }
+header .nav-tool-button img[src*='icon-cart'] { --icon-scale: 0.93; }
+header .nav-tool-button img[src*='icon-user'] { --icon-scale: 0.86; }
+header .nav-tool-button img[src*='icon-menu'] { --icon-scale: 1.05; }
+
+header .nav-tool-button img[src*='icon-wishlist'] {
+  --icon-scale: 0.71;
+
+  margin-top: 2px;
 }
 
 header .nav-tool-button img[src*='icon-search'] {
-  margin: -5px -8px -11px;
+  --icon-scale: 0.81;
+
+  margin: 4px 0 0 4px;
 }
 
 header .nav-tool-button img[src*='translate'],
 header .nav-tool-button img[src*='transalate'] {
-  width: 23px;
-  height: 23px;
-  margin: -1px -1px 0;
+  width: 20px;
+  height: 20px;
 }
 
 header .nav-popup {
@@ -672,29 +691,19 @@ body.nav-drawer-open {
     gap: 10px;
   }
 
-  /* 
   header .nav-tool-button {
     width: 35px;
     height: 35px;
-  } */
+  }
 
   header .nav-tool-button:hover {
     background-color: var(--bajaj-color-overlay-text-10);
   }
 
-  header .nav-tool-button img {
-    margin: -9px -6px -3px;
-  }
-
-  header .nav-tool-button img[src*='icon-search'] {
-    margin: -4px -6px -8px;
-  }
-
   header .nav-tool-button img[src*='translate'],
   header .nav-tool-button img[src*='transalate'] {
-    width: 25px;
-    height: 25px;
-    margin: 0;
+    width: 22px;
+    height: 22px;
   }
 
   header .nav-popup {

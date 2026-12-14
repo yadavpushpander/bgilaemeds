@@ -1,10 +1,12 @@
-/* privacy policy popup, same as the live site */
+/* privacy policy popup, same as the live site (health-buy sign-in .terms_text) */
 .hero-product-privacy-popup {
   box-sizing: border-box;
   width: min(440px, calc(100% - 32px));
   max-height: calc(100% - 32px);
-  padding: 26px;
-  overflow: visible;
+  padding: 37px 26px;
+
+  /* scrolls only when the popup is taller than the screen */
+  overflow-y: auto;
   border: 0;
   border-radius: 0;
   background: var(--bajaj-color-white);
@@ -34,8 +36,9 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 14px;
+  width: 13px;
   height: 1.5px;
+  border-radius: 1px;
   background: var(--bajaj-color-white);
   transform: translate(-50%, -50%) rotate(45deg);
 }
@@ -45,37 +48,36 @@
 }
 
 .hero-product-privacy-popup .hero-product-privacy-popup-body {
-  max-height: calc(100vh - 100px);
-  overflow-y: auto;
+  color: var(--bajaj-color-text-primary);
   font-size: var(--bajaj-font-size-mobile-body-3);
-  line-height: 1.5;
+  line-height: 21px;
 }
 
-.hero-product-privacy-popup .hero-product-privacy-popup-body > :first-child {
+.hero-product-privacy-popup .hero-product-privacy-popup-body> :first-child {
   margin-top: 0;
   padding-right: 48px;
 }
 
 .hero-product-privacy-popup .hero-product-privacy-popup-body :is(h1, h2, h3, h4, h5, h6) {
-  margin: 0 0 4px;
+  margin: 0;
   color: var(--bajaj-color-black);
   font-size: var(--bajaj-font-size-heading-32);
   font-weight: var(--bajaj-font-weight-regular);
-  line-height: 1.2;
+  line-height: normal;
 }
 
 .hero-product-privacy-popup .hero-product-privacy-popup-body p {
-  margin: 0 0 8px;
+  margin: 0;
 }
 
 .hero-product-privacy-popup-link {
-  margin: 8px 0 0;
+  line-height: 1;
   text-align: end;
 }
 
 .hero-product-privacy-popup .hero-product-privacy-popup-body a:any-link {
   color: var(--brand-primary);
-  font-weight: var(--bajaj-font-weight-semibold);
+  font-weight: var(--bajaj-font-weight-bold);
   text-decoration: underline;
 }
 
