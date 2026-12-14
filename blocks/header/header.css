@@ -215,8 +215,8 @@ header .nav-tool-button {
   position: relative;
   box-sizing: border-box;
   display: block;
-  width: 32px;
-  height: 32px;
+  /* width: 32px;
+  height: 32px; */
   padding: 5px;
   border-radius: 50%;
   overflow: visible;
@@ -672,10 +672,11 @@ body.nav-drawer-open {
     gap: 10px;
   }
 
+  /* 
   header .nav-tool-button {
     width: 35px;
     height: 35px;
-  }
+  } */
 
   header .nav-tool-button:hover {
     background-color: var(--bajaj-color-overlay-text-10);

@@ -623,6 +623,13 @@ main .section.cards-icon-link-container .default-content-wrapper p>a.cta-link {
   padding: 15px 44px;
 }
 
+/* Download button hover, same as the live site: blue fill, white text */
+main .section.cards-icon-link-container .default-content-wrapper p>a.cta-link:is(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--brand-primary-hover);
+  color: var(--bajaj-color-white);
+}
+
 
 main img {
   max-width: 100%;
@@ -698,7 +705,29 @@ main .section.tabs-faq-container .default-content-wrapper h2 {
 main .section.light-grey .default-content-wrapper h2 {
   color: var(--ink-color);
   font-weight: var(--bajaj-font-weight-regular);
+  line-height: normal;
   text-transform: none;
+}
+
+/* slider section headings, same as the live site (.secHeading): regular weight, 106% line height */
+main .section:is(.cards-image-container, .cards-icon-link-container, .tabs-tools-container, .tabs-video-container, .carousel-review-container, .cards-product-container:not(.product-card-carousel)) .default-content-wrapper h2 {
+  font-size: var(--bajaj-font-size-desktop-heading-4);
+  font-weight: var(--bajaj-font-weight-regular);
+  line-height: 106%;
+  letter-spacing: -0.72px;
+}
+
+@media (width > 1600px) {
+  main .section:is(.cards-image-container, .cards-icon-link-container, .tabs-tools-container, .tabs-video-container, .carousel-review-container, .cards-product-container:not(.product-card-carousel)) .default-content-wrapper h2 {
+    font-size: var(--bajaj-font-size-heading-32);
+    letter-spacing: -0.96px;
+  }
+}
+
+@media (width > 760px) and (width <= 1024px) {
+  main .section:is(.cards-image-container, .cards-icon-link-container, .tabs-tools-container, .tabs-video-container, .carousel-review-container, .cards-product-container:not(.product-card-carousel)) .default-content-wrapper h2 {
+    font-size: var(--bajaj-font-size-desktop-heading-5);
+  }
 }
 
 main .section .default-content-wrapper p {
@@ -934,6 +963,7 @@ main .section.dark-blue-gradient li:last-child:not(:has(a)) {
 main .section.dark-blue-gradient a:any-link {
   display: inline-block;
   padding: 10px 16px;
+  line-height: 21px;
   color: var(--bajaj-color-white-54);
   font-size: var(--bajaj-font-size-desktop-body-3);
 }
