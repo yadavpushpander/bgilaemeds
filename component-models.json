@@ -26,7 +26,69 @@
         "valueType": "string",
         "name": "json-ld",
         "label": "Page Schema (JSON-LD)",
-        "description": "Page-level schema.org JSON: one object, an array of objects, or a @graph. Block schemas (FAQ, HowTo) are added by the blocks themselves."
+        "description": "Page-level schema.org JSON."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "seo-canonical",
+        "label": "SEO: Canonical URL",
+        "description": "Full live URL, e.g. https://www.bajajgeneralinsurance.com/health-insurance-plans.html. Also used as og:url. Empty = this page URL."
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "seo-og-type",
+        "label": "SEO: og:type",
+        "description": "e.g. website"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "seo-og-site-name",
+        "label": "SEO: og:site_name",
+        "description": "e.g. Bajaj General Insurance Limited"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "seo-og-image",
+        "label": "SEO: Share image URL",
+        "description": "Full image URL for og:image and twitter:image. Empty = the page image."
+      },
+      {
+        "component": "select",
+        "valueType": "string",
+        "name": "seo-twitter-card",
+        "label": "SEO: twitter:card",
+        "options": [
+          {
+            "name": "Default (summary_large_image)",
+            "value": ""
+          },
+          {
+            "name": "summary",
+            "value": "summary"
+          },
+          {
+            "name": "summary_large_image",
+            "value": "summary_large_image"
+          }
+        ]
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "seo-twitter-site",
+        "label": "SEO: twitter:site",
+        "description": "e.g. @BajajGeneral"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "seo-twitter-url",
+        "label": "SEO: twitter:url",
+        "description": "e.g. https://x.com/bajajgeneral"
       }
     ]
   },
@@ -239,6 +301,19 @@
         "value": "",
         "label": "Content",
         "valueType": "string"
+      }
+    ]
+  },
+  {
+    "id": "bottom-marquee",
+    "fields": [
+      {
+        "component": "richtext",
+        "valueType": "string",
+        "name": "text",
+        "label": "Notice text",
+        "description": "Scrolls in the green strip fixed to the bottom of the page. Leave empty to hide the strip.",
+        "value": ""
       }
     ]
   },
@@ -1059,6 +1134,13 @@
         "name": "consent-settings-label",
         "label": "Cookie settings button label",
         "valueType": "string"
+      },
+      {
+        "component": "text-area",
+        "valueType": "string",
+        "name": "howto-names",
+        "label": "HowTo schema names",
+        "description": "Optional. One full name per line, in tab order, e.g. How to Buy Bajaj Health Insurance Online. Empty lines use the tab label."
       }
     ]
   },
@@ -1234,6 +1316,24 @@
         "name": "videoUrl",
         "label": "Video URL",
         "description": "A YouTube URL or a direct MP4 or WebM URL."
+      },
+      {
+        "component": "select",
+        "name": "language",
+        "label": "Language",
+        "valueType": "string",
+        "value": "en",
+        "description": "English items show under EN, Hindi items under अ. Author the Hindi videos, tab labels and captions separately.",
+        "options": [
+          {
+            "name": "English",
+            "value": "en"
+          },
+          {
+            "name": "Hindi",
+            "value": "hi"
+          }
+        ]
       }
     ]
   },

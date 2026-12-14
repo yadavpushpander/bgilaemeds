@@ -130,7 +130,7 @@
   --bajaj-gradient-blue-diagonal: linear-gradient(123.12deg, #64A2D6 7.38%, #005DAC 100%);
 
   /* Font family */
-  --bajaj-font-family-primary: 'Rubik-Regular';
+  --bajaj-font-family-primary: 'Bajajv8', 'Rubik-Regular', arial, sans-serif;
   --content-gutter: 24px;
 
   /* Header (53px from 1200px up, see below) */
@@ -772,6 +772,11 @@ main .section.wide .default-content-wrapper p {
   line-height: normal;
 }
 
+/* accessibility: the muted intro needs more ink on the light-blue band (WCAG AA 4.5:1) */
+main .section.wide.light-blue .default-content-wrapper p {
+  color: rgb(19 22 25 / 80%);
+}
+
 main .section.wide>.default-content-wrapper+div {
   margin-top: 20px;
 }
@@ -1060,4 +1065,10 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
     margin: 0 auto;
     padding: 0 16px;
 } */
+}
+
+/* sliders: mouse drag (scripts/slider.js) */
+.slider-track.is-dragging {
+  cursor: grabbing;
+  user-select: none;
 }

@@ -55,7 +55,13 @@ export default function decorate(block) {
     img.closest('picture').replaceWith(optimized);
   });
   block.replaceChildren(ul);
-  initSlider(block, ul, { label: 'Products' });
+  // the source loops Frequently Bought Together (infinite: true), not the types carousel
+  initSlider(block, ul, {
+    label: 'Products',
+    loop: !isCarousel,
+    // source slidesToScroll 4 on desktop, one card below
+    swipeStep: isCarousel ? 0 : () => (window.innerWidth > 1030 ? 4 : 1),
+  });
   if (isCarousel) return;
 
   // mark fully visible cards as active (the source scales the others down on mobile)

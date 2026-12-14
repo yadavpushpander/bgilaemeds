@@ -238,3 +238,151 @@
     padding: 0 0 5px;
   }
 }
+
+/* language sets (EN / Hindi), authored separately; only the active one shows */
+.tabs-video .tabs-video-lang[hidden] {
+  display: none;
+}
+
+/* EN / अ toggle next to View All (source #insurancetoggleButton).
+   The heading row keeps the section's heading + CTA layout: heading left, actions right */
+main .section .default-content-wrapper:has(> .tabs-video-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+main .section .default-content-wrapper:has(> .tabs-video-actions) > * {
+  margin-bottom: 0;
+}
+
+main .section .default-content-wrapper .tabs-video-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+main .section .default-content-wrapper .tabs-video-actions > p {
+  margin: 0;
+}
+
+.tabs-video-lang-toggle {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  box-sizing: border-box;
+  width: 120px;
+  height: 36px;
+  overflow: hidden;
+  border: 1px solid var(--bajaj-color-white);
+  border-radius: 90px;
+}
+
+.tabs-video-lang-toggle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 55%;
+  height: 100%;
+  border-radius: 52px;
+  background-color: var(--bajaj-color-white);
+  transition: left 0.3s;
+}
+
+.tabs-video-lang-toggle[data-active='hi']::before {
+  left: 45%;
+}
+
+.tabs-video .tabs-video-lang-toggle {
+  margin-bottom: 20px;
+}
+
+.tabs-video-lang-option {
+  position: relative;
+  z-index: 1;
+  width: 50%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--bajaj-color-white);
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: var(--bajaj-font-weight-medium);
+  line-height: 1;
+  letter-spacing: -0.54px;
+  text-align: center;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: color 0.3s, background-color 0.3s;
+}
+
+.tabs-video-lang-option[aria-pressed='true'] {
+  border-radius: 52px;
+
+  /* same white as the sliding pill, so the dark label is read against white (contrast checkers) */
+  background-color: var(--bajaj-color-white);
+  color: var(--bajaj-color-text-primary);
+  cursor: default;
+}
+
+.tabs-video-lang-option:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: -2px;
+}
+
+@media (width <= 1600px) {
+  .tabs-video-lang-toggle {
+    width: 100px;
+    height: 30px;
+  }
+
+  .tabs-video-lang-option {
+    font-size: 14px;
+  }
+}
+
+@media (width <= 1440px) {
+  .tabs-video-lang-toggle {
+    width: 80px;
+  }
+}
+
+@media (width <= 760px) {
+  .tabs-video-lang-option {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tabs-video-lang-toggle::before,
+  .tabs-video-lang-option {
+    transition: none;
+  }
+}
+
+/* spacing: heading row -> tabs -> videos (source .headingBox / .filterBox margins) */
+main .section.tabs-video-container > .default-content-wrapper + .tabs-video-wrapper {
+  margin-top: 20px;
+}
+
+@media (width > 1440px) {
+  .tabs-video .tabs-video-list {
+    margin-bottom: 24px;
+  }
+}
+
+@media (width > 1600px) {
+  main .section.tabs-video-container > .default-content-wrapper + .tabs-video-wrapper {
+    margin-top: 60px;
+  }
+
+  .tabs-video .tabs-video-list {
+    margin-bottom: 30px;
+  }
+}

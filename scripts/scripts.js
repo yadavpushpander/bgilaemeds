@@ -14,7 +14,10 @@ import {
 import './session.js';
 // marks a visitor's first visit (sticky quote bar and scroll popup show only then)
 import './first-visit.js';
-import { addPageSchema } from './schema.js';
+// environment values: VAPT globals and the Launch build (prod or dev / UAT)
+import './site-config.js';
+import { addPageSchema, addPlanListSchema } from './schema.js';
+import applySeoMeta from './seo-meta.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -138,6 +141,7 @@ async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
   addPageSchema();
+  applySeoMeta();
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
@@ -159,11 +163,31 @@ async function loadEager(doc) {
  * Loads everything that doesn't need to be delayed.
  * @param {Element} doc The container element
  */
+/**
+ * Accessibility: generic link texts ("Know More", "View Plans", ...) repeat across cards,
+ * so screen readers cannot tell them apart. Add the card (or section) heading to the
+ * accessible name, keeping the visible text first (WCAG 2.4.4 / 2.5.3).
+ * @param {Element} main the main element
+ */
+function nameGenericLinks(main) {
+  const generic = /^(know more|view plans?|view all|get secure|read more|learn more|buy now|click here|explore)$/i;
+  main.querySelectorAll('a[href]').forEach((link) => {
+    const text = link.textContent.replace(/\s+/g, ' ').trim();
+    if (!generic.test(text) || link.hasAttribute('aria-label') || link.closest('[aria-hidden="true"]')) return;
+    const card = link.closest('li, .section');
+    const heading = card?.querySelector('h2, h3, h4, h5, h6');
+    const title = heading?.textContent.replace(/\s+/g, ' ').trim();
+    if (title && !title.toLowerCase().includes(text.toLowerCase())) link.setAttribute('aria-label', `${text}: ${title}`);
+  });
+}
+
 async function loadLazy(doc) {
   loadHeader(doc.querySelector('header'));
 
   const main = doc.querySelector('main');
   await loadSections(main);
+  addPlanListSchema();
+  nameGenericLinks(main);
 
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
@@ -175,9 +199,10 @@ async function loadLazy(doc) {
   loadFonts();
 
   // Initialize the data layer and cookie consent during page startup.
-  import('./martech.js').then(({ initDataLayer, loadConsent }) => {
+  import('./martech.js').then(({ initDataLayer, loadConsent, loadNewRelic }) => {
     initDataLayer();
     loadConsent();
+    loadNewRelic();
   });
 }
 

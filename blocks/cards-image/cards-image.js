@@ -32,5 +32,9 @@ export default function decorate(block) {
     img.closest('picture').replaceWith(optimized);
   });
   block.replaceChildren(ul);
-  initSlider(block, ul, { label: 'Cards' });
+  initSlider(block, ul, {
+    label: 'Cards',
+    loop: true,
+    swipeStep: () => (window.innerWidth > 1020 ? 4 : 1),
+  });
 }
