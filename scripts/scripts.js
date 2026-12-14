@@ -174,6 +174,8 @@ async function loadLazy(doc) {
   loadFooter(doc.querySelector('footer'));
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
+  // green scrolling notice at the bottom (text hardcoded in bottom-marquee.js)
+  import('./bottom-marquee.js').then(({ default: loadBottomMarquee }) => loadBottomMarquee());
   loadFonts();
 
   // Initialize the data layer and cookie consent during page startup.

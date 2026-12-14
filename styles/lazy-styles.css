@@ -96,3 +96,86 @@
   justify-content: center;
   gap: 12px;
 }
+
+/* green scrolling notice at the bottom (scripts/bottom-marquee.js), same as the live site */
+.bottom-marquee {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  z-index: 99;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bajaj-color-success-green);
+  color: var(--bajaj-color-white);
+  font-size: 16px;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.bottom-marquee-track {
+  display: inline-block;
+  margin: 15px 0;
+  padding-left: 100%;
+  white-space: nowrap;
+  animation: bottom-marquee-scroll 45s linear infinite;
+}
+
+.bottom-marquee-text {
+  display: inline-block;
+  margin: 0;
+  padding-right: 160px;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 58%;
+  color: var(--bajaj-color-white);
+}
+
+@keyframes bottom-marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@media (width <= 1600px) {
+  .bottom-marquee-track {
+    margin: 12px 0;
+  }
+
+  .bottom-marquee-text {
+    padding-right: 130px;
+    font-size: 18px;
+  }
+}
+
+@media (width <= 1440px) {
+  .bottom-marquee-track {
+    margin: 10px 0;
+  }
+
+  .bottom-marquee-text {
+    padding-right: 110px;
+  }
+}
+
+@media (width <= 1024px) {
+  .bottom-marquee-text {
+    font-size: 16px;
+  }
+}
+
+@media (width <= 820px) {
+  .bottom-marquee {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-marquee-track {
+    animation: none;
+    padding-left: 24px;
+  }
+}
