@@ -109,7 +109,7 @@
 
 .table-bordered td>a:only-child:hover,
 .table-bordered td p>a:only-child:hover {
-  background-color: var(--bajaj-color-brand-blue-dark);
+  background-color: #34A6F4;
 }
 
 @media (width >=600px) {

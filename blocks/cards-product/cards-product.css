@@ -97,8 +97,8 @@
 
 .cards-product .cards-product-card-body li {
   margin: 0 0 10px;
-  font-size: var(--body-font-size-s);
-  line-height: 19.6px;
+  font-size: 11px;
+  line-height: 13.6px;
   color: var(--text-color);
 }
 
@@ -313,7 +313,7 @@ main>.section:has(.cards-product.product-card-carousel) {
   background-color: var(--bajaj-color-white);
   color: var(--brand-primary);
   font-size: var(--bajaj-font-size-mobile-body-3);
-  font-weight: var(--bajaj-font-weight-medium);
+  font-weight: 600;
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
@@ -328,9 +328,9 @@ main>.section:has(.cards-product.product-card-carousel) {
 }
 
 .cards-product.product-card-carousel .cards-product-card-actions a:is(:hover, :focus-visible) {
-  border-color: var(--brand-primary-hover);
-  background-color: var(--brand-primary-hover);
-  color: var(--bajaj-color-white);
+  border:1px solid #005dac;
+  background-color: #fff5f5;
+  color:#005dac;
 }
 
 .cards-product.product-card-carousel .slider-controls {
