@@ -128,7 +128,7 @@
   --bajaj-gradient-blue-diagonal: linear-gradient(123.12deg, #64A2D6 7.38%, #005DAC 100%);
 
   /* Font family */
-  --bajaj-font-family-primary: 'Rubik-Regular';
+  --bajaj-font-family-primary: 'Bajajv8', 'Rubik-Regular', arial, sans-serif;
   --content-gutter: 24px;
 
   /* Header (53px from 1200px up, see below) */
