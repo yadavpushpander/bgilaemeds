@@ -178,6 +178,11 @@ main .hero-product .hero-product-content a:focus-visible {
   font-size: var(--bajaj-font-size-mobile-body-2);
 }
 
+:is(.hero-product, .accordion-features) .hero-product-required-message {
+  color: var(--bajaj-color-error-red);
+  font-size: var(--bajaj-font-size-mobile-body-3);
+}
+
 :is(.hero-product, .accordion-features) .hero-product-quote-form input:not([type='checkbox']) {
   box-sizing: border-box;
   width: 100%;
@@ -376,7 +381,7 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
   }
 
   main .section.blue-gradient.split>.hero-product-wrapper+.accordion-features-wrapper {
-    margin-top: 0px;
+    margin-top: 0;
     padding-inline: 10px;
   }
 }
@@ -477,7 +482,6 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
 
 /* source .simplifly-title <=820px: 74px */
 @media (width > 760px) and (width < 900px) {
-
   main .section.blue-gradient.split>.hero-product-background>p:first-child,
   main .section.blue-gradient.split>.hero-product-background>.prosemirror-editor:first-child p {
     font-size: var(--bajaj-font-size-display-74);

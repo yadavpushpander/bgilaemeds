@@ -4,7 +4,7 @@ export const quoteFields = {
     error: 'Enter your name using up to 80 characters.',
   },
   mobile: {
-    pattern: /^(?:[6-9]\d{9})?$/,
+    pattern: /^[6-9]\d{9}$/,
     error: 'Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9.',
   },
   pincode: {
@@ -17,7 +17,7 @@ export const quoteFields = {
 export default async function submitQuote(payload) {
   const valid = payload?.consent === true && Object.entries(quoteFields).every(
     ([key, { pattern }]) => {
-      const value = key === 'mobile' && payload.mobile === undefined ? '' : payload[key];
+      const value = payload[key];
       return typeof value === 'string' && pattern.test(value);
     },
   );

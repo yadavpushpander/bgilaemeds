@@ -96,6 +96,12 @@
         {
           "component": "text",
           "valueType": "string",
+          "name": "quote-mobile-required-message",
+          "label": "Quote form missing mobile number message"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
           "name": "quote-pincode-label",
           "label": "Quote form PIN code label"
         },
@@ -104,6 +110,12 @@
           "valueType": "string",
           "name": "quote-pincode-placeholder",
           "label": "Quote form PIN code placeholder"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
+          "name": "quote-pincode-required-message",
+          "label": "Quote form missing PIN code message"
         },
         {
           "component": "text",

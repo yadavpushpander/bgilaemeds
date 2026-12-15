@@ -67,7 +67,7 @@ function buildQuoteForm(termsLink, settings) {
     <label>
       <span></span>
       <input name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national"
-        maxlength="10">
+        maxlength="10" required>
     </label>
     <label>
       <span></span>
@@ -83,12 +83,37 @@ function buildQuoteForm(termsLink, settings) {
 
   [
     ['name', 'Your Name', 'Name as per PAN card'],
-    ['mobile', 'Your Mobile Number (optional)', 'Enter Registered Mobile Number'],
+    ['mobile', 'Your Mobile Number', 'Enter Registered Mobile Number'],
     ['pincode', 'Your Pincode', 'Enter Your Pincode Number'],
   ].forEach(([key, label, placeholder]) => {
     const input = form.elements.namedItem(key);
     input.closest('label').querySelector('span').textContent = copy(`${key}-label`, label);
     input.placeholder = copy(`${key}-placeholder`, placeholder);
+  });
+
+  [
+    ['mobile', 'Please enter your mobile number.'],
+    ['pincode', 'Please enter your PIN code.'],
+  ].forEach(([key, fallback]) => {
+    const input = form.elements.namedItem(key);
+    const message = document.createElement('small');
+    message.className = 'hero-product-required-message';
+    message.id = `quote-${key}-${crypto.randomUUID()}`;
+    message.textContent = copy(`${key}-required-message`, fallback);
+    message.hidden = true;
+    input.after(message);
+    input.addEventListener('invalid', () => {
+      if (!input.validity.valueMissing) return;
+      input.setCustomValidity(message.textContent);
+      input.setAttribute('aria-describedby', message.id);
+      message.hidden = false;
+    });
+    input.addEventListener('input', () => {
+      if (!input.validity.valueMissing) {
+        message.hidden = true;
+        input.removeAttribute('aria-describedby');
+      }
+    });
   });
 
   const consent = form.querySelector('.hero-product-quote-consent');
@@ -114,7 +139,7 @@ function buildQuoteForm(termsLink, settings) {
     consent.replaceWith(consentRow);
   }
   if (termsLink) {
-    termsLink.textContent = copy('terms-label', termsLink.textContent );
+    termsLink.textContent = copy('terms-label', termsLink.textContent);
     termsLink.classList.add('hero-product-quote-terms');
     const consentRow = form.querySelector('.hero-product-quote-consent');
     if (termsLabelPattern.test(consentLabel) || consentLabel === termsLink.textContent) {
@@ -154,7 +179,6 @@ function buildQuoteForm(termsLink, settings) {
       form.elements.namedItem(key).setCustomValidity(pattern.test(payload[key]) ? '' : error);
     });
     if (!form.reportValidity()) return;
-    if (!payload.mobile) delete payload.mobile;
 
     button.disabled = true;
     status.textContent = '';
