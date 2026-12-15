@@ -84,6 +84,12 @@
         {
           "component": "text",
           "valueType": "string",
+          "name": "quote-name-required-message",
+          "label": "Quote form missing name message (optional)"
+        },
+        {
+          "component": "text",
+          "valueType": "string",
           "name": "quote-mobile-label",
           "label": "Quote form mobile label"
         },
@@ -92,12 +98,6 @@
           "valueType": "string",
           "name": "quote-mobile-placeholder",
           "label": "Quote form mobile placeholder"
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "quote-mobile-required-message",
-          "label": "Quote form missing mobile number message"
         },
         {
           "component": "text",
@@ -115,7 +115,7 @@
           "component": "text",
           "valueType": "string",
           "name": "quote-pincode-required-message",
-          "label": "Quote form missing PIN code message"
+          "label": "Quote form missing PIN code message (optional)"
         },
         {
           "component": "text",

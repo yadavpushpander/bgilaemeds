@@ -67,7 +67,7 @@ function buildQuoteForm(termsLink, settings) {
     <label>
       <span></span>
       <input name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national"
-        maxlength="10" required>
+        maxlength="10">
     </label>
     <label>
       <span></span>
@@ -83,7 +83,7 @@ function buildQuoteForm(termsLink, settings) {
 
   [
     ['name', 'Your Name', 'Name as per PAN card'],
-    ['mobile', 'Your Mobile Number', 'Enter Registered Mobile Number'],
+    ['mobile', 'Your Mobile Number (optional)', 'Enter Registered Mobile Number'],
     ['pincode', 'Your Pincode', 'Enter Your Pincode Number'],
   ].forEach(([key, label, placeholder]) => {
     const input = form.elements.namedItem(key);
@@ -92,7 +92,7 @@ function buildQuoteForm(termsLink, settings) {
   });
 
   [
-    ['mobile', 'Please enter your mobile number.'],
+    ['name', 'Please enter your name.'],
     ['pincode', 'Please enter your PIN code.'],
   ].forEach(([key, fallback]) => {
     const input = form.elements.namedItem(key);
@@ -103,13 +103,13 @@ function buildQuoteForm(termsLink, settings) {
     message.hidden = true;
     input.after(message);
     input.addEventListener('invalid', () => {
-      if (!input.validity.valueMissing) return;
+      if (input.value.trim()) return;
       input.setCustomValidity(message.textContent);
       input.setAttribute('aria-describedby', message.id);
       message.hidden = false;
     });
     input.addEventListener('input', () => {
-      if (!input.validity.valueMissing) {
+      if (input.value.trim()) {
         message.hidden = true;
         input.removeAttribute('aria-describedby');
       }
@@ -179,6 +179,7 @@ function buildQuoteForm(termsLink, settings) {
       form.elements.namedItem(key).setCustomValidity(pattern.test(payload[key]) ? '' : error);
     });
     if (!form.reportValidity()) return;
+    if (!payload.mobile) delete payload.mobile;
 
     button.disabled = true;
     status.textContent = '';
