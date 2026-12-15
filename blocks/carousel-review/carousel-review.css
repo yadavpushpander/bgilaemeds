@@ -232,3 +232,21 @@
     flex-basis: calc((100% - 30px) / 4);
   }
 }
+
+/* phones: card 10px from the screen edges, quote 14px / 21px grey, as on the live site */
+@media (width < 600px) {
+  main .section > .carousel-review-wrapper {
+    padding-inline: 10px;
+  }
+
+  /* 410px card, the next one peeks in on the right */
+  .carousel-review .carousel-review-slides>li {
+    flex-basis: calc(100% - 10px);
+  }
+
+  .carousel-review.block .carousel-review-slide .carousel-review-quote {
+    color: var(--text-color);
+    font-size: var(--bajaj-font-size-mobile-body-3);
+    line-height: 21px;
+  }
+}

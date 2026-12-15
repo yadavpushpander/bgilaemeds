@@ -216,8 +216,7 @@ header .nav-tool-button {
   position: relative;
   box-sizing: border-box;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   width: 32px;
   height: 32px;
   padding: 0;
@@ -231,18 +230,23 @@ header .nav-tool-button[aria-expanded='true'] {
   background-color: var(--bajaj-color-overlay-text-10);
 }
 
+/* icons keep live's sprite size (drawn in a 35px box from the button's top-left), also on
+   mobile where the button is 32px; each SVG is scaled to live's drawn size */
 header .nav-tool-button img {
   --icon-scale: 1;
+  --icon-x: 0px;
+  --icon-y: 0px;
 
   display: block;
   flex: none;
-  width: calc(100% * var(--icon-scale));
-  height: calc(100% * var(--icon-scale));
+  align-self: flex-start;
+  width: 35px;
+  height: 35px;
   max-width: none;
   margin: 0;
+  transform: translate(var(--icon-x), var(--icon-y)) scale(var(--icon-scale));
 }
 
-/* the SVGs draw bigger than live's sprite icons: scale each to live's drawn size */
 header .nav-tool-button img[src*='icon-bell'] { --icon-scale: 0.82; }
 header .nav-tool-button img[src*='icon-cart'] { --icon-scale: 0.93; }
 header .nav-tool-button img[src*='icon-user'] { --icon-scale: 0.86; }
@@ -250,20 +254,22 @@ header .nav-tool-button img[src*='icon-menu'] { --icon-scale: 1.05; }
 
 header .nav-tool-button img[src*='icon-wishlist'] {
   --icon-scale: 0.71;
-
-  margin-top: 2px;
+  --icon-y: 1px;
 }
 
 header .nav-tool-button img[src*='icon-search'] {
   --icon-scale: 0.81;
-
-  margin: 4px 0 0 4px;
+  --icon-x: 2px;
+  --icon-y: 1px;
 }
 
 header .nav-tool-button img[src*='translate'],
 header .nav-tool-button img[src*='transalate'] {
+  align-self: center;
   width: 20px;
   height: 20px;
+  margin: auto;
+  transform: none;
 }
 
 header .nav-popup {

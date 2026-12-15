@@ -239,3 +239,10 @@ main .columns-promo .columns-promo-cta a:any-link:focus-visible {
     justify-content: flex-start;
   }
 }
+
+/* phones: 25px above and below the promo card, as on the live site */
+@media (width < 900px) {
+  main > .section.columns-promo-container {
+    padding-block: 25px;
+  }
+}

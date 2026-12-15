@@ -101,10 +101,11 @@
   list-style-type: disc;
 }
 
+/* phones: 14px / 19.6px, same as the live site */
 .cards-product .cards-product-card-body li {
   margin: 0 0 10px;
-  font-size: var(--bajaj-font-size-caption);
-  line-height: 13.6px;
+  font-size: var(--bajaj-font-size-mobile-body-3);
+  line-height: 19.6px;
   color: var(--text-color);
 }
 
@@ -236,6 +237,8 @@
 
   .cards-product .cards-product-card-body li {
     margin-bottom: 12px;
+    font-size: var(--bajaj-font-size-caption);
+    line-height: 13.6px;
   }
 
   /* progress bar sits 54px below the cards, as in the source */
@@ -354,22 +357,57 @@ main>.section:has(.cards-product.product-card-carousel) {
   color: var(--bajaj-color-white);
 }
 
+/* phones: same as the live site (.card: 50px from the arrows, 25px 27px padding, 10px corners) */
 @media (width < 600px) {
   main>.section:has(.cards-product.product-card-carousel)>.cards-product-wrapper {
-    padding-inline: 18px;
+    padding-inline: 24px;
   }
 
   .cards-product.product-card-carousel {
-    padding-inline: clamp(46px, 14vw, 72px);
+    padding-inline: 50px;
   }
 
+  /* each card keeps its own height, as on the live site */
   .cards-product.product-card-carousel .slider-track {
+    align-items: flex-start;
     padding-block: 0;
   }
 
   .cards-product.product-card-carousel .slider-track>li {
-    border-radius: 0;
+    padding: 25px 27px;
+    border-radius: var(--radius-m);
     box-shadow: none;
+  }
+
+  .cards-product.product-card-carousel .cards-product-card-image img {
+    width: 150px;
+    height: 116px;
+  }
+
+  .cards-product.product-card-carousel .cards-product-card-body {
+    gap: 0;
+    padding-top: 15px;
+  }
+
+  .cards-product.product-card-carousel .cards-product-card-body h3 {
+    margin-bottom: 12px;
+    font-size: var(--bajaj-font-size-mobile-body-1);
+    line-height: normal;
+  }
+
+  .cards-product.product-card-carousel .cards-product-card-body p {
+    padding: 14px;
+    color: var(--bajaj-color-neutral-555);
+    line-height: 21px;
+  }
+
+  .cards-product.product-card-carousel .cards-product-card-actions {
+    padding-top: 15px;
+  }
+
+  .cards-product.product-card-carousel .cards-product-card-actions a:any-link {
+    padding: 11px;
+    line-height: normal;
   }
 }
 

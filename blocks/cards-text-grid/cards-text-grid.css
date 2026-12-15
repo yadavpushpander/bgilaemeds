@@ -47,6 +47,11 @@
   color: var(--bajaj-color-black);
 }
 
+/* a bold run inside the heading stays at the heading weight (700), as on the live site */
+.cards-text-grid .cards-text-grid-card-body h3 :is(strong, b) {
+  font-weight: inherit;
+}
+
 .cards-text-grid .cards-text-grid-card-body p {
   margin: 0;
   font-family: var(--body-font-family);

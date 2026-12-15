@@ -66,8 +66,9 @@
   display: none;
 }
 
+/* phones: 126px tiles, image centred with 10px each side, as on the live site */
 .tabs-video .tabs-video-items>li {
-  flex: 0 0 108px;
+  flex: 0 0 126px;
   min-width: 0;
   scroll-snap-align: start;
 }
@@ -81,7 +82,7 @@
   position: relative;
   width: 106px;
   height: 106px;
-  margin: 0 1px;
+  margin: 0 10px;
   border-radius: 50%;
   overflow: hidden;
   line-height: 0;
@@ -384,5 +385,16 @@ main .section.tabs-video-container > .default-content-wrapper + .tabs-video-wrap
 
   .tabs-video .tabs-video-list {
     margin-bottom: 30px;
+  }
+}
+
+/* phones: live .ctaDiv sits 20px under the heading; View All is a 78x26 pill */
+@media (width < 600px) {
+  main .section .default-content-wrapper .tabs-video-actions {
+    margin-top: 8px;
+  }
+
+  main .section.dark .default-content-wrapper .tabs-video-actions p > a.cta-link {
+    padding: 6px 14px;
   }
 }
