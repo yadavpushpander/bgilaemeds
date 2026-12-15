@@ -102,19 +102,29 @@ function buildQuoteForm(termsLink, settings) {
     message.textContent = copy(`${key}-required-message`, fallback);
     message.hidden = true;
     input.after(message);
-    input.addEventListener('invalid', () => {
+    input.addEventListener('invalid', (event) => {
       if (input.value.trim()) return;
-      input.setCustomValidity(message.textContent);
+      event.preventDefault();
+      input.setAttribute('aria-invalid', 'true');
       input.setAttribute('aria-describedby', message.id);
       message.hidden = false;
+      if (form.querySelector('input:invalid') === input) input.focus();
     });
     input.addEventListener('input', () => {
       if (input.value.trim()) {
         message.hidden = true;
         input.removeAttribute('aria-describedby');
+        input.removeAttribute('aria-invalid');
       }
     });
   });
+
+  // Keep the browser from showing a second error over the first inline message.
+  form.addEventListener('invalid', (event) => {
+    if (form.querySelector('input:invalid')?.getAttribute('aria-invalid') === 'true') {
+      event.preventDefault();
+    }
+  }, true);
 
   const consent = form.querySelector('.hero-product-quote-consent');
   const consentLabel = copy('consent-label', 'I consent to sharing my details to get a quote.');
