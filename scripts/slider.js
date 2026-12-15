@@ -33,10 +33,11 @@ function cloneItem(item) {
  *   moved back onto the real items after each scroll, so there is never an end
  * @param {number|function(): number} [opts.swipeStep] items moved by one trackpad swipe:
  *   each horizontal swipe glides a whole step (source .mousescrollSlide wheel handler)
+ * @param {function(): number} [opts.progressStep] items per progress segment
  * @returns {Element} the controls element
  */
 export default function initSlider(block, track, {
-  label = 'Slider', dots = false, loop = false, swipeStep = 0,
+  label = 'Slider', dots = false, loop = false, swipeStep = 0, progressStep,
 } = {}) {
   track.classList.add('slider-track');
   track.setAttribute('tabindex', '0');
@@ -148,7 +149,8 @@ export default function initSlider(block, track, {
       }
       return;
     }
-    const perPage = size > 0 ? Math.max(1, Math.floor((width + 1) / size)) : count;
+    const perPage = progressStep?.()
+      || (size > 0 ? Math.max(1, Math.floor((width + 1) / size)) : count);
     const pages = overflow ? Math.max(1, Math.ceil(count / Math.max(perPage, 1))) : 1;
     let page = pages - 1;
     if (looping) {

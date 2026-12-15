@@ -25,9 +25,36 @@ function tagReviewFields(content) {
   });
 }
 
+function reviewStep() {
+  return window.innerWidth >= 600 ? 2 : 1;
+}
+
+function enableAutoplay(block, slides) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let timer;
+  const schedule = () => {
+    clearTimeout(timer);
+    if (reducedMotion.matches || !block.isConnected) return;
+    timer = setTimeout(() => {
+      if (!document.hidden && block.dataset.overflow === 'true'
+        && !slides.matches(':active, .is-dragging')) {
+        const gap = parseFloat(getComputedStyle(slides).columnGap) || 0;
+        const size = slides.firstElementChild.getBoundingClientRect().width + gap;
+        slides.scrollBy({ left: reviewStep() * size, behavior: 'smooth' });
+      }
+      schedule();
+    }, 10000);
+  };
+  reducedMotion.addEventListener('change', schedule);
+  // Restart the countdown from the last movement, including touch momentum.
+  slides.addEventListener('scroll', schedule, { passive: true });
+  slides.addEventListener('pointerup', schedule);
+  schedule();
+}
+
 /**
  * Customer review slides (avatar | title, quote, name, city, rating, date),
- * several visible at once in a horizontal slider with a progress bar.
+ * up to four visible at once in a horizontal slider with a progress bar.
  * @param {Element} block the block element
  */
 export default function decorate(block) {
@@ -68,7 +95,8 @@ export default function decorate(block) {
   initSlider(block, slides, {
     label: 'Customer reviews',
     loop: true,
-    // source slidesToScroll 2 on desktop, one review below
-    swipeStep: () => (window.innerWidth > 1030 ? 2 : 1),
+    swipeStep: reviewStep,
+    progressStep: reviewStep,
   });
+  enableAutoplay(block, slides);
 }
