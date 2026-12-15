@@ -390,6 +390,15 @@ main .section.tabs-video-container > .default-content-wrapper + .tabs-video-wrap
 
 /* phones: live .ctaDiv sits 20px under the heading; View All is a 78x26 pill */
 @media (width < 600px) {
+  /* live .insuransesamjoSec: 25px padding, heading on its own row, toggle + View All under it */
+  main .section.tabs-video-container {
+    padding-block: 25px;
+  }
+
+  main .section .default-content-wrapper:has(> .tabs-video-actions) > h2 {
+    flex-basis: 100%;
+  }
+
   main .section .default-content-wrapper .tabs-video-actions {
     margin-top: 8px;
   }

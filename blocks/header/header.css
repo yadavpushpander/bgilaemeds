@@ -272,6 +272,31 @@ header .nav-tool-button img[src*='transalate'] {
   transform: none;
 }
 
+/* phones: live logo is 130x46; live sets the icon row to 36px buttons and shrinks it with zoom: 89% (.rightIcon),
+   so the icons draw 11% smaller than the sprite size and the row is 235px wide */
+@media (width <= 760px) {
+  /* live .moblogo: 130x46, header 66px tall */
+  header .nav-brand img {
+    width: 130px;
+    height: 46px;
+  }
+
+  header .nav-tools {
+    zoom: 0.89;
+  }
+
+  header .nav-tool-button {
+    width: 36px;
+    height: 36px;
+  }
+
+  header .nav-tool-button img[src*='translate'],
+  header .nav-tool-button img[src*='transalate'] {
+    width: 26px;
+    height: 26px;
+  }
+}
+
 header .nav-popup {
   display: none;
   position: fixed;

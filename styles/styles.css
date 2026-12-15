@@ -134,7 +134,7 @@
   --content-gutter: 24px;
 
   /* Header (53px from 1200px up, see below) */
-  --nav-height: 63px;
+  --nav-height: 64px;
 
   /* Font weights */
   --bajaj-font-weight-regular: 400;
@@ -382,6 +382,13 @@ body.appear {
 
 header {
   height: var(--nav-height);
+}
+
+/* phones: live header is 66px (130x46 logo + 10px padding) */
+@media (width <=760px) {
+  :root {
+    --nav-height: 66px;
+  }
 }
 
 @media (width >=1200px) {
@@ -724,7 +731,7 @@ main .section:is(.cards-image-container, .cards-icon-link-container, .tabs-tools
   }
 }
 
-@media (width > 760px) and (width <= 1024px) {
+@media (width > 760px) and (width <=1024px) {
   main .section:is(.cards-image-container, .cards-icon-link-container, .tabs-tools-container, .tabs-video-container, .carousel-review-container, .cards-product-container:not(.product-card-carousel)) .default-content-wrapper h2 {
     font-size: var(--bajaj-font-size-desktop-heading-5);
   }
@@ -827,7 +834,7 @@ main .section.dark-blue-gradient {
 }
 
 /* live .bread_menu_item: 24px sides at 1024px and below, one line */
-@media (width <= 1024px) {
+@media (width <=1024px) {
   main .section.dark-blue-gradient {
     padding: 5px 24px;
   }
@@ -1113,7 +1120,7 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
 }
 
 /* ===== phones: same as the live site at 440px ===== */
-@media (width <= 760px) {
+@media (width <=760px) {
   main .section:not(.table-bordered-container) .default-content-wrapper h2 {
     line-height: normal;
   }
@@ -1146,7 +1153,7 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
     margin-bottom: 0;
   }
 
-  main .section.cards-text-grid-container > .cards-text-grid-wrapper {
+  main .section.cards-text-grid-container>.cards-text-grid-wrapper {
     margin-top: 0;
   }
 
@@ -1182,7 +1189,7 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
     align-items: flex-start;
   }
 
-  main .section.light-grey .default-content-wrapper p:has(> a + a) > a:any-link {
+  main .section.light-grey .default-content-wrapper p:has(> a + a)>a:any-link {
     padding: 10px 25px;
     line-height: normal;
   }
