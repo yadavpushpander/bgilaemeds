@@ -134,7 +134,7 @@
   --content-gutter: 24px;
 
   /* Header (53px from 1200px up, see below) */
-  --nav-height: 63px;
+  --nav-height: 64px;
 
   /* Font weights */
   --bajaj-font-weight-regular: 400;
@@ -382,6 +382,13 @@ body.appear {
 
 header {
   height: var(--nav-height);
+}
+
+/* phones: live header is 66px (130x46 logo + 10px padding) */
+@media (width <=760px) {
+  :root {
+    --nav-height: 66px;
+  }
 }
 
 @media (width >=1200px) {
@@ -724,7 +731,7 @@ main .section:is(.cards-image-container, .cards-icon-link-container, .tabs-tools
   }
 }
 
-@media (width > 760px) and (width <= 1024px) {
+@media (width > 760px) and (width <=1024px) {
   main .section:is(.cards-image-container, .cards-icon-link-container, .tabs-tools-container, .tabs-video-container, .carousel-review-container, .cards-product-container:not(.product-card-carousel)) .default-content-wrapper h2 {
     font-size: var(--bajaj-font-size-desktop-heading-5);
   }
@@ -801,11 +808,6 @@ main .section.wide .default-content-wrapper p {
   line-height: normal;
 }
 
-/* accessibility: the muted intro needs more ink on the light-blue band (WCAG AA 4.5:1) */
-main .section.wide.light-blue .default-content-wrapper p {
-  color: rgb(19 22 25 / 80%);
-}
-
 main .section.wide>.default-content-wrapper+div {
   margin-top: 20px;
 }
@@ -828,8 +830,22 @@ main .section.blue-gradient {
 
 main .section.dark-blue-gradient {
   background: var(--gradient-dark-blue);
-  /* padding: 10px 0 5px; */
   padding: 10px 160px 5px;
+}
+
+/* live .bread_menu_item: 24px sides at 1024px and below, one line */
+@media (width <=1024px) {
+  main .section.dark-blue-gradient {
+    padding: 5px 24px;
+  }
+
+  main .section.dark-blue-gradient ul {
+    flex-wrap: nowrap;
+  }
+
+  main .section.dark-blue-gradient li {
+    white-space: nowrap;
+  }
 }
 
 main .section.teal-gradient {
@@ -1101,4 +1117,80 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:hover {
 .slider-track.is-dragging {
   cursor: grabbing;
   user-select: none;
+}
+
+/* ===== phones: same as the live site at 440px ===== */
+@media (width <=760px) {
+  main .section:not(.table-bordered-container) .default-content-wrapper h2 {
+    line-height: normal;
+  }
+
+  /* table bands (live .compare-title / .compare-subtitle) */
+  main .section.table-bordered-container .default-content-wrapper h2 {
+    margin-bottom: 0;
+    padding-inline: 12px;
+  }
+
+  main .section.table-bordered-container .default-content-wrapper p {
+    margin: 0;
+    padding: 24px 14px 0;
+    color: var(--bajaj-color-neutral-555);
+    font-size: var(--bajaj-font-size-mobile-body-3);
+    line-height: 1.6;
+  }
+
+  /* live .heading2: 16px under the title, then 32px to the cards (margins collapse) */
+  main .section.cards-big-number-container .default-content-wrapper h2 {
+    margin-bottom: 48px;
+  }
+
+  main .section.cards-accent-container .default-content-wrapper h2 {
+    margin-bottom: 0;
+  }
+
+  /* live .incExcTitle: intro right under the title, 20px to the first point */
+  main .section.cards-text-grid-container .default-content-wrapper h2 {
+    margin-bottom: 0;
+  }
+
+  main .section.cards-text-grid-container>.cards-text-grid-wrapper {
+    margin-top: 0;
+  }
+
+  main .section.cards-text-grid-container .default-content-wrapper p {
+    margin-bottom: 0;
+  }
+
+  main .section.tabs-guide-container .default-content-wrapper h2 {
+    color: var(--ink-color);
+    font-weight: var(--bajaj-font-weight-regular);
+    text-transform: none;
+  }
+
+  main .section.tabs-faq-container .default-content-wrapper h2 {
+    font-weight: var(--bajaj-font-weight-regular);
+    line-height: 23px;
+  }
+
+  /* 16px intro copy: 22.4px lines */
+  main .section:is(.light-grey, .tabs-tools-container, .cards-icon-link-container) .default-content-wrapper p {
+    line-height: 1.4;
+  }
+
+  /* Download button: 147x41 pill */
+  main .section.cards-icon-link-container .default-content-wrapper p>a.cta-link {
+    padding: 12px 36px;
+    border-radius: var(--radius-m);
+  }
+
+  /* popular searches pills: one per row, as on the live site */
+  main .section.light-grey .default-content-wrapper p:has(> a + a) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  main .section.light-grey .default-content-wrapper p:has(> a + a)>a:any-link {
+    padding: 10px 25px;
+    line-height: normal;
+  }
 }

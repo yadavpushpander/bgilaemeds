@@ -66,7 +66,9 @@ main .accordion-features :is(.accordion-features-cta a, a.accordion-features-cta
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding-right: 33px;
+
+  /* phones: 326px text column beside the chevron, as on the live site */
+  padding-right: 46px;
   cursor: pointer;
   list-style: none;
 }
@@ -163,6 +165,10 @@ main .accordion-features :is(.accordion-features-cta a, a.accordion-features-cta
 @media (width >=900px) {
   .accordion-features {
     padding: 31px 45px;
+  }
+
+  .accordion-features details summary {
+    padding-right: 33px;
   }
 
   main .accordion-features :is(.accordion-features-cta a, a.accordion-features-cta):any-link {

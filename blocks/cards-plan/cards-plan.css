@@ -557,6 +557,9 @@ main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .cards-plan .sli
     --plan-img-mb: -90px;
     --plan-dots-offset: 32px;
 
+    /* 23px under the dots, as on the live site */
+    --plan-slider-mb: 30px;
+
     margin-top: 0;
     border-radius: 0;
   }
@@ -596,5 +599,39 @@ main .section.blue-gradient.centered:has(> .cards-plan-wrapper) .cards-plan .sli
   100% {
     transform: translateX(0);
     opacity: 1;
+  }
+}
+
+/* phones: live .iconBoxes / .contentHeading - 36x42 icon hangs beside a 22px title row,
+   12px from the last point to the button */
+@media (width <=820px) {
+  .cards-plan .cards-plan-card-header {
+    align-items: flex-start;
+    gap: 24px;
+    height: 32px;
+    min-height: 0;
+  }
+
+  .cards-plan .cards-plan-card-header .cards-plan-card-image {
+    flex: 0 0 36px;
+    height: 32px;
+  }
+
+  .cards-plan .cards-plan-card-header .cards-plan-card-image img {
+    width: 36px;
+    height: 42px;
+  }
+
+  .cards-plan .cards-plan-card-header h3 {
+    margin-top: 11px;
+  }
+
+  .cards-plan .cards-plan-card-header .cards-plan-wishlist {
+    margin-top: -2px;
+  }
+
+  .cards-plan .cards-plan-card-body p:last-child:has(a):not(.cards-plan-badge),
+  .cards-plan .cards-plan-card-body .prosemirror-editor:last-child p:has(a):not(.cards-plan-badge) {
+    padding-top: 12px;
   }
 }

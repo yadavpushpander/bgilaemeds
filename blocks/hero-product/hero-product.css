@@ -376,7 +376,7 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
   }
 
   main .section.blue-gradient.split>.hero-product-wrapper+.accordion-features-wrapper {
-    margin-top: 12px;
+    margin-top: 0px;
     padding-inline: 10px;
   }
 }
