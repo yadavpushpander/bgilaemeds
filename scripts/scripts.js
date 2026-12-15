@@ -11,7 +11,7 @@ import {
   loadCSS,
 } from './aem.js';
 // login session: sign-in return, and guests on cart / dashboard pages sign in first
-import './session.js';
+import { getApiAccess } from './session.js';
 // marks a visitor's first visit (sticky quote bar and scroll popup show only then)
 import './first-visit.js';
 // environment values: VAPT globals and the Launch build (prod or dev / UAT)
@@ -235,6 +235,8 @@ function loadAnalyticsOnInteraction() {
 }
 
 async function loadPage() {
+  // Start configuration and token retrieval without blocking rendering.
+  getApiAccess().catch(() => {}); // Wishlist retries if startup fails.
   await loadEager(document);
   await loadLazy(document);
   loadDelayed();

@@ -1,3 +1,5 @@
+import { getMetadata } from './aem.js';
+
 /*
  * Login session, matching the live site (BGEN session spec):
  * - a visitor is logged in when the sign-in page (OTP validation) has stored `userId` in
@@ -19,7 +21,8 @@
 export const signInUrl = 'https://www.bajajgeneralinsurance.com/customer-signin.html';
 export const dashboardUrl = 'https://www.bajajgeneralinsurance.com/myprofile/';
 const redirectKey = 'redirectAfterLogin';
-const sessionKeys = ['userId', 'mobileNumber', 'userDetails', 'Uniquekey', 'encrypted'];
+const sessionKeys = ['userId', 'mobileNumber', 'userDetails', 'Uniquekey', 'encrypted',
+  'external_access_token', 'external_access_token_expiry'];
 const cookieKeys = ['auth_token', 'mobileNumber', 'profileName', 'profileFullName'];
 const protectedPaths = /^\/(cart|myprofile|dashboard)(\.html|\/)?$/i;
 const testParam = 'test-login';
@@ -43,6 +46,72 @@ function writeSession(key, value) {
   } catch {
     // Storage may be unavailable (private mode); the visitor stays logged out.
   }
+}
+
+const tokenKey = 'external_access_token';
+const expiryKey = 'external_access_token_expiry';
+const productionUrl = 'https://webapi.bajajgeneral.com/';
+let pending;
+let configuredUrl;
+
+export function clearApiToken() {
+  writeSession(tokenKey, null);
+  writeSession(expiryKey, null);
+}
+
+async function requestToken(apiUrl) {
+  const clientId = getMetadata('client-id').trim();
+  const clientSecret = getMetadata('client-secret').trim();
+  if (!clientId || !clientSecret) throw new Error('Missing Bajaj client metadata.');
+  const url = new URL('BagicWCMCommon/BagicWCMCommon/Common/Api/getAccessToken', apiUrl);
+  const response = await fetch(url, {
+    method: 'POST',
+    redirect: 'error',
+    headers: {
+      'Content-Type': 'application/json',
+      BusinessCorelationId: crypto.randomUUID(),
+    },
+    body: JSON.stringify({
+      clientId,
+      clientSecret,
+      mobileNumber: getMetadata('mobile-number').trim() || 'Qjv0NN8v2vujCBJMrl6GRA==',
+      wlFlow: 'signup',
+      grantType: '',
+    }),
+  });
+  if (!response.ok) throw new Error(`Bajaj token request failed (${response.status}).`);
+  return response.json();
+}
+
+async function loadAccess() {
+  const cached = readSession(tokenKey);
+  const expiry = readSession(expiryKey);
+  if (configuredUrl && cached && (!expiry || Number(expiry) > Date.now())) {
+    return { apiUrl: configuredUrl, accessToken: cached };
+  }
+  clearApiToken();
+  const domain = getMetadata('bajaj-domain').trim() || 'https://www.bajajgeneralinsurance.com/';
+  const configUrl = new URL('/bin/api/v2/bagicConfigServlet.json', domain);
+  const config = await fetch(configUrl, { cache: 'no-store' });
+  if (!config.ok) throw new Error(`Bajaj configuration failed (${config.status}).`);
+  const { apiUrl } = await config.json();
+  if (apiUrl !== productionUrl) throw new Error('Unexpected Bajaj API domain.');
+
+  const { accessToken, expiresIn } = await requestToken(apiUrl);
+  if (typeof accessToken !== 'string' || !accessToken.trim()) {
+    throw new Error('Invalid Bajaj API configuration or token.');
+  }
+  if (Number(expiresIn) > 0) {
+    writeSession(expiryKey, String(Date.now() + Number(expiresIn) * 1000));
+  }
+  writeSession(tokenKey, accessToken);
+  configuredUrl = apiUrl;
+  return { apiUrl, accessToken };
+}
+
+export function getApiAccess() {
+  pending ||= loadAccess().finally(() => { pending = null; });
+  return pending;
 }
 
 export function getCookie(name) {

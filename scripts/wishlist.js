@@ -1,8 +1,10 @@
 import { loadScript } from './aem.js';
-import { getSession, getUserId, goToSignIn } from './session.js';
+import {
+  clearApiToken, getApiAccess, getSession, getUserId, goToSignIn,
+} from './session.js';
 
 const pendingKey = 'bgen-wishlist:pending';
-const apiUrl = 'https://webapi.bajajgeneral.com/BagicWCMCommon/BagicWCMCoreService/Api';
+const apiPath = 'BagicWCMCommon/BagicWCMCoreService/Api';
 const basketRows = ['healthRow', 'motorRow', 'travelRow', 'petRow', 'homeRow', 'cyberRow'];
 const liveHost = 'www.bajajgeneralinsurance.com';
 let pendingRead;
@@ -42,7 +44,7 @@ function readPending() {
 
 async function getEncryption(deleting) {
   if (!window.EAEService && window.location.hostname === liveHost) {
-    // Reuse the live client's crypto and token setup on its own origin.
+    // Reuse the live client's crypto setup on its own origin.
     clientLoad ||= (window.CryptoJS
       ? Promise.resolve()
       : loadScript('https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js'))
@@ -58,29 +60,20 @@ async function getEncryption(deleting) {
   return crypto;
 }
 
-async function request(operation, correlationId, payload, deleting = false) {
+async function request(operation, payload, deleting = false) {
   const crypto = await getEncryption(deleting);
 
-  let token;
-  if (deleting) {
-    const response = await fetch('/bin/api/v2/getAccessToken.json', { credentials: 'same-origin' });
-    if (!response.ok) throw new Error('Could not retrieve the Bajaj access token.');
-    token = (await response.json()).accessToken;
-  } else {
-    token = sessionStorage.getItem('external_access_token')
-      || await window.getExternalAccessToken?.();
-  }
-  if (!token) throw new Error('Bajaj wishlist access token is unavailable.');
-
-  const response = await fetch(`${apiUrl}/${operation}`, {
+  const { apiUrl, accessToken } = await getApiAccess();
+  const response = await fetch(new URL(`${apiPath}/${operation}`, apiUrl), {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      Auth: `Bearer ${token}`,
-      BusinessCorelationId: correlationId,
+      Auth: `Bearer ${accessToken}`,
+      BusinessCorelationId: window.crypto.randomUUID(),
     },
     body: JSON.stringify({ payload: crypto.encrypt(JSON.stringify(payload)) }),
   });
+  if (response.status === 401) clearApiToken();
   if (!response.ok) throw new Error(`Wishlist request failed (${response.status}).`);
   const { Response } = await response.json();
   const result = JSON.parse(crypto.decrypt(Response));
@@ -96,7 +89,7 @@ function mobileNumber(session) {
 }
 
 async function retrieve(session) {
-  const result = await request('retrieveWishlist', 'DSSfrehre4566', {
+  const result = await request('retrieveWishlist', {
     mobileNumber: mobileNumber(session),
   });
   return basketRows.flatMap((key) => (result.basket?.[key] ?? []).map((row) => {
@@ -142,7 +135,7 @@ export async function addToWishlist(item) {
   const session = getSession();
   const clean = cleanItem(item);
   if (!session || !clean) return false;
-  const result = await request('addToWishlist', 'aqDHEH4455', {
+  const result = await request('addToWishlist', {
     mobileNumber: mobileNumber(session),
     customerName: session.name,
     source: 'Websales',
@@ -173,7 +166,7 @@ export async function removeFromWishlist(item) {
   if (saved?.wishlistBasketNo == null || saved.wishlistBasketRowNo == null) {
     throw new Error('The saved plan is missing its Bajaj basket identifiers.');
   }
-  await request('deleteFromWishlist', 'CSDGHRGWY53756', {
+  await request('deleteFromWishlist', {
     mobileNumber: mobileNumber(session),
     wishlistBasketNo: saved.wishlistBasketNo,
     wishlistBasketRowNo: saved.wishlistBasketRowNo,
