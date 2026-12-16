@@ -73,7 +73,6 @@ export default function decorate(block) {
   const controls = initSlider(block, slides, {
     label: 'Customer reviews',
     loop: true,
-    swipeStep: () => (window.innerWidth >= 900 ? reviewStep() : 0),
     progressStep: reviewStep,
   });
   initAutoplay(slides, controls, reviewStep);

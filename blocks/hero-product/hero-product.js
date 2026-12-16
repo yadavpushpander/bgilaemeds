@@ -314,4 +314,14 @@ export default function decorate(block) {
     moveInstrumentation(img, optimized.querySelector('img'));
     img.closest('picture').replaceWith(optimized);
   });
+
+  const images = block.querySelectorAll('.hero-product-image');
+  if (images.length && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        target.classList.toggle('in-view', isIntersecting);
+      });
+    });
+    images.forEach((image) => observer.observe(image));
+  }
 }

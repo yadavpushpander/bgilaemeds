@@ -491,6 +491,10 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
 /* source travel-scroll-left: 15s linear, translateX(100%) -> (-100%) of the
    text's own width, so it moves 2x its width every 15s like live */
 @media (prefers-reduced-motion: no-preference) {
+  .hero-product .hero-product-image.in-view img {
+    animation: hero-product-image-scroll 5s linear;
+  }
+
   main .section.blue-gradient.split>.hero-product-background {
     width: max-content;
     white-space: nowrap;
@@ -505,5 +509,21 @@ main .section.blue-gradient.split:has(> .hero-product-wrapper + .accordion-featu
 
   to {
     transform: translateX(-100%);
+  }
+}
+
+@keyframes hero-product-image-scroll {
+  0% {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(0);
+    opacity: 1;
   }
 }

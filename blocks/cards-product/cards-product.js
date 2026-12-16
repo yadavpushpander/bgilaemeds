@@ -60,8 +60,6 @@ export default function decorate(block) {
   const controls = initSlider(block, ul, {
     label: 'Products',
     loop: !isCarousel,
-    // Keep desktop paging and let smaller screens follow the trackpad.
-    swipeStep: isCarousel ? 0 : () => (window.innerWidth > 1030 ? 4 : 0),
   });
   if (isCarousel) return;
   initAutoplay(ul, controls);

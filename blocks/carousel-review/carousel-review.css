@@ -204,7 +204,7 @@
 
 @media (width >=900px) {
   .carousel-review .carousel-review-slides {
-    scroll-snap-type: x mandatory;
+    scroll-snap-type: none;
   }
 
   .carousel-review .carousel-review-slides>li {

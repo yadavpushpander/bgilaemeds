@@ -47,9 +47,13 @@
   scroll-snap-align: start;
 }
 
-@media (width < 900px) {
+.cards-product:not(.product-card-carousel) .slider-track {
+  scroll-snap-type: x proximity;
+}
+
+@media (width >= 900px) {
   .cards-product:not(.product-card-carousel) .slider-track {
-    scroll-snap-type: x proximity;
+    scroll-snap-type: none;
   }
 }
 
