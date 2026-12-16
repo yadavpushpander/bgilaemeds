@@ -14,7 +14,7 @@ import {
 import { getApiAccess } from './session.js';
 // marks a visitor's first visit (sticky quote bar and scroll popup show only then)
 import './first-visit.js';
-// environment values: VAPT globals and the Launch build (prod or dev / UAT)
+// Initialize VAPT globals from page metadata before decorating blocks.
 import './site-config.js';
 import { addPageSchema, addPlanListSchema } from './schema.js';
 import applySeoMeta from './seo-meta.js';

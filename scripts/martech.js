@@ -4,7 +4,7 @@
  *  2. GoTrust consent shim + cookie banner (privacyhub.bajajgeneral.com)
  *  3. Adobe Launch (Adobe Analytics, Web SDK, Audience Manager, and the Google /
  *     Facebook tags that Launch manages, which honour GoTrust consent mode),
- *     using the UAT build (see site-config.js)
+ *     using the launch-script page metadata
  *  4. New Relic browser monitoring (production only)
  *
  * Load order matches the live site: the data layer and the consent shim come first,
@@ -145,6 +145,7 @@ export function loadConsent() {
  * @returns {Promise<void>}
  */
 export async function loadLaunch() {
+  if (!MARTECH_CONFIG.launch) return;
   initDataLayer();
   await loadConsent();
   try {
