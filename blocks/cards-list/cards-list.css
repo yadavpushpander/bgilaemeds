@@ -111,10 +111,6 @@
 
 .cards-list .cards-list-body a:any-link {
   color: var(--bajaj-color-link-default);
-  text-decoration: none;
-}
-
-.cards-list .cards-list-body a:hover {
   text-decoration: underline;
 }
 

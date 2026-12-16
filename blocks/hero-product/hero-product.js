@@ -149,7 +149,7 @@ function buildQuoteForm(termsLink, settings) {
     consent.replaceWith(consentRow);
   }
   if (termsLink) {
-    termsLink.textContent = copy('terms-label', termsLink.textContent);
+    termsLink.textContent = copy('terms-label', termsLink.textContent.trim() || 'Terms of Use');
     termsLink.classList.add('hero-product-quote-terms');
     const consentRow = form.querySelector('.hero-product-quote-consent');
     if (termsLabelPattern.test(consentLabel) || consentLabel === termsLink.textContent) {

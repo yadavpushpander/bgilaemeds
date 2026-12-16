@@ -34,6 +34,7 @@ export default function decorate(block) {
       body.className = 'cards-list-body';
       moveInstrumentation(bodyCell, body);
       while (bodyCell.firstChild) body.append(bodyCell.firstChild);
+      body.querySelectorAll('a[href=""]').forEach((link) => link.replaceWith(...link.childNodes));
       body.querySelectorAll(':scope > ol, :scope > ul').forEach((list) => {
         list.classList.add(list.tagName === 'OL' ? 'cards-list-steps' : 'cards-list-points');
       });
