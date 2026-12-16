@@ -699,8 +699,9 @@ body.nav-drawer-open {
 
   @media (prefers-reduced-motion: no-preference) {
     header .nav-panel {
+      /* live opens and closes the menus with jQuery slideDown/slideUp('fast'): 200ms, swing */
       clip-path: inset(0 -40px 100%);
-      transition: clip-path 250ms ease, display 250ms allow-discrete;
+      transition: clip-path 200ms ease-in-out, display 200ms allow-discrete;
     }
 
     header .nav-drop-trigger[aria-expanded='true']+.nav-panel {
