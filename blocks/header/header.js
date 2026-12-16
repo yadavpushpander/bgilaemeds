@@ -132,7 +132,8 @@ function sheetToFragment(rows) {
         const items = rows.filter((r) => val(r, 'type') === 'popup-item' && val(r, 'menu') === val(t, 'label'));
         ul.append(sheetElement('li', {}, icon, sheetElement('ul', {}, ...items.map((i) => {
           if (val(i, 'link')) return sheetElement('li', {}, sheetElement('a', { href: val(i, 'link') }, val(i, 'label')));
-          if (val(i, 'image')) return sheetElement('li', {}, image(val(i, 'image'), ''));
+          // a row with both a label and an image (English + translate icon) is still a text choice
+          if (val(i, 'image') && !val(i, 'label')) return sheetElement('li', {}, image(val(i, 'image'), ''));
           return sheetElement('li', {}, val(i, 'label'));
         }))));
       } else {
