@@ -111,7 +111,7 @@
 
 .cards-list .cards-list-body a:any-link {
   color: var(--bajaj-color-link-default);
-  text-decoration: underline;
+  font-weight: var(--bajaj-font-weight-bold);
 }
 
 /* a single card spans the full width */

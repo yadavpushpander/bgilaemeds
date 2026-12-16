@@ -496,7 +496,7 @@ a:any-link {
 }
 
 :where(main p) a:any-link:where(:not([class])) {
-  text-decoration: underline;
+  font-weight: var(--bajaj-font-weight-bold);
 }
 
 a:hover {

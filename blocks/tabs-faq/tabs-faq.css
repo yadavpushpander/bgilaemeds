@@ -113,8 +113,7 @@
 
 .tabs-faq .tabs-faq-answer a:any-link {
   color: var(--bajaj-color-link-default);
-  font-weight: var(--bajaj-font-weight-regular);
-  text-decoration: underline;
+  font-weight: var(--bajaj-font-weight-bold);
 }
 
 @media (width > 760px) {
