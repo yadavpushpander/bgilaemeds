@@ -161,10 +161,39 @@ header .nav-group-title {
   padding: 10px 0;
 }
 
+/* live draws these from a sprite in a 39x47 box; each SVG is scaled to live's drawn glyph size */
 header .nav-group-title img {
+  --icon-scale: 1;
+
   flex: 0 0 auto;
-  width: auto;
+  width: 39px;
   height: 47px;
+  object-fit: contain;
+  transform: scale(var(--icon-scale));
+}
+
+header .nav-group-title img[src*='nav-icon-health'] { --icon-scale: 1.04; }
+header .nav-group-title img[src*='nav-icon-pet'] { --icon-scale: 0.86; }
+header .nav-group-title img[src*='nav-icon-other.'] { --icon-scale: 0.72; }
+header .nav-group-title img[src*='nav-icon-motor'] { --icon-scale: 0.98; }
+header .nav-group-title img[src*='nav-icon-home'] { --icon-scale: 0.9; }
+header .nav-group-title img[src*='nav-icon-travel'] { --icon-scale: 0.77; }
+header .nav-group-title img[src*='nav-icon-cyber'] { --icon-scale: 0.88; }
+header .nav-group-title img[src*='nav-icon-commercial'] { --icon-scale: 0.75; }
+header .nav-group-title img[src*='nav-icon-employee'] { --icon-scale: 0.82; }
+header .nav-group-title img[src*='nav-icon-marine'] { --icon-scale: 0.84; }
+header .nav-group-title img[src*='nav-icon-engineering'] { --icon-scale: 1.05; }
+header .nav-group-title img[src*='nav-icon-legal'] { --icon-scale: 0.77; }
+header .nav-group-title img[src*='nav-icon-rural'] { --icon-scale: 0.87; }
+header .nav-group-title img[src*='nav-icon-creditscore'] { --icon-scale: 0.77; }
+header .nav-group-title img[src*='nav-icon-otherrenewal'] { --icon-scale: 0.91; }
+header .nav-group-title img[src*='nav-icon-cattle'] { --icon-scale: 0.95; }
+header .nav-group-title img[src*='nav-icon-support'] { --icon-scale: 1.04; }
+header .nav-group-title img[src*='nav-icon-agent'] { --icon-scale: 0.94; }
+
+/* the two-wheeler icon is wider on live (60x47 box) */
+header .nav-group-title img[src*='nav-icon-twowheeler'] {
+  width: 60px;
 }
 
 header .nav-group-label {
@@ -315,6 +344,24 @@ header .nav-tool-button[aria-expanded='true']+.nav-popup {
   display: block;
 }
 
+/* bell and language popups slide down/up like live (jQuery slideDown('fast') = 200ms) */
+@media (prefers-reduced-motion: no-preference) {
+  header :is(.nav-popup-card, .nav-popup-choices) {
+    clip-path: inset(0 -50px 100%);
+    transition: clip-path 200ms ease-in-out, display 200ms allow-discrete;
+  }
+
+  header .nav-tool-button[aria-expanded='true']+:is(.nav-popup-card, .nav-popup-choices) {
+    clip-path: inset(-50px);
+  }
+
+  @starting-style {
+    header .nav-tool-button[aria-expanded='true']+:is(.nav-popup-card, .nav-popup-choices) {
+      clip-path: inset(0 -50px 100%);
+    }
+  }
+}
+
 /* notification card */
 header .nav-popup-card {
   padding: 28px;
@@ -367,6 +414,7 @@ header .nav-choice {
   justify-content: space-between;
   width: 100%;
   font-size: var(--bajaj-font-size-mobile-body-3);
+  font-weight: var(--bajaj-font-weight-bold);
   line-height: 20px;
   color: var(--bajaj-color-neutral-8f8f8f);
 }
@@ -698,8 +746,8 @@ body.nav-drawer-open {
     padding: 0 0 20px;
   }
 
-  /* icon-only groups (e.g. Renew, Claim) are separated by dashed rows */
-  header .nav-group:not(:has(.nav-group-list), :last-child) {
+  /* live .partlist: every group but the last in a column ends with a dashed row */
+  header .nav-group:not(:last-child) {
     border-bottom: 1px dashed var(--bajaj-color-overlay-black-40);
   }
 
@@ -708,13 +756,18 @@ body.nav-drawer-open {
     padding: 10px 22px;
   }
 
+  /* live .list_name keeps its 20px bottom even when last, so each group ends 40px above its divider */
+  header .nav-group-list:last-child {
+    padding-bottom: 20px;
+  }
+
   header .nav-group-list li {
     padding: 7px 0 7px 75px;
   }
 
   header .nav-group-list a {
     font-size: var(--bajaj-font-size-desktop-body-3);
-    line-height: 19px;
+    line-height: normal;
   }
 
   /* icons */
