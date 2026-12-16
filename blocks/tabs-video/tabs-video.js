@@ -305,7 +305,10 @@ export default async function decorate(block) {
   groups.forEach(({ tablist, panels }) => {
     panels.forEach((panel, i) => {
       const label = tablist.children[i].textContent;
-      initSlider(panel, panel.querySelector('.tabs-video-items'), { label, swipeStep: 1 });
+      initSlider(panel, panel.querySelector('.tabs-video-items'), {
+        label,
+        swipeStep: () => (window.innerWidth >= 900 ? 1 : 0),
+      });
     });
     selectTab(tablist, panels, 0);
   });

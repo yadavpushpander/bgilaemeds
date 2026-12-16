@@ -1,3 +1,4 @@
+import initAutoplay, { initCardScaling } from '../../scripts/slider-autoplay.js';
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
@@ -56,22 +57,13 @@ export default function decorate(block) {
   });
   block.replaceChildren(ul);
   // the source loops Frequently Bought Together (infinite: true), not the types carousel
-  initSlider(block, ul, {
+  const controls = initSlider(block, ul, {
     label: 'Products',
     loop: !isCarousel,
-    // source slidesToScroll 4 on desktop, one card below
-    swipeStep: isCarousel ? 0 : () => (window.innerWidth > 1030 ? 4 : 1),
+    // Keep desktop paging and let smaller screens follow the trackpad.
+    swipeStep: isCarousel ? 0 : () => (window.innerWidth > 1030 ? 4 : 0),
   });
   if (isCarousel) return;
-
-  // mark fully visible cards as active (the source scales the others down on mobile)
-  const items = [...ul.children];
-  if (window.IntersectionObserver) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => e.target.classList.toggle('is-active', e.intersectionRatio >= 0.9));
-    }, { root: ul, threshold: [0, 0.9, 1] });
-    items.forEach((li) => io.observe(li));
-  } else {
-    items.forEach((li) => li.classList.add('is-active'));
-  }
+  initAutoplay(ul, controls);
+  initCardScaling(ul, 900);
 }

@@ -32,7 +32,7 @@ function cloneItem(item) {
  *   copies of the items sit before and after the real ones, and the track is silently
  *   moved back onto the real items after each scroll, so there is never an end
  * @param {number|function(): number} [opts.swipeStep] items moved by one trackpad swipe:
- *   each horizontal swipe glides a whole step (source .mousescrollSlide wheel handler)
+ *   return zero to let the browser handle the gesture with native momentum
  * @param {function(): number} [opts.progressStep] items per progress segment
  * @returns {Element} the controls element
  */
@@ -281,12 +281,13 @@ export default function initSlider(block, track, {
     let idle = null;
     track.addEventListener('wheel', (e) => {
       if (max <= 1 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+      const step = typeof swipeStep === 'function' ? swipeStep() : swipeStep;
+      if (!step) return;
       e.preventDefault();
       clearTimeout(idle);
       idle = setTimeout(() => { swiping = false; }, 120); // a swipe ends when its events stop
       if (swiping || Math.abs(e.deltaX) < 4) return;
       swiping = true;
-      const step = typeof swipeStep === 'function' ? swipeStep() : swipeStep;
       glide(Math.sign(e.deltaX) * step * size);
     }, { passive: false });
   }

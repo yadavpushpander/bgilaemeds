@@ -1,3 +1,4 @@
+import initAutoplay, { initCardScaling } from '../../scripts/slider-autoplay.js';
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
@@ -27,29 +28,6 @@ function tagReviewFields(content) {
 
 function reviewStep() {
   return window.innerWidth >= 600 ? 2 : 1;
-}
-
-function enableAutoplay(block, slides) {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let timer;
-  const schedule = () => {
-    clearTimeout(timer);
-    if (reducedMotion.matches || !block.isConnected) return;
-    timer = setTimeout(() => {
-      if (!document.hidden && block.dataset.overflow === 'true'
-        && !slides.matches(':active, .is-dragging')) {
-        const gap = parseFloat(getComputedStyle(slides).columnGap) || 0;
-        const size = slides.firstElementChild.getBoundingClientRect().width + gap;
-        slides.scrollBy({ left: reviewStep() * size, behavior: 'smooth' });
-      }
-      schedule();
-    }, 10000);
-  };
-  reducedMotion.addEventListener('change', schedule);
-  // Restart the countdown from the last movement, including touch momentum.
-  slides.addEventListener('scroll', schedule, { passive: true });
-  slides.addEventListener('pointerup', schedule);
-  schedule();
 }
 
 /**
@@ -92,11 +70,12 @@ export default function decorate(block) {
   });
 
   block.replaceChildren(slides);
-  initSlider(block, slides, {
+  const controls = initSlider(block, slides, {
     label: 'Customer reviews',
     loop: true,
-    swipeStep: reviewStep,
+    swipeStep: () => (window.innerWidth >= 900 ? reviewStep() : 0),
     progressStep: reviewStep,
   });
-  enableAutoplay(block, slides);
+  initAutoplay(slides, controls, reviewStep);
+  initCardScaling(slides, 600);
 }

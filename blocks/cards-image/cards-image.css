@@ -154,6 +154,27 @@
   cursor: default;
 }
 
+@media (width < 900px) {
+  .cards-image .slider-track {
+    scroll-snap-type: x proximity;
+  }
+}
+
+@media (width < 900px) and (prefers-reduced-motion: no-preference) {
+  .cards-image .slider-track>li {
+    transform: scaleY(var(--card-scale, 1));
+  }
+
+  .cards-image .slider-progress-bar {
+    transition: width 0.2s, margin-left 0.3s ease-out;
+  }
+}
+
+.cards-image .slider-track.is-auto-sliding {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
 @media (width >=900px) {
   .cards-image {
     padding-bottom: 30px;

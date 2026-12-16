@@ -8,7 +8,7 @@
   display: flex;
   gap: 10px;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
 }
 
@@ -175,7 +175,7 @@
   height: 100%;
   border-radius: 90px;
   background-color: var(--bajaj-color-white);
-  transition: width 0.2s;
+  transition: width 0.2s, margin-left 0.3s ease-out;
 }
 
 @media (width >=600px) {
@@ -203,6 +203,10 @@
 }
 
 @media (width >=900px) {
+  .carousel-review .carousel-review-slides {
+    scroll-snap-type: x mandatory;
+  }
+
   .carousel-review .carousel-review-slides>li {
     flex-basis: calc((100% - 20px) / 3);
   }
@@ -234,19 +238,40 @@
 }
 
 /* phones: card 10px from the screen edges, quote 14px / 21px grey, as on the live site */
+@media (width < 600px) and (prefers-reduced-motion: no-preference) {
+  .carousel-review .carousel-review-slides>li {
+    transform: scaleY(var(--card-scale, 1));
+  }
+}
+
 @media (width < 600px) {
   main .section > .carousel-review-wrapper {
     padding-inline: 10px;
   }
 
-  /* 410px card, the next one peeks in on the right */
+  .carousel-review .carousel-review-slides {
+    margin-right: -10px;
+  }
+
+  /* Leave a 10px gap and a 10px preview of the next review. */
   .carousel-review .carousel-review-slides>li {
-    flex-basis: calc(100% - 10px);
+    flex-basis: calc(100% - 20px);
   }
 
   .carousel-review.block .carousel-review-slide .carousel-review-quote {
     color: var(--text-color);
     font-size: var(--bajaj-font-size-mobile-body-3);
     line-height: 21px;
+  }
+}
+
+.carousel-review .carousel-review-slides.is-auto-sliding {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-review .slider-progress-bar {
+    transition: none;
   }
 }

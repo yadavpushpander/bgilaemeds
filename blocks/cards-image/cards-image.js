@@ -1,3 +1,4 @@
+import initAutoplay, { initCardScaling } from '../../scripts/slider-autoplay.js';
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
@@ -32,9 +33,11 @@ export default function decorate(block) {
     img.closest('picture').replaceWith(optimized);
   });
   block.replaceChildren(ul);
-  initSlider(block, ul, {
+  const controls = initSlider(block, ul, {
     label: 'Cards',
     loop: true,
-    swipeStep: () => (window.innerWidth > 1020 ? 4 : 1),
+    swipeStep: () => (window.innerWidth > 1020 ? 4 : 0),
   });
+  initAutoplay(ul, controls);
+  initCardScaling(ul, 900);
 }

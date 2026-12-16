@@ -57,7 +57,7 @@
   padding: 0 var(--content-gutter);
   list-style: none;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  scroll-snap-type: x proximity;
   scroll-padding-inline: var(--content-gutter);
   scrollbar-width: none;
 }
@@ -185,7 +185,7 @@
   height: 100%;
   border-radius: 90px;
   background-color: var(--bajaj-color-white);
-  transition: width 0.3s ease-in;
+  transition: width 0.3s ease-in, margin-left 0.3s ease-out;
 }
 
 @media (width >=600px) {
@@ -216,6 +216,9 @@
 }
 
 @media (width >=900px) {
+  .tabs-video .tabs-video-items {
+    scroll-snap-type: x mandatory;
+  }
 
   .tabs-video .tabs-video-list,
   .tabs-video .tabs-video-items {
@@ -361,6 +364,7 @@ main .section .default-content-wrapper .tabs-video-actions > p {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tabs-video .tabs-video-panel .slider-progress-bar,
   .tabs-video-lang-toggle::before,
   .tabs-video-lang-option {
     transition: none;
