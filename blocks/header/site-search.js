@@ -26,6 +26,7 @@ export default function bindSearch(form, input, panel) {
 
   // items: { label, html } — html carries the service's highlight of the typed word
   function render(title, items) {
+    panel.scrollTop = 0;
     list.replaceChildren();
     heading.textContent = items.length ? title : '';
     items.forEach(({ label, html }) => {
@@ -68,6 +69,7 @@ export default function bindSearch(form, input, panel) {
 
   input.addEventListener('focus', () => { if (!input.value.trim()) suggest(); });
   input.addEventListener('input', () => {
+    controller?.abort();
     clearTimeout(timer);
     timer = setTimeout(suggest, 200);
   });

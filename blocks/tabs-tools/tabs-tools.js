@@ -1,5 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
+import { createSlideAnimation } from '../../scripts/slider-autoplay.js';
 import initSlider from '../../scripts/slider.js';
 
 let blockCount = 0;
@@ -175,14 +176,18 @@ export default async function decorate(block) {
     img.closest('picture').replaceWith(optimized);
   });
 
+  const prev = block.parentElement?.previousElementSibling;
   panels.forEach((panel, i) => {
     const label = tablist.children[i].textContent;
-    initSlider(panel, panel.querySelector('.tabs-tools-items'), { label });
+    const track = panel.querySelector('.tabs-tools-items');
+    const { slideTo } = createSlideAnimation(track);
+    initSlider(panel, track, {
+      label, dots: true, paginationOnly: true, slideTo,
+    });
   });
   if (panels.length) selectTab(tablist, panels, 0);
 
   // a heading (with optional intro copy) before the block shares its row when <= 3 tabs
-  const prev = block.parentElement?.previousElementSibling;
   if (panels.length > 0 && panels.length <= 3
     && prev?.classList.contains('default-content-wrapper')
     && prev.querySelector('h1, h2, h3, h4, h5, h6')) {

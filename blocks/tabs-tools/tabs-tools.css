@@ -63,9 +63,15 @@
   padding: 0 0 15px;
   display: flex;
   gap: 8px;
-  overflow-x: auto;
+  overflow-x: hidden;
+  touch-action: pan-y pinch-zoom;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+}
+
+.tabs-tools .slider-track.is-auto-sliding {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
 }
 
 .tabs-tools .slider-track::-webkit-scrollbar {
@@ -148,24 +154,40 @@
   display: none;
 }
 
-.tabs-tools .slider-controls button {
-  display: none;
-}
-
-.tabs-tools .slider-progress {
+/* Keep the visible line thin while providing a larger tap target. */
+.tabs-tools .slider-pagination {
+  display: flex;
   flex: 1;
-  height: 5px;
-  border-radius: 90px;
-  background-color: var(--bajaj-color-overlay-black-15);
-  overflow: hidden;
+  margin-block: -10px;
 }
 
-.tabs-tools .slider-progress-bar {
+.tabs-tools .slider-pagination button {
+  flex: 1;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.tabs-tools .slider-pagination button::before {
+  content: '';
   display: block;
-  height: 100%;
-  border-radius: 90px;
-  background-color: var(--bajaj-color-overlay-black-75);
-  transition: width 0.2s;
+  height: 5px;
+  background: var(--bajaj-color-overlay-black-4);
+}
+
+.tabs-tools .slider-pagination button:first-child::before {
+  border-radius: 90px 0 0 90px;
+}
+
+.tabs-tools .slider-pagination button:last-child::before {
+  border-radius: 0 90px 90px 0;
+}
+
+.tabs-tools .slider-pagination button[aria-current='page']::before {
+  background: var(--bajaj-color-overlay-black-75);
 }
 
 @media (width >=600px) {
@@ -190,6 +212,10 @@
 }
 
 @media (width >=900px) {
+  main > .section.tabs-tools-container > .default-content-wrapper:has(> p:last-child) + .tabs-tools-wrapper:has(.tabs-tools:not(.tabs-tools-titled)) {
+    margin-top: 0;
+  }
+
   .tabs-tools .tabs-tools-list {
     gap: 16px;
     margin: 0 0 44px;

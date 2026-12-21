@@ -56,6 +56,32 @@ function openInNewTab(scope, selector) {
   });
 }
 
+const socialProfiles = new Map([
+  ['YouTube', 'https://www.youtube.com/@BajajGeneralIn'],
+  ['Instagram', 'https://www.instagram.com/bajajgeneralinsurance/'],
+  ['Facebook', 'https://www.facebook.com/BajajGeneralIns/'],
+  ['LinkedIn', 'https://www.linkedin.com/company/bajaj-general-insurance/'],
+  ['X', 'https://x.com/bajajgeneral'],
+]);
+
+function socialIcon(img, index) {
+  const authored = img.closest('a[href]');
+  if (authored) return authored;
+
+  // The current footer's fifth image (X) has no alt text.
+  const name = img.alt.trim().toLowerCase() || (index === 4 ? 'x' : '');
+  const key = name.replace(/^insta$/, 'instagram').replace(/^twitter$/, 'x');
+  const label = [...socialProfiles.keys()].find((profile) => profile.toLowerCase() === key);
+  if (!label) return el('span', 'footer-social-icon', img);
+
+  const link = el('a', '', img);
+  link.href = socialProfiles.get(label);
+  link.setAttribute('aria-label', label);
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  return link;
+}
+
 function buildTop(section) {
   const brand = el('div', 'footer-brand');
   const children = [...section.children];
@@ -64,15 +90,16 @@ function buildTop(section) {
   const logoPara = children.slice(0, titleIndex < 0 ? children.length : titleIndex)
     .find((child) => child.tagName === 'P');
   const logo = logoPara && (logoPara.querySelector('a') || logoPara.querySelector('img'));
+  const logoImage = logoPara?.querySelector('img');
+  if (logoImage && !logoImage.alt.trim()) logoImage.alt = 'bajaj general';
   if (logo) brand.append(logo);
   const social = el('div', 'footer-social');
   const icons = title ? children.slice(titleIndex + 1)
     .map((child) => (child.matches('img') ? child : child.querySelector('img')))
     .filter((img) => img && !img.closest('ul')) : [];
   const list = icons.length ? el('ul') : section.querySelector('ul');
-  icons.forEach((img) => {
-    const icon = img.closest('a[href]') || el('span', 'footer-social-icon', img);
-    list.append(el('li', '', icon));
+  icons.forEach((img, index) => {
+    list.append(el('li', '', socialIcon(img, index)));
   });
   if (title) social.append(title);
   if (list) {

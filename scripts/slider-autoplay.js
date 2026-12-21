@@ -1,45 +1,72 @@
-export default function initAutoplay(track, controls, getStep = () => 1) {
-  const next = controls.querySelector('.slider-next');
+export function createSlideAnimation(track) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let visible = false;
-  let interacting = false;
-  let timer;
   let frame;
   const stopSlide = () => {
     cancelAnimationFrame(frame);
     track.classList.remove('is-auto-sliding');
   };
 
-  const advance = () => {
-    if (!track.isConnected || next.disabled) return;
-    const [first, second] = track.children;
-    if (!second) return;
-    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    if (!step) return;
+  const slideTo = (target, duration = 900) => {
+    cancelAnimationFrame(frame);
     const start = track.scrollLeft;
-    const target = (Math.round(start / step) + getStep()) * step;
+    if (reducedMotion.matches || Math.abs(target - start) < 1) {
+      stopSlide();
+      track.scrollLeft = target;
+      return;
+    }
     const started = performance.now();
     track.classList.add('is-auto-sliding');
     const animate = (now) => {
-      const progress = Math.min(1, Math.max(0, now - started) / 900);
+      const progress = Math.min(1, Math.max(0, now - started) / duration);
       const eased = (1 - Math.cos(Math.PI * progress)) / 2;
       track.scrollLeft = start + (target - start) * eased;
       if (progress < 1) frame = requestAnimationFrame(animate);
-      else stopSlide();
+      else frame = requestAnimationFrame(stopSlide);
     };
     frame = requestAnimationFrame(animate);
   };
 
+  return { slideTo, stopSlide, reducedMotion };
+}
+
+export default function initAutoplay(track, controls, getStep = () => 1, interval = 10000) {
+  const next = controls.querySelector('.slider-next');
+  const { slideTo, stopSlide, reducedMotion } = createSlideAnimation(track);
+  let visible = false;
+  let interacting = false;
+  let timer;
+  const advance = () => {
+    if (!track.isConnected) {
+      clearInterval(timer);
+      return;
+    }
+    if (next?.hidden) {
+      if (controls.parentElement.dataset.overflow === 'true') next.click();
+      return;
+    }
+    if (next?.disabled || controls.parentElement.dataset.overflow !== 'true') return;
+    const [first, second] = track.children;
+    if (!second) return;
+    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+    if (!step) return;
+    const target = (Math.round(track.scrollLeft / step) + getStep()) * step;
+    slideTo(target);
+  };
+
   const schedule = () => {
-    clearTimeout(timer);
-    if (reducedMotion.matches || !visible || interacting || document.hidden || track.querySelector(':focus')) {
+    clearInterval(timer);
+    if (reducedMotion.matches || !visible || interacting || document.hidden || track.matches(':focus-within')) {
       stopSlide();
       return;
     }
-    timer = setTimeout(advance, 10000);
+    timer = setInterval(advance, interval);
   };
 
   reducedMotion.addEventListener('change', schedule);
+  controls.addEventListener('click', () => {
+    if (!next) stopSlide();
+    schedule();
+  }, true);
   track.addEventListener('pointerdown', () => {
     interacting = true;
     schedule();
@@ -51,18 +78,22 @@ export default function initAutoplay(track, controls, getStep = () => 1) {
   track.addEventListener('pointerup', release);
   track.addEventListener('pointercancel', release);
   track.addEventListener('pointerleave', release);
-  track.addEventListener('wheel', () => {
-    stopSlide();
+  track.addEventListener('wheel', (event) => {
+    if (!event.defaultPrevented) stopSlide();
     schedule();
   }, { passive: true });
-  track.addEventListener('scroll', schedule, { passive: true });
+  track.addEventListener('scroll', () => {
+    // Only manual scrolling should restart the countdown.
+    if (!track.classList.contains('is-auto-sliding')) schedule();
+  }, { passive: true });
   track.addEventListener('focusin', schedule);
-  track.addEventListener('focusout', schedule);
+  track.addEventListener('focusout', () => requestAnimationFrame(schedule));
   document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     schedule();
   }).observe(track);
+  return slideTo;
 }
 
 export function initCardScaling(track, breakpoint) {

@@ -13,13 +13,14 @@
     ]
   },
   "contentPattern": {
-    "structure": "one row per review: avatar image | title, quotation, name, city, rating, date",
+    "structure": "one row per review: avatar image | title, quotation, name, city, rating, date | optional tab label",
     "rows": [
       {
         "row": "n (one per slide)",
         "cells": [
           "image (avatar)",
-          "text: title, quotation, name, city, rating, date"
+          "text: title, quotation, name, city, rating, date",
+          "optional tab label"
         ]
       }
     ],

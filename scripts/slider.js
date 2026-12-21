@@ -27,6 +27,9 @@ function cloneItem(item) {
  * @param {Element} track the scrollable list element
  * @param {Object} [opts]
  * @param {string} [opts.label] accessible label for the slider region
+ * @param {boolean} [opts.paginationOnly] navigate by card position without drag or wheel gestures
+ * @param {boolean} [opts.singleStep] move one card toward the selected page or swipe direction
+ * @param {boolean} [opts.rewind] step one card per gesture and wrap after the last view
  * @param {boolean} [opts.dots] use page buttons instead of arrows and a progress bar
  * @param {boolean} [opts.loop] seamless infinite loop (source sliders with infinite: true):
  *   copies of the items sit before and after the real ones, and the track is silently
@@ -34,10 +37,12 @@ function cloneItem(item) {
  * @param {number|function(): number} [opts.swipeStep] items moved by one trackpad swipe:
  *   return zero to let the browser handle the gesture with native momentum
  * @param {function(): number} [opts.progressStep] items per progress segment
+ * @param {function(number): void} [opts.slideTo] animate pagination to a scroll offset
  * @returns {Element} the controls element
  */
 export default function initSlider(block, track, {
-  label = 'Slider', dots = false, loop = false, swipeStep = 0, progressStep,
+  label = 'Slider', dots = false, loop = false, swipeStep = 0, progressStep, slideTo,
+  rewind = false, singleStep = rewind, paginationOnly = false,
 } = {}) {
   track.classList.add('slider-track');
   track.setAttribute('tabindex', '0');
@@ -63,6 +68,10 @@ export default function initSlider(block, track, {
   const pagination = document.createElement('div');
   pagination.className = 'slider-pagination';
   if (dots) controls.replaceChildren(pagination);
+  if (rewind) {
+    next.hidden = true;
+    controls.append(next);
+  }
 
   const items = [...track.children];
   const count = items.length;
@@ -83,6 +92,7 @@ export default function initSlider(block, track, {
   let size;
   let max; // scroll range of the real items
   let stride;
+  let finalStep;
   let scrollWidth;
   let activeDot;
 
@@ -104,6 +114,26 @@ export default function initSlider(block, track, {
     }));
   };
 
+  // A full last view is a stop. The next step travels through the adjacent copy.
+  const lastStop = () => Math.max(0, Math.ceil((max - 1) / size));
+  const stepFrom = (start, direction) => {
+    if (!size || max <= 1) return;
+    const last = lastStop();
+    const index = Math.round((start - shift) / size);
+    const target = Math.min(last, Math.max(0, index)) + direction;
+    if (!looping) {
+      track.scrollTo({
+        left: Math.min(max, Math.max(0, target * size)),
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+      return;
+    }
+    let offset = target * size;
+    if (target > last) offset = setWidth;
+    if (target < 0) offset = last * size - setWidth;
+    slideTo(shift + offset);
+  };
+
   let measure;
   // progress is page based: one segment per "page" of fully visible items, and only
   // the current page's segment is filled (source slick dots: one bar per page)
@@ -114,8 +144,16 @@ export default function initSlider(block, track, {
     }
     const overflow = max > 1;
     const scrollLeft = position();
+    const perPage = progressStep?.()
+      || (size > 0 ? Math.max(1, Math.floor((width + 1) / size)) : count);
     if (dots) {
-      const pages = overflow && stride > 0 ? Math.ceil(max / stride) + 1 : 1;
+      const pageStart = (index) => {
+        if (looping) return index * perPage * size;
+        if (index === finalStep) return max;
+        return Math.min(max, index * stride);
+      };
+      let pages = finalStep + 1;
+      if (looping) pages = rewind ? lastStop() + 1 : Math.ceil(count / perPage);
       if (pagination.children.length !== pages) {
         pagination.replaceChildren(...Array.from({ length: pages }, (_, index) => {
           const button = document.createElement('button');
@@ -123,24 +161,41 @@ export default function initSlider(block, track, {
           button.setAttribute('aria-label', `Page ${index + 1} of ${pages}`);
           button.setAttribute('aria-controls', track.id);
           button.addEventListener('click', () => {
+            if (rewind) {
+              const current = Math.round((track.scrollLeft - shift) / size);
+              const wrap = current === lastStop() && (index === 0 || index === current);
+              stepFrom(track.scrollLeft, wrap ? 1 : Math.sign(index - current));
+              return;
+            }
+            let left = shift + pageStart(index);
+            if (singleStep) {
+              const current = Math.min(finalStep, Math.round(track.scrollLeft / size));
+              left = pageStart(current + Math.sign(index - current));
+            }
+            if (slideTo) {
+              slideTo(left);
+              return;
+            }
             track.scrollTo({
-              left: shift + (index ? Math.min(max, index * stride) : 0),
+              left,
               behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
             });
           });
           return button;
         }));
       }
-      let closest = 0;
-      let distance = Infinity;
-      [...pagination.children].forEach((button, index) => {
-        const left = index ? Math.min(max, index * stride) : 0;
-        const delta = Math.abs(scrollLeft - left);
-        if (delta < distance) {
-          closest = index;
-          distance = delta;
-        }
-      });
+      const first = looping ? Math.round(scrollLeft / size) % count : 0;
+      let closest = rewind ? Math.min(first, pages - 1) : Math.floor(first / perPage);
+      if (!looping) {
+        let distance = Infinity;
+        [...pagination.children].forEach((button, index) => {
+          const delta = Math.abs(scrollLeft - pageStart(index));
+          if (delta < distance) {
+            closest = index;
+            distance = delta;
+          }
+        });
+      }
       const currentDot = pagination.children[closest];
       if (activeDot !== currentDot) {
         activeDot?.removeAttribute('aria-current');
@@ -149,8 +204,6 @@ export default function initSlider(block, track, {
       }
       return;
     }
-    const perPage = progressStep?.()
-      || (size > 0 ? Math.max(1, Math.floor((width + 1) / size)) : count);
     const pages = overflow ? Math.max(1, Math.ceil(count / Math.max(perPage, 1))) : 1;
     let page = pages - 1;
     if (looping) {
@@ -172,10 +225,12 @@ export default function initSlider(block, track, {
 
   measure = () => {
     const keep = position();
+    const card = rewind && size ? Math.round(keep / size) % count : 0;
     width = track.clientWidth;
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     size = items[0] ? items[0].getBoundingClientRect().width + gap : width;
-    stride = size > 0 ? size * Math.max(1, Math.floor((width + gap + 1) / size)) : 0;
+    const visibleCards = size > 0 ? Math.max(1, Math.floor((width + gap + 1) / size)) : 0;
+    stride = singleStep || paginationOnly ? size : size * visibleCards;
     if (loop) {
       // the copies are only needed while the real items do not all fit
       showClones(false);
@@ -185,13 +240,20 @@ export default function initSlider(block, track, {
       if (looping) {
         shift = items[0].offsetLeft - track.firstElementChild.offsetLeft;
         setWidth = after[0].offsetLeft - items[0].offsetLeft;
-        jump(shift + Math.min(keep, setWidth - 1));
+        const offset = rewind ? Math.min(card, lastStop()) * size : Math.min(keep, setWidth - 1);
+        jump(shift + offset);
       } else {
         shift = 0;
         setWidth = 0;
       }
     } else {
       max = track.scrollWidth - width;
+    }
+    // A small trailing gutter should not create a separate video stop.
+    const steps = stride > 0 && max > 1 ? max / stride : 0;
+    finalStep = Math.ceil(steps);
+    if (paginationOnly && singleStep && steps > 0) {
+      finalStep = Math.max(1, Math.round(steps));
     }
     scrollWidth = track.scrollWidth;
     block.dataset.overflow = max > 1;
@@ -201,7 +263,7 @@ export default function initSlider(block, track, {
   // after a scroll settles on a copy, hop to the same spot on the real items
   let settle = null;
   const recentre = () => {
-    if (!looping || track.classList.contains('is-dragging')) return;
+    if (!looping || track.matches('.is-dragging, .is-auto-sliding')) return;
     const left = track.scrollLeft;
     if (left < shift - 1 || left > shift + setWidth - 1) jump(shift + position(left));
   };
@@ -227,35 +289,49 @@ export default function initSlider(block, track, {
   };
   const go = (direction) => glide(direction * size);
   prev.addEventListener('click', () => go(-1));
-  next.addEventListener('click', () => go(1));
+  next.addEventListener('click', () => {
+    if (rewind) stepFrom(track.scrollLeft, 1);
+    else go(1);
+  });
 
-  // mouse drag (source sliders are draggable); touch and trackpads scroll natively
+  // Single-step sliders also handle touch drags to detect a swipe beyond the end.
   let drag = null;
-  const endDrag = () => {
+  const endDrag = (event) => {
     if (!drag) return;
-    const { moved } = drag;
+    const { moved, left: start, x } = drag;
     drag = null;
     track.classList.remove('is-dragging');
     if (!moved) return;
-    // glide to the nearest item, then give snapping back (and recentre the loop)
-    const base = looping ? shift : 0;
-    const limit = looping ? track.scrollWidth - width : max;
-    const steps = size > 0 ? Math.round((track.scrollLeft - base) / size) : 0;
-    const left = size > 0 ? base + steps * size : track.scrollLeft;
-    track.scrollTo({ left: Math.min(limit, Math.max(0, left)), behavior: 'smooth' });
-    setTimeout(() => {
+    if (singleStep) {
+      const dx = x - event.clientX;
+      const direction = event.type === 'pointerup' && Math.abs(dx) > 24 ? Math.sign(dx) : 0;
       track.style.scrollSnapType = '';
       track.style.scrollBehavior = '';
-      recentre();
-    }, 600);
-    // the click that ends a drag does nothing
-    track.addEventListener('click', (e) => {
+      stepFrom(start, direction);
+    } else {
+      // glide to the nearest item, then give snapping back (and recentre the loop)
+      const base = looping ? shift : 0;
+      const limit = looping ? track.scrollWidth - width : max;
+      const steps = size > 0 ? Math.round((track.scrollLeft - base) / size) : 0;
+      const left = size > 0 ? base + steps * size : track.scrollLeft;
+      track.scrollTo({ left: Math.min(limit, Math.max(0, left)), behavior: 'smooth' });
+      setTimeout(() => {
+        track.style.scrollSnapType = '';
+        track.style.scrollBehavior = '';
+        recentre();
+      }, 600);
+    }
+    // A touch swipe may emit no click. Never swallow the next tap.
+    const suppressClick = (e) => {
       e.preventDefault();
       e.stopPropagation();
-    }, { capture: true, once: true });
+    };
+    track.addEventListener('click', suppressClick, { capture: true, once: true });
+    setTimeout(() => track.removeEventListener('click', suppressClick, true), 0);
   };
   track.addEventListener('pointerdown', (e) => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || max <= 1) return;
+    if (paginationOnly) return;
+    if ((!singleStep && e.pointerType !== 'mouse') || e.button !== 0 || max <= 1) return;
     drag = { x: e.clientX, left: track.scrollLeft, moved: false };
   });
   track.addEventListener('pointermove', (e) => {
@@ -269,26 +345,28 @@ export default function initSlider(block, track, {
       track.style.scrollBehavior = 'auto';
       track.setPointerCapture(e.pointerId);
     }
-    track.scrollLeft = drag.left - dx;
+    const distance = singleStep ? Math.max(-size, Math.min(size, dx)) : dx;
+    track.scrollLeft = drag.left - distance;
   });
   track.addEventListener('pointerup', endDrag);
   track.addEventListener('pointercancel', endDrag);
   track.addEventListener('dragstart', (e) => e.preventDefault());
 
   // trackpad: one horizontal swipe moves one step, however far the fingers travel
-  if (swipeStep) {
+  if (!paginationOnly && (swipeStep || singleStep)) {
     let swiping = false;
     let idle = null;
     track.addEventListener('wheel', (e) => {
       if (max <= 1 || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       const step = typeof swipeStep === 'function' ? swipeStep() : swipeStep;
-      if (!step) return;
+      if (!step && !singleStep) return;
       e.preventDefault();
       clearTimeout(idle);
       idle = setTimeout(() => { swiping = false; }, 120); // a swipe ends when its events stop
       if (swiping || Math.abs(e.deltaX) < 4) return;
       swiping = true;
-      glide(Math.sign(e.deltaX) * step * size);
+      if (singleStep) stepFrom(track.scrollLeft, Math.sign(e.deltaX));
+      else glide(Math.sign(e.deltaX) * step * size);
     }, { passive: false });
   }
 

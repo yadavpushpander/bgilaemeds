@@ -555,6 +555,13 @@
         "value": "",
         "label": "Review (title, quote, name, city, rating, date)",
         "valueType": "string"
+      },
+      {
+        "component": "text",
+        "name": "tabLabel",
+        "label": "Tab label",
+        "description": "Reviews with the same label appear together. Leave blank for Health.",
+        "valueType": "string"
       }
     ]
   },

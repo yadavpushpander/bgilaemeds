@@ -1,3 +1,4 @@
+import buildCardTabs from '../../scripts/card-tabs.js';
 import initAutoplay, { initCardScaling } from '../../scripts/slider-autoplay.js';
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
@@ -30,21 +31,11 @@ function reviewStep() {
   return window.innerWidth >= 600 ? 2 : 1;
 }
 
-/**
- * Customer review slides (avatar | title, quote, name, city, rating, date),
- * up to four visible at once in a horizontal slider with a progress bar.
- * @param {Element} block the block element
- */
-export default function decorate(block) {
-  block.setAttribute('role', 'region');
-  block.setAttribute('aria-roledescription', 'Carousel');
-  // a region needs an accessible name to be exposed as a landmark
-  if (!block.hasAttribute('aria-label')) block.setAttribute('aria-label', 'Customer reviews');
-
+function buildCarousel(panel, rows, label) {
   const slides = document.createElement('ul');
   slides.className = 'carousel-review-slides';
 
-  [...block.children].forEach((row, idx) => {
+  rows.forEach((row, idx) => {
     const slide = document.createElement('li');
     slide.className = 'carousel-review-slide';
     slide.dataset.slideIndex = idx;
@@ -69,12 +60,36 @@ export default function decorate(block) {
     img.closest('picture').replaceWith(optimized);
   });
 
-  block.replaceChildren(slides);
-  const controls = initSlider(block, slides, {
-    label: 'Customer reviews',
+  panel.append(slides);
+  let slideTo;
+  const controls = initSlider(panel, slides, {
+    label,
     loop: true,
+    dots: true,
+    slideTo: (left) => slideTo(left),
     progressStep: reviewStep,
   });
-  initAutoplay(slides, controls, reviewStep);
+  slideTo = initAutoplay(slides, controls, reviewStep);
   initCardScaling(slides, 600);
+}
+
+/** Reviews with matching tab labels share a carousel. */
+export default function decorate(block) {
+  const groups = new Map();
+  [...block.children].forEach((row) => {
+    const cell = row.children[2];
+    const label = cell?.textContent.trim() || 'Health';
+    cell?.remove();
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(row);
+  });
+  if (!groups.size) return;
+
+  const intro = block.parentElement?.previousElementSibling;
+  const heading = intro?.matches('.default-content-wrapper') ? intro.querySelector('h2') : null;
+  buildCardTabs(block, groups, {
+    className: 'carousel-review-tabs',
+    label: heading?.textContent.trim() || 'Customer reviews',
+    intro: heading ? intro : null,
+  }, buildCarousel);
 }

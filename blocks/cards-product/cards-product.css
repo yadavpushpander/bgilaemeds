@@ -48,6 +48,7 @@
 }
 
 .cards-product:not(.product-card-carousel) .slider-track {
+  touch-action: pan-y pinch-zoom;
   scroll-snap-type: x proximity;
 }
 
@@ -164,22 +165,6 @@
   display: none;
 }
 
-.cards-product .slider-progress {
-  flex: 1;
-  height: 5px;
-  border-radius: 90px;
-  background-color: var(--bajaj-color-overlay-black-4);
-  overflow: hidden;
-}
-
-.cards-product .slider-progress-bar {
-  display: block;
-  height: 100%;
-  border-radius: 90px;
-  background-color: var(--bajaj-color-overlay-black-75);
-  transition: width 0.2s;
-}
-
 .cards-product .slider-controls button {
   display: none;
   position: relative;
@@ -215,6 +200,35 @@
 .cards-product .slider-controls button:disabled {
   opacity: 0.4;
   cursor: default;
+}
+
+.cards-product .slider-pagination {
+  display: flex;
+  flex: 1;
+  margin-block: -12px;
+}
+
+.cards-product .slider-pagination button {
+  display: block;
+  flex: 1;
+  width: auto;
+  height: 29px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.cards-product .slider-pagination button::after {
+  inset: 12px 0;
+  width: auto;
+  height: 5px;
+  border: 0;
+  transform: none;
+  background: var(--bajaj-color-overlay-black-4);
+}
+
+.cards-product .slider-pagination button[aria-current]::after {
+  background: var(--bajaj-color-overlay-black-75);
 }
 
 @media (width >=900px) {

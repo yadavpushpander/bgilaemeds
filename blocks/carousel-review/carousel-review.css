@@ -154,28 +154,44 @@
   margin-top: 30px;
 }
 
-.carousel-review:not([data-overflow='true']) .slider-controls {
+.carousel-review [role='tabpanel']:not([data-overflow='true']) .slider-controls {
   display: none;
 }
 
-.carousel-review .slider-controls button {
-  display: none;
-}
-
-.carousel-review .slider-progress {
+.carousel-review .slider-pagination {
+  display: flex;
   flex: 1;
-  height: 5px;
-  border-radius: 90px;
-  background-color: var(--bajaj-color-white-20);
-  overflow: hidden;
+  margin-block: -10px;
 }
 
-.carousel-review .slider-progress-bar {
+.carousel-review .slider-pagination button {
+  flex: 1;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.carousel-review .slider-pagination button::before {
+  content: '';
   display: block;
-  height: 100%;
+  height: 5px;
+  background: var(--bajaj-color-white-20);
+}
+
+.carousel-review .slider-pagination button:first-child::before {
+  border-radius: 90px 0 0 90px;
+}
+
+.carousel-review .slider-pagination button:last-child::before {
+  border-radius: 0 90px 90px 0;
+}
+
+.carousel-review .slider-pagination button[aria-current='page']::before {
+  background: var(--bajaj-color-white);
   border-radius: 90px;
-  background-color: var(--bajaj-color-white);
-  transition: width 0.2s, margin-left 0.3s ease-out;
 }
 
 @media (width >=600px) {
@@ -270,8 +286,44 @@
   scroll-behavior: auto;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .carousel-review .slider-progress-bar {
-    transition: none;
+.carousel-review-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.carousel-review-tabs button[role='tab'] {
+  margin: 0;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 90px;
+  color: var(--bajaj-color-white);
+  background: var(--bajaj-color-white-20);
+  font: inherit;
+  line-height: 21px;
+  cursor: pointer;
+}
+
+.carousel-review-tabs button[aria-selected='true'] {
+  background: var(--bajaj-color-brand-orange);
+}
+
+@media (width >=900px) {
+  main .section .default-content-wrapper:has(> .carousel-review-tabs) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  main .section .default-content-wrapper:has(> .carousel-review-tabs) h2,
+  .carousel-review-tabs {
+    margin: 0;
+  }
+
+  main .section .default-content-wrapper:has(> .carousel-review-tabs) + .carousel-review-wrapper {
+    margin-top: 36px;
   }
 }

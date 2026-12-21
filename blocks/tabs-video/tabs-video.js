@@ -1,5 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
+import { createSlideAnimation } from '../../scripts/slider-autoplay.js';
 import initSlider from '../../scripts/slider.js';
 import { bindVideo, getPlayerSource, readVideoConsentCopy } from '../../scripts/video-player.js';
 
@@ -305,9 +306,14 @@ export default async function decorate(block) {
   groups.forEach(({ tablist, panels }) => {
     panels.forEach((panel, i) => {
       const label = tablist.children[i].textContent;
-      initSlider(panel, panel.querySelector('.tabs-video-items'), {
+      const track = panel.querySelector('.tabs-video-items');
+      const { slideTo } = createSlideAnimation(track);
+      initSlider(panel, track, {
         label,
-        swipeStep: () => (window.innerWidth >= 900 ? 1 : 0),
+        dots: true,
+        paginationOnly: true,
+        singleStep: true,
+        slideTo,
       });
     });
     selectTab(tablist, panels, 0);

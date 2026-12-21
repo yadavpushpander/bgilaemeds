@@ -1018,6 +1018,7 @@ main .section.light-grey .default-content-wrapper p:has(> a + a)>a:any-link {
   padding: 12px 10px;
   color: var(--ink-color);
   font-size: var(--bajaj-font-size-mobile-body-4);
+  font-weight: var(--bajaj-font-weight-regular);
   line-height: 1.2;
 }
 
