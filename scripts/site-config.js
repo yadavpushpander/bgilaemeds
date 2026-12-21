@@ -22,7 +22,11 @@ export const LAUNCH_URL = getLaunchUrl();
 
 // Read only the expected string assignments. Never execute the metadata as JavaScript.
 function initVapt() {
-  const source = getMetadata('vapt-script');
+  // Some AEM pages omit the final IV quote. Only repair a trailing token value.
+  const source = getMetadata('vapt-script').trim().replace(
+    /(window\.USER_DATA_IV\s*=\s*"(?:[\w|-]|\\u[\da-fA-F]{4})+)$/,
+    '$1"',
+  );
   const assignment = /window\.(demoresource|USER_DATA_KEY|USER_DATA_IV)\s*=\s*("(?:[^"\\]|\\.)*")/g;
   const values = {};
   try {
