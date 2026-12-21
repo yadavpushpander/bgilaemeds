@@ -193,7 +193,7 @@ header .nav-group-title img[src*='nav-icon-agent'] { --icon-scale: 0.94; }
 
 /* the two-wheeler icon is wider on live (60x47 box) */
 header .nav-group-title img[src*='nav-icon-twowheeler'] {
-  width: 60px;
+  width: 40px;
 }
 
 header .nav-group-label {
