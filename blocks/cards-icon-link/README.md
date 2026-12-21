@@ -1,18 +1,16 @@
-# cards-icon-link
+# Cards Icon Link
 
-Custom **cards** block. Purpose: Icon + linked label tiles (downloadable documents) in a slider.
+Add one row per document with an icon, a linked label and an optional **Tab label**.
+Use the same tab label for every card in a group. Tabs appear in first appearance
+order and the first tab opens by default. A single tab stays visible.
 
-## Authoring (Document Authoring)
+| Icon | Linked label | Tab label |
+| --- | --- | --- |
+| Brochure icon | Brochure | Health |
+| Document icon | Policy Wordings | Health |
+| Document icon | Claim Form | Motor |
 
-Model: `collection`
-
-Repeating rows — one row per item. Each item: one row per tile: icon | linked label.
-
-## Supported variations
-
-No variations.
-
-## Universal Editor fields
-
-- Content fields derived from the block's decorate contract.
-- A separate `-item` model defines one repeated item.
+Place the heading and introduction immediately before the block in the same
+section. Existing cards under the Download Policy Document heading default to
+Health. Elsewhere, blank labels join the first named group. Without any labels
+or the policy heading, the block keeps its original slider layout.

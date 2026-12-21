@@ -16,6 +16,7 @@
  *  drawer (last section): <h2> group labels + <ul> links, <p> app badges
  */
 
+import { getMetadata } from '../../scripts/aem.js';
 import normalizeFragmentMarkup from '../../scripts/fragment-markup.js';
 // wishlist: adds a plan picked before signing in
 import '../../scripts/wishlist.js';
@@ -347,13 +348,31 @@ function buildSearchPopup(nested, trigger) {
   return el('div', '', form, results);
 }
 
+const languagePaths = new Map([
+  ['English', 'health-insurance-plans-new'],
+  ['हिंदी', 'hindi/health-insurance-plans.html'],
+  ['मराठी', 'marathi/health-insurance-plans.html'],
+  ['தமிழ்', 'tamil/health-insurance-plans.html'],
+  ['ગુજરાતી', 'gujarati/health-insurance-plans.html'],
+  ['తెలుగు', 'telugu/health-insurance-plans.html'],
+  ['বাংলা', 'bengali/health-insurance-plans.html'],
+  ['മലയാള', 'malayalam/health-insurance-plans.html']
+]);
+
 function buildChoicePopup(nested) {
   const list = el('ul', 'nav-choice-list');
   childrenOfType(nested, 'li').forEach((li, i) => {
-    const opt = el('button', 'nav-choice', el('span', '', document.createTextNode(li.textContent.trim())), el('i'));
+    const label = li.textContent.trim();
+    const opt = el('button', 'nav-choice', el('span', '', document.createTextNode(label)), el('i'));
     opt.type = 'button';
     opt.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
     opt.addEventListener('click', () => {
+      const path = languagePaths.get(label);
+      if (path) {
+        const domain = getMetadata('bajaj-domain').trim() || 'https://www.bajajgeneralinsurance.com/';
+        window.location.assign(new URL(`/${path}`, domain).href);
+        return;
+      }
       list.querySelectorAll('.nav-choice').forEach((o) => o.setAttribute('aria-pressed', o === opt ? 'true' : 'false'));
     });
     list.append(el('li', '', opt));

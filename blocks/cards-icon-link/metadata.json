@@ -8,13 +8,14 @@
     "sectionStyles": []
   },
   "contentPattern": {
-    "structure": "one row per tile: icon | linked label",
+    "structure": "one row per tile: icon | linked label | optional tab label",
     "rows": [
       {
         "row": "n (one per card)",
         "cells": [
           "image or icon (optional; omitted for text-only cards)",
-          "text: number/title (heading where it is one), description, CTA link"
+          "text: number/title (heading where it is one), description, CTA link",
+          "optional tab label shared by related cards"
         ]
       }
     ],

@@ -48,6 +48,20 @@ export default function decorate(block) {
   block.querySelectorAll('.columns-promo-text-col').forEach((col) => {
     const ctas = [];
     col.querySelectorAll('p').forEach((p) => {
+      // Authors may paste bullets as plain text, separated by line breaks.
+      if (p.textContent.trim().startsWith('•') && !p.querySelector(':not(br)')) {
+        const lines = [...p.childNodes].map((node) => node.textContent.trim()).filter(Boolean);
+        if (lines.every((line) => line.startsWith('•'))) {
+          const list = document.createElement('ul');
+          lines.forEach((line) => {
+            const item = document.createElement('li');
+            item.textContent = line.slice(1).trim();
+            list.append(item);
+          });
+          p.replaceWith(list);
+          return;
+        }
+      }
       const links = [...p.querySelectorAll('a')];
       if (!links.length || links.some((a) => a.textContent.trim() !== p.textContent.trim() && p.textContent.trim() !== '')) return;
       // paragraphs holding only linked images (e.g. app store badges) render inline

@@ -45,11 +45,18 @@
   line-height: 25.2px;
 }
 
+.columns-promo .columns-promo-text-col ul,
 .columns-promo .columns-promo-text-col p {
   margin: 0;
   color: var(--bajaj-color-white);
   font-size: var(--bajaj-font-size-mobile-body-2);
   line-height: 23.2px;
+}
+
+.columns-promo .columns-promo-text-col ul {
+  padding-inline-start: 1.25em;
+  list-style: disc outside;
+  text-align: start;
 }
 
 /* linked image badges */
@@ -186,6 +193,7 @@ main .columns-promo .columns-promo-cta a:any-link:focus-visible {
     line-height: 33.6px;
   }
 
+  .columns-promo .columns-promo-text-col ul,
   .columns-promo .columns-promo-text-col p {
     font-size: var(--bajaj-font-size-desktop-body-2);
     line-height: 26.1px;

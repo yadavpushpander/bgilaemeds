@@ -22,7 +22,7 @@ function urlParam(name) {
 }
 
 function whenBotReady(callback, attempts = 50) {
-  if (window.YellowMessengerPlugin?.openBot) {
+  if (document.getElementById('ymIframe')?.offsetWidth) {
     callback(true);
   } else if (attempts > 0) {
     setTimeout(() => whenBotReady(callback, attempts - 1), 200);
@@ -37,6 +37,7 @@ function loadWidget() {
     bot: CHATBOT_CONFIG.bot,
     host: CHATBOT_CONFIG.host,
     hideChatButton: true,
+    autoOpen: true,
     payload: {
       type: '',
       data_source: urlParam('src'),
@@ -72,7 +73,6 @@ function createLauncher() {
     const finish = (ready) => {
       launcher.removeAttribute('aria-busy');
       if (ready) {
-        window.YellowMessengerPlugin.openBot();
         launcher.hidden = true;
       } else {
         script?.remove();
@@ -83,6 +83,7 @@ function createLauncher() {
       script.addEventListener('error', () => finish(false), { once: true });
       document.head.append(script);
     } else {
+      window.YellowMessengerPlugin.openBot();
       whenBotReady(finish);
     }
   });

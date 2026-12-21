@@ -2,7 +2,7 @@ import { loadConsent, openCookiePreferences } from './martech.js';
 
 let pendingPreferences;
 
-export function getPlayerSource(href) {
+export function getPlayerSource(href, { enableSharing = false } = {}) {
   let url;
   try {
     url = new URL(href);
@@ -22,7 +22,10 @@ export function getPlayerSource(href) {
   }
   if (!id || !/^[\w-]{11}$/.test(id)) return null;
 
-  const embed = new URL(`https://www.youtube-nocookie.com/embed/${id}`);
+  // The privacy-enhanced player offers Copy link instead of YouTube's Share menu.
+  const embedHost = enableSharing && host !== 'youtube-nocookie.com'
+    ? 'www.youtube.com' : 'www.youtube-nocookie.com';
+  const embed = new URL(`https://${embedHost}/embed/${id}`);
   const start = url.searchParams.get('start') || url.searchParams.get('t');
   if (/^\d+s?$/.test(start)) embed.searchParams.set('start', parseInt(start, 10));
   return { url: embed.href, tag: 'iframe' };
@@ -103,8 +106,8 @@ function buildConsentPrompt(dialog, loadPlayer, link, copy) {
   return prompt;
 }
 
-export function bindVideo(link, block, copy) {
-  const source = getPlayerSource(link.href);
+export function bindVideo(link, block, copy, options) {
+  const source = getPlayerSource(link.href, options);
   if (!source || typeof HTMLDialogElement === 'undefined') return;
   link.setAttribute('aria-haspopup', 'dialog');
   link.addEventListener('click', (event) => {
@@ -123,7 +126,7 @@ export function bindVideo(link, block, copy) {
       const player = document.createElement(source.tag);
       player.title = title;
       if (source.tag === 'iframe') {
-        player.allow = 'encrypted-media; picture-in-picture; fullscreen';
+        player.allow = 'encrypted-media; picture-in-picture; fullscreen; web-share; clipboard-write';
         player.allowFullscreen = true;
         player.referrerPolicy = 'strict-origin-when-cross-origin';
       } else {

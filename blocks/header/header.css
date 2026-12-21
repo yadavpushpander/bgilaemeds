@@ -830,7 +830,7 @@ body.nav-drawer-open {
   header .nav-drawer {
     inset: 0 0 0 auto;
     width: 420px;
-    padding: 33px 0 0;
+    padding: 0;
     transform: translateX(100%);
     transition: transform 0.5s;
   }
@@ -840,9 +840,10 @@ body.nav-drawer-open {
   }
 
   header .nav-drawer-close {
-    position: absolute;
+    position: sticky;
+    z-index: 1;
     top: 35px;
-    right: 35px;
+    margin: 33px 35px -33px auto;
     display: block;
     width: 30px;
     height: 33px;
