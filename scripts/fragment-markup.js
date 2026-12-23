@@ -43,3 +43,15 @@ export default function normalizeFragmentMarkup(root) {
   // empty headings ids so decoration never depends on generated ids
   root.querySelectorAll('h2[id], h3[id]').forEach((h) => h.removeAttribute('id'));
 }
+
+/** Link both brand logos to the public homepage, including on preview hosts. */
+export function appendBrandLogo(brand, image, authoredLink) {
+  if (!image && !authoredLink) return;
+  const link = authoredLink || document.createElement('a');
+  link.href = 'https://www.bajajgeneralinsurance.com/';
+  if (image) {
+    if (!image.alt.trim()) image.alt = 'Bajaj General Insurance';
+    if (!link.contains(image)) link.replaceChildren(image);
+  }
+  brand.append(link);
+}

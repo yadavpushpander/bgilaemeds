@@ -12,7 +12,7 @@
  *  n. copyright
  */
 
-import normalizeFragmentMarkup from '../../scripts/fragment-markup.js';
+import normalizeFragmentMarkup, { appendBrandLogo } from '../../scripts/fragment-markup.js';
 import { openCookiePreferences } from '../../scripts/martech.js';
 
 const GROUPS_PER_ROW = 4;
@@ -87,12 +87,11 @@ function buildTop(section) {
   const children = [...section.children];
   const title = section.querySelector('h2');
   const titleIndex = children.findIndex((child) => child.contains(title));
-  const logoPara = children.slice(0, titleIndex < 0 ? children.length : titleIndex)
-    .find((child) => child.tagName === 'P');
-  const logo = logoPara && (logoPara.querySelector('a') || logoPara.querySelector('img'));
-  const logoImage = logoPara?.querySelector('img');
-  if (logoImage && !logoImage.alt.trim()) logoImage.alt = 'bajaj general';
-  if (logo) brand.append(logo);
+  const brandContent = children.slice(0, titleIndex < 0 ? children.length : titleIndex);
+  const logoImage = brandContent.find((child) => child.querySelector('img'))?.querySelector('img');
+  const logoLink = logoImage?.closest('a[href]')
+    || brandContent.find((child) => child.querySelector('a[href]'))?.querySelector('a[href]');
+  appendBrandLogo(brand, logoImage, logoLink);
   const social = el('div', 'footer-social');
   const icons = title ? children.slice(titleIndex + 1)
     .map((child) => (child.matches('img') ? child : child.querySelector('img')))

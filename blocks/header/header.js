@@ -17,7 +17,7 @@
  */
 
 import { getMetadata } from '../../scripts/aem.js';
-import normalizeFragmentMarkup from '../../scripts/fragment-markup.js';
+import normalizeFragmentMarkup, { appendBrandLogo } from '../../scripts/fragment-markup.js';
 // wishlist: adds a plan picked before signing in
 import '../../scripts/wishlist.js';
 import {
@@ -356,7 +356,7 @@ const languagePaths = new Map([
   ['ગુજરાતી', 'gujarati/health-insurance-plans.html'],
   ['తెలుగు', 'telugu/health-insurance-plans.html'],
   ['বাংলা', 'bengali/health-insurance-plans.html'],
-  ['മലയാള', 'malayalam/health-insurance-plans.html']
+  ['മലയാള', 'malayalam/health-insurance-plans.html'],
 ]);
 
 function buildChoicePopup(nested) {
@@ -552,8 +552,7 @@ export default async function decorate(block) {
 
   // brand
   const brand = el('div', 'nav-brand');
-  const logoLink = brandSection?.querySelector('a');
-  if (logoLink) brand.append(logoLink);
+  appendBrandLogo(brand, brandSection?.querySelector('img'), brandSection?.querySelector('a'));
   nav.append(brand);
 
   // drawer

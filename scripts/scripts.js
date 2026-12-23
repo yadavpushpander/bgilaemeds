@@ -17,6 +17,7 @@ import './first-visit.js';
 // Initialize VAPT globals from page metadata before decorating blocks.
 import './site-config.js';
 import { addPageSchema, addPlanListSchema } from './schema.js';
+import { initHealthAnalytics, isHealthPage } from './health-analytics.js';
 import applySeoMeta from './seo-meta.js';
 
 /**
@@ -242,5 +243,10 @@ async function loadPage() {
   loadDelayed();
 }
 
-loadAnalyticsOnInteraction();
+if (isHealthPage()) {
+  initHealthAnalytics();
+  import('./martech.js').then(({ loadLaunch }) => loadLaunch());
+} else {
+  loadAnalyticsOnInteraction();
+}
 loadPage();
