@@ -167,3 +167,20 @@
     font-weight: var(--bajaj-font-weight-bold);
   }
 }
+
+main .section.tabs-faq-container .default-content-wrapper h2 {
+  font-size: var(--bajaj-font-size-mobile-heading-3);
+}
+
+@media (width <=760px) {
+  main .section.tabs-faq-container .default-content-wrapper h2 {
+    font-weight: var(--bajaj-font-weight-regular);
+    line-height: 23px;
+  }
+}
+
+@media (width >=900px) {
+  main .section.tabs-faq-container .default-content-wrapper h2 {
+    font-size: var(--bajaj-font-size-desktop-heading-4);
+  }
+}

@@ -548,3 +548,11 @@ main .section.teal-gradient.split:has(> .tabs-guide-wrapper)>.tabs-guide-wrapper
     line-height: normal;
   }
 }
+
+@media (width <=760px) {
+  main .section.tabs-guide-container .default-content-wrapper h2 {
+    color: var(--ink-color);
+    font-weight: var(--bajaj-font-weight-regular);
+    text-transform: none;
+  }
+}

@@ -206,3 +206,23 @@
     margin: 0;
   }
 }
+
+main .section.cards-icon-link-container .default-content-wrapper p>a.cta-link {
+  font-size: var(--bajaj-font-size-desktop-button-link-normal);
+  padding: 15px 44px;
+}
+
+/* Download button hover, same as the live site: blue fill, white text */
+main .section.cards-icon-link-container .default-content-wrapper p>a.cta-link:is(:hover, :focus-visible) {
+  border-color: transparent;
+  background-color: var(--brand-primary-hover);
+  color: var(--bajaj-color-white);
+}
+
+@media (width <=760px) {
+  /* Download button: 147x41 pill */
+  main .section.cards-icon-link-container .default-content-wrapper p>a.cta-link {
+    padding: 12px 36px;
+    border-radius: var(--radius-m);
+  }
+}

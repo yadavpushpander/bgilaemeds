@@ -182,3 +182,23 @@
     padding: 20px 55px;
   }
 }
+
+main .section.table-bordered-container .default-content-wrapper p {
+  color: var(--bajaj-color-neutral-555);
+}
+
+@media (width <=760px) {
+  /* table bands (live .compare-title / .compare-subtitle) */
+  main .section.table-bordered-container .default-content-wrapper h2 {
+    margin-bottom: 0;
+    padding-inline: 12px;
+  }
+
+  main .section.table-bordered-container .default-content-wrapper p {
+    margin: 0;
+    padding: 24px 14px 0;
+    color: var(--bajaj-color-neutral-555);
+    font-size: var(--bajaj-font-size-mobile-body-3);
+    line-height: 1.6;
+  }
+}

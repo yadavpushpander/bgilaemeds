@@ -70,3 +70,18 @@
     line-height: 1.5;
   }
 }
+
+@media (width <=760px) {
+  /* live .incExcTitle: intro right under the title, 20px to the first point */
+  main .section.cards-text-grid-container .default-content-wrapper h2 {
+    margin-bottom: 0;
+  }
+
+  main .section.cards-text-grid-container>.cards-text-grid-wrapper {
+    margin-top: 0;
+  }
+
+  main .section.cards-text-grid-container .default-content-wrapper p {
+    margin-bottom: 0;
+  }
+}

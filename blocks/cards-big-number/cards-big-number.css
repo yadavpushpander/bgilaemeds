@@ -112,7 +112,6 @@
 }
 
 @media (width > 480px) {
-
   .cards-big-number .cards-big-number-number,
   .cards-big-number .cards-big-number-card-body p.cards-big-number-number {
     width: 100px;
@@ -139,5 +138,12 @@
 
   .cards-big-number .cards-big-number-toggle {
     display: none;
+  }
+}
+
+@media (width <=760px) {
+  /* live .heading2: 16px under the title, then 32px to the cards (margins collapse) */
+  main .section.cards-big-number-container .default-content-wrapper h2 {
+    margin-bottom: 48px;
   }
 }

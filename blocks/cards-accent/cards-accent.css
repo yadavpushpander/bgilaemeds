@@ -122,3 +122,16 @@
     display: none;
   }
 }
+
+@media (width <=760px) {
+  main .section.cards-accent-container .default-content-wrapper h2 {
+    margin-bottom: 0;
+  }
+}
+
+@media (width >=900px) {
+  /* cards-accent intro copy is smaller on desktop */
+  main .section.cards-accent-container .default-content-wrapper p {
+    font-size: var(--bajaj-font-size-desktop-body-4);
+  }
+}
