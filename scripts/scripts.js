@@ -183,6 +183,10 @@ async function loadLazy(doc) {
   loadHeader(doc.querySelector('header'));
 
   const main = doc.querySelector('main');
+  // Apply shared section styles before revealing the remaining blocks.
+  await loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`).catch(() => {
+    // Keep loading content if the stylesheet is unavailable.
+  });
   await loadSections(main);
   addPlanListSchema();
   nameGenericLinks(main);
@@ -193,7 +197,6 @@ async function loadLazy(doc) {
 
   loadFooter(doc.querySelector('footer'));
 
-  loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
 
   // Initialize the data layer and cookie consent during page startup.
