@@ -1,7 +1,6 @@
-import initAutoplay, { initCardScaling } from '../../scripts/slider-autoplay.js';
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
-import initSlider from '../../scripts/slider.js';
+import initSlider, { initAutoplay, initCardScaling } from '../../scripts/slider.js';
 
 function groupCardActions(body) {
   const actions = document.createElement('div');

@@ -12,7 +12,7 @@
  *  n. copyright
  */
 
-import normalizeFragmentMarkup, { appendBrandLogo } from '../../scripts/fragment-markup.js';
+import { normalizeFragmentMarkup, appendBrandLogo } from '../../scripts/utilities.js';
 import { openCookiePreferences } from '../../scripts/martech.js';
 
 const GROUPS_PER_ROW = 4;

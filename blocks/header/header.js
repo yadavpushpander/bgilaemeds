@@ -17,7 +17,7 @@
  */
 
 import { getMetadata } from '../../scripts/aem.js';
-import normalizeFragmentMarkup, { appendBrandLogo } from '../../scripts/fragment-markup.js';
+import { normalizeFragmentMarkup, appendBrandLogo } from '../../scripts/utilities.js';
 // wishlist: adds a plan picked before signing in
 import '../../scripts/wishlist.js';
 import {

@@ -32,14 +32,12 @@ npm run lint
 
 ## Health Insurance Plans analytics
 
-The December 22, 2026 Health Insurance Plans TSD applies to paths ending in
-`/health-insurance-plans-new`, including the local `.html` variant. On localhost and 127.0.0.1,
-`/health-insurance-plans/comprehensive-health-insurance` uses the same tracking
-and keeps the TSD page name. The head module
-initializes `window.adobeDataLayer` before DOMContentLoaded. It queues
-`allPageView` and `pageLoad` in that order. Adobe Launch uses the existing
-`launch-script` metadata and consent loader. Other routes retain the existing
-interaction-triggered Launch behavior.
+Tracking starts on every page that loads the site entry script, regardless of
+hostname or path. The TSD page name remains `health-insurance-plans-new`.
+The head module queues `allPageView` and `pageLoad` before DOMContentLoaded.
+Adobe Launch uses the existing `launch-script` metadata and consent loader.
+Console output is enabled in all environments and omits user details other
+than login status, link destinations and quote fields.
 
 Set `product-id` and `product-name` page metadata for the product context.
 The session supplies the user ID and any available login method, profile
@@ -55,9 +53,5 @@ play clicks. For Tools links, the position includes the selected tab as shown
 in slide 35's examples. Guide positions use “and” consistently across slides
 19–21.
 
-For local checks, serve the repository root with
-`python3 -m http.server 8127 --bind 127.0.0.1` and open
-`http://127.0.0.1:8127/test/health-analytics.html`. The fixture checks the
-data layer without loading Launch. In staging, verify the authored headings,
-active tabs, configured Launch property, consent behavior and actual quote
-response against the TSD before production validation.
+To check events, filter the browser console by `[Health Analytics]` and
+inspect `window.adobeDataLayer` for the complete payloads.

@@ -1,5 +1,5 @@
 import { isAuthorHost } from '../../scripts/session.js';
-import { isFirstVisit, scrollPercent } from '../../scripts/first-visit.js';
+import { isFirstVisit, scrollPercent } from '../../scripts/utilities.js';
 
 /* live wording (Adobe Target activity 812922), used for fields the author leaves empty */
 const defaults = {

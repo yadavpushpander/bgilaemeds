@@ -1,7 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
-import { createSlideAnimation } from '../../scripts/slider-autoplay.js';
-import initSlider from '../../scripts/slider.js';
+import initSlider, { createSlideAnimation } from '../../scripts/slider.js';
 import { bindVideo, getPlayerSource, readVideoConsentCopy } from '../../scripts/video-player.js';
 
 let blockCount = 0;

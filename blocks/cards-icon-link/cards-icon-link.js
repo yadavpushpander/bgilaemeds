@@ -1,7 +1,7 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 import initSlider from '../../scripts/slider.js';
-import buildCardTabs from '../../scripts/card-tabs.js';
+import { buildCardTabs } from '../../scripts/utilities.js';
 
 function buildList(rows) {
   const ul = document.createElement('ul');

@@ -1,6 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
-import { isHealthPage, trackQuote } from '../../scripts/health-analytics.js';
+import { trackQuote } from '../../scripts/health-analytics.js';
 import submitQuote, { quoteFields } from './mock-quote-api.js';
 
 const termsLabelPattern = /^terms?\s*(?:&|and)\s*conditions?$/i;
@@ -199,16 +199,14 @@ function buildQuoteForm(termsLink, settings) {
       const response = await submitQuote(payload);
       if (!response.ok) throw new Error('Quote submission rejected');
       const redirect = settings.get('quote-redirect-url');
-      if (isHealthPage()) {
-        const result = await response.json().catch(() => null);
-        trackQuote({
-          encryptedMobileNumber: result?.encryptedMobileNumber,
-          referenceId: result?.referenceId,
-          pincode: payload.pincode,
-          consent: payload.consent,
-          redirect,
-        });
-      }
+      const result = await response.json().catch(() => null);
+      trackQuote({
+        encryptedMobileNumber: result?.encryptedMobileNumber,
+        referenceId: result?.referenceId,
+        pincode: payload.pincode,
+        consent: payload.consent,
+        redirect,
+      });
       if (redirect) {
         window.location.assign(buildQuoteRedirect(redirect, payload));
       } else {

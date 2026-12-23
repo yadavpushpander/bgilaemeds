@@ -4,7 +4,7 @@
  */
 import {
   highlighted, plainText, recentSearches, searchSite, searchUrl,
-} from '../../scripts/search.js';
+} from '../../scripts/utilities.js';
 
 export default function bindSearch(form, input, panel) {
   const heading = document.createElement('p');

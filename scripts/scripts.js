@@ -12,13 +12,10 @@ import {
 } from './aem.js';
 // login session: sign-in return, and guests on cart / dashboard pages sign in first
 import { getApiAccess } from './session.js';
-// marks a visitor's first visit (sticky quote bar and scroll popup show only then)
-import './first-visit.js';
 // Initialize VAPT globals from page metadata before decorating blocks.
-import './site-config.js';
+import { applySeoMeta, initFirstVisit } from './utilities.js';
 import { addPageSchema, addPlanListSchema } from './schema.js';
-import { initHealthAnalytics, isHealthPage } from './health-analytics.js';
-import applySeoMeta from './seo-meta.js';
+import { initHealthAnalytics } from './health-analytics.js';
 
 /**
  * Moves all the attributes from a given elmenet to another given element.
@@ -217,24 +214,6 @@ function loadDelayed() {
   // load anything that can be postponed to the latest here
 }
 
-function loadAnalyticsOnInteraction() {
-  const controller = new AbortController();
-  const load = (event) => {
-    if (!event.isTrusted) return;
-    controller.abort();
-    import('./martech.js').then(({ loadLaunch }) => loadLaunch());
-  };
-  // Listen for scroll input so restoring the scroll position or following a hash
-  // on startup does not trigger Launch.
-  ['wheel', 'touchmove', 'click', 'keydown'].forEach((type) => {
-    window.addEventListener(type, load, {
-      capture: true,
-      passive: true,
-      signal: controller.signal,
-    });
-  });
-}
-
 async function loadPage() {
   // Start configuration and token retrieval without blocking rendering.
   getApiAccess().catch(() => {}); // Wishlist retries if startup fails.
@@ -243,10 +222,7 @@ async function loadPage() {
   loadDelayed();
 }
 
-if (isHealthPage()) {
-  initHealthAnalytics();
-  import('./martech.js').then(({ loadLaunch }) => loadLaunch());
-} else {
-  loadAnalyticsOnInteraction();
-}
+initFirstVisit();
+initHealthAnalytics();
+import('./martech.js').then(({ loadLaunch }) => loadLaunch());
 loadPage();

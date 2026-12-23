@@ -10,19 +10,16 @@ const text = (el) => normalize(el?.textContent);
 const label = (el) => text(el) || normalize(el?.getAttribute('aria-label') || el?.querySelector('img')?.alt);
 const fields = { name: 'your name', mobile: 'your mobile number', pincode: 'your pincode' };
 
-const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-
-export function isHealthPage() {
-  const { pathname } = window.location;
-  const path = pathname.replace(/(?:[.]html)?[/]?$/i, '');
-  return path.endsWith(`/${page}`)
-    || (isLocal && path === '/health-insurance-plans/comprehensive-health-insurance');
-}
-
 function logEvent(event, details) {
-  if (!isLocal) return;
+  const safe = { ...details };
+  if (details.userInfo) safe.userInfo = { status: details.userInfo.status };
+  if (details.linkInfo) {
+    const { linkName, linkType, linkPosition } = details.linkInfo;
+    safe.linkInfo = { linkName, linkType, linkPosition };
+  }
+  delete safe.dynamicFields;
   // eslint-disable-next-line no-console
-  console.log('[Health Analytics]', event, details);
+  console.log('[Health Analytics]', event, safe);
 }
 
 // Preserve Adobe event casing and opaque identifiers. Only descriptive values are lowercased.
@@ -50,9 +47,7 @@ function push(event, eventPosition, details = {}) {
     ...details,
   };
   window.adobeDataLayer.push(payload);
-  // Keep quote details out of the console.
-  if (event === 'submit') logEvent(event, payload.linkInfo);
-  else logEvent(event, payload);
+  logEvent(event, payload);
 }
 
 function trackLink(el, eventPosition, linkPosition = eventPosition, linkName = label(el), event = 'linkClicked', details = {}) {
@@ -76,14 +71,16 @@ function trackFooter(el) {
   trackLink(el, 'footer', position, logo ? 'logo' : label(el), 'footerClick');
 }
 
-const ctas = new Map([
-  ['family health insurance plans', ['what are the top benefits of buying health insurance plans?', 'family protection']],
-  ['maternity plans', ['what are the top benefits of buying health insurance plans?', 'maternity add-ons']],
-  ['calculate premium', ['know your health insurance premium in just 2 minutes']],
-  ['individual health plan', ['what are the key factors to consider before buying a health insurance plan', 'personal health related factors']],
-  ['health insurance portability', ['what is health insurance portability?']],
-  ['health insurance claim', ['what are the documents required for health insurance claim reimbursement?']],
-]);
+// Read authored copy at click time. A nested list item belongs to its outer card.
+function trackContentLink(el, section, name) {
+  const card = el.closest('.cards-numbered-card-body, .cards-list-cards > li');
+  const cardTitle = text(card?.querySelector('.cards-list-title, h3, h4'));
+  const headings = [...section.querySelectorAll('h2')];
+  const heading = text(headings.reverse().find((node) => (
+    node.contains(el) || node.compareDocumentPosition(el) === Node.DOCUMENT_POSITION_FOLLOWING
+  ))) || text(section.querySelector('h3')) || cardTitle;
+  if (heading) trackLink(el, heading, cardTitle || heading, name);
+}
 
 function trackClick({ target }) {
   const el = target.closest('a[href], button, summary');
@@ -150,9 +147,9 @@ function trackClick({ target }) {
     trackLink(el, 'awards & recognition', undefined, title || name);
   } else if (heading.includes('popular search') && el.matches('a')) {
     trackLink(el, 'popular searches');
-  } else if (ctas.has(name)) {
-    const [group, linkPosition] = ctas.get(name);
-    trackLink(el, group, linkPosition, name);
+  } else if (el.matches('a[href]')
+    && el.closest('.cards-numbered, .cards-list, .columns, .columns-promo, .columns-text-image, .default-content-wrapper')) {
+    trackContentLink(el, section, name);
   }
 }
 

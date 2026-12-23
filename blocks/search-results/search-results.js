@@ -1,6 +1,6 @@
 import {
   highlighted, plainText, recentSearches, resultUrl, searchSite,
-} from '../../scripts/search.js';
+} from '../../scripts/utilities.js';
 
 const tabs = [['', 'All'], ['page', 'Webpages'], ['document', 'Documents']];
 const pageWindow = 5;

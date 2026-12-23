@@ -1,6 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { isAuthorHost } from '../../scripts/session.js';
-import { isFirstVisit, popupShownKey, scrollPercent } from '../../scripts/first-visit.js';
+import { isFirstVisit, popupShownKey, scrollPercent } from '../../scripts/utilities.js';
 
 /* live content (Adobe Target activity 847137), used for fields the author leaves empty */
 const defaults = {

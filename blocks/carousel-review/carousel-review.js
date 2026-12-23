@@ -1,8 +1,7 @@
-import buildCardTabs from '../../scripts/card-tabs.js';
-import initAutoplay, { initCardScaling } from '../../scripts/slider-autoplay.js';
+import { buildCardTabs } from '../../scripts/utilities.js';
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
-import initSlider from '../../scripts/slider.js';
+import initSlider, { initAutoplay, initCardScaling } from '../../scripts/slider.js';
 
 /**
  * Tags the paragraphs of a review text cell (quote, name, city, rating, date)

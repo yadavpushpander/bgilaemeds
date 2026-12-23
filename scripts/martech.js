@@ -11,7 +11,7 @@
  * Launch only after the shim has loaded.
  */
 
-import { ENV, LAUNCH_URL } from './site-config.js';
+import { ENV, LAUNCH_URL } from './utilities.js';
 
 export const MARTECH_CONFIG = {
   consent: {
