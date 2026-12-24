@@ -123,7 +123,7 @@
   }
 
   .table-bordered .table-bordered-scroll :is(th, td) {
-    width: min(50cqi, 130px);
+    width: min(50cqi, 126px);
     overflow-wrap: anywhere;
   }
 }
