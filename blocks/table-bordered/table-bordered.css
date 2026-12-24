@@ -123,12 +123,13 @@
   }
 
   .table-bordered .table-bordered-scroll :is(th, td) {
-    width: min(50cqi, 176px);
+    width: min(50cqi, 130px);
     overflow-wrap: anywhere;
   }
 }
 
 @media (width >=600px) {
+
   .table-bordered th,
   .table-bordered td {
     padding: 8px 12px;
@@ -166,6 +167,7 @@
 } */
 
 @media (width >=1367px) {
+
   .table-bordered th,
   .table-bordered td {
     padding: 15px 20px;
@@ -188,6 +190,7 @@ main .section.table-bordered-container .default-content-wrapper p {
 }
 
 @media (width <=760px) {
+
   /* table bands (live .compare-title / .compare-subtitle) */
   main .section.table-bordered-container .default-content-wrapper h2 {
     margin-bottom: 0;

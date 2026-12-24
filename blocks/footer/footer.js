@@ -16,7 +16,8 @@ import { normalizeFragmentMarkup, appendBrandLogo } from '../../scripts/utilitie
 import { openCookiePreferences } from '../../scripts/martech.js';
 
 const GROUPS_PER_ROW = 4;
-const isDesktop = window.matchMedia('(width >= 1200px)');
+// production switches from single groups to whole rows above 520px
+const isRowLayout = window.matchMedia('(width > 520px)');
 
 async function fetchFooter() {
   // metadata-independent: /content first (local preview), then root (DA/EDS)
@@ -169,11 +170,11 @@ function buildAccordionBand(section) {
       if (e.target.closest('a')) return;
       const trigger = e.target.closest('.footer-products-title, .footer-products-chevron');
       if (!trigger) return;
-      if (isDesktop.matches) {
-        // desktop: any title opens the whole row
+      if (isRowLayout.matches) {
+        // rows: any title opens the whole row
         row.classList.toggle('is-open');
       } else {
-        // mobile: each group opens on its own, one at a time per row
+        // phone: each group opens on its own, one at a time per row
         const current = trigger.closest('.footer-products-group');
         row.querySelectorAll('.footer-products-group').forEach((g) => {
           g.classList.toggle('is-open', g === current && !g.classList.contains('is-open'));
@@ -265,7 +266,7 @@ export default async function decorate(block) {
   });
 
   // accordion behaviour differs per layout: reset open states when crossing the breakpoint
-  isDesktop.addEventListener('change', () => {
+  isRowLayout.addEventListener('change', () => {
     footer.querySelectorAll('.footer-products-row, .footer-products-group').forEach((n) => n.classList.remove('is-open'));
     footer.querySelectorAll('.footer-products-title').forEach((b) => b.setAttribute('aria-expanded', 'false'));
   });
