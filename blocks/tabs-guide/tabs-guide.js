@@ -45,7 +45,7 @@ function bindGuideVideo(panel, block, copy, tabTitle, videoCell) {
   link.classList.remove('button');
   link.classList.add('tabs-guide-video-link');
   link.setAttribute('aria-label', link.textContent.trim() || `Play video: ${tabTitle}`);
-  bindVideo(link, block, copy, { enableSharing: true });
+  bindVideo(link, block, copy);
 }
 
 function groupCoverageEntries(panel) {

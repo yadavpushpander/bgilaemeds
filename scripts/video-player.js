@@ -106,7 +106,7 @@ function buildConsentPrompt(dialog, loadPlayer, link, copy) {
   return prompt;
 }
 
-export function bindVideo(link, block, copy, options) {
+export function bindVideo(link, block, copy, options = { enableSharing: true }) {
   const source = getPlayerSource(link.href, options);
   if (!source || typeof HTMLDialogElement === 'undefined') return;
   link.setAttribute('aria-haspopup', 'dialog');

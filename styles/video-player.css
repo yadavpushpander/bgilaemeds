@@ -21,21 +21,42 @@
   border: 0;
 }
 
+.video-player-dialog:has(iframe) {
+  max-width: 70vw;
+}
+
+.video-player-dialog iframe {
+  height: min(300px, 85dvh);
+}
+
+@media (width >=600px) {
+  .video-player-dialog:has(iframe) {
+    max-width: none;
+  }
+
+  .video-player-dialog iframe {
+    height: auto;
+    max-height: 370px;
+  }
+}
+
+/* Keep the full tap target around the visible close circle. */
 .video-player-dialog-close {
   position: absolute;
   z-index: 1;
   top: -16px;
-  right: -10px;
+  right: -15px;
   display: grid;
   width: 36px;
   height: 36px;
   place-items: center;
-  padding: 0;
+  padding: 5.5px;
   border: 0;
   border-radius: 50%;
   background: var(--bajaj-color-black);
+  background-clip: content-box;
   color: var(--bajaj-color-white);
-  font-size: var(--bajaj-font-size-desktop-heading-4);
+  font-size: 18px;
   line-height: 1;
   cursor: pointer;
 }
