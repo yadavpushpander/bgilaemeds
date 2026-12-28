@@ -52,7 +52,7 @@
   scroll-snap-type: x proximity;
 }
 
-@media (width >= 900px) {
+@media (width >=900px) {
   .cards-product:not(.product-card-carousel) .slider-track {
     scroll-snap-type: none;
   }
@@ -232,6 +232,7 @@
 }
 
 @media (width >=900px) {
+
   /* source: 44px from heading row to cards */
   .cards-product {
     padding: 28px 0 12.5px;
@@ -260,11 +261,11 @@
     margin: 20px 0;
   }
 
-  .cards-product .cards-product-card-body li {
+  /* .cards-product .cards-product-card-body li {
     margin-bottom: 12px;
     font-size: var(--bajaj-font-size-caption);
     line-height: 13.6px;
-  }
+  } */
 
   /* progress bar sits 54px below the cards, as in the source */
   .cards-product .slider-controls {
