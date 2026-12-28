@@ -196,7 +196,7 @@
   }
 
   .tabs-tools .slider-track>li {
-    flex-basis: calc(60% / 3.14 - 10px);
+    flex-basis: calc(100% / 3.2 - 10px);
     padding: 20px;
     border-radius: 20px;
   }
@@ -288,7 +288,7 @@
   }
 
   .tabs-tools .slider-track>li {
-    flex-basis: calc(60% / 3 - 16px);
+    flex-basis: calc(100% / 3 - 16px);
     padding: 32px;
   }
 
@@ -303,6 +303,19 @@
 
   .tabs-tools .slider-controls {
     margin-top: 15px;
+  }
+}
+
+/* live shows three tiles below 1450px and five from there */
+@media (width >=1450px) {
+  .tabs-tools .slider-track>li {
+    flex-basis: calc(100% / 5 - 16px);
+  }
+}
+
+@media (width >=1601px) {
+  .tabs-tools .slider-track>li {
+    padding: 45px;
   }
 }
 

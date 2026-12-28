@@ -11,9 +11,15 @@
   padding: 0 0 15px;
   display: flex;
   gap: 8px;
-  overflow-x: auto;
+  overflow-x: hidden;
+  touch-action: pan-y pinch-zoom;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+}
+
+.cards-icon-link .slider-track.is-auto-sliding {
+  scroll-snap-type: none;
+  scroll-behavior: auto;
 }
 
 .cards-icon-link .slider-track::-webkit-scrollbar {
@@ -97,29 +103,40 @@
   display: none;
 }
 
-.cards-icon-link .slider-controls button {
-  display: none;
-}
-
-.cards-icon-link .slider-progress {
+/* Keep the visible line thin while providing a larger tap target. */
+.cards-icon-link .slider-pagination {
+  display: flex;
   flex: 1;
-  box-sizing: content-box;
-  height: 5px;
   margin-block: -10px;
-  border-block: 10px solid transparent; /* larger tap area around the thin line */
-  background-clip: padding-box;
-  cursor: pointer;
-  border-radius: 90px;
-  background-color: var(--bajaj-color-overlay-black-15);
-  overflow: hidden;
 }
 
-.cards-icon-link .slider-progress-bar {
+.cards-icon-link .slider-pagination button {
+  flex: 1;
+  margin: 0;
+  padding: 10px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.cards-icon-link .slider-pagination button::before {
+  content: '';
   display: block;
-  height: 100%;
-  border-radius: 90px;
-  background-color: var(--bajaj-color-overlay-black-75);
-  transition: width 0.2s;
+  height: 5px;
+  background: var(--bajaj-color-overlay-black-4);
+}
+
+.cards-icon-link .slider-pagination button:first-child::before {
+  border-radius: 90px 0 0 90px;
+}
+
+.cards-icon-link .slider-pagination button:last-child::before {
+  border-radius: 0 90px 90px 0;
+}
+
+.cards-icon-link .slider-pagination button[aria-current='page']::before {
+  background: var(--bajaj-color-overlay-black-75);
 }
 
 @media (width >=600px) {
@@ -128,7 +145,7 @@
   }
 
   .cards-icon-link .slider-track>li {
-    flex-basis: calc(60% / 3.14 - 10px);
+    flex-basis: calc(100% / 3.2 - 10px);
     padding: 20px;
     border-radius: 20px;
   }
@@ -155,7 +172,7 @@
   }
 
   .cards-icon-link .slider-track>li {
-    flex-basis: calc(60% / 3 - 16px);
+    flex-basis: calc(100% / 3 - 16px);
     padding: 32px;
   }
 
@@ -170,6 +187,19 @@
 
   .cards-icon-link .slider-controls {
     margin-top: 15px;
+  }
+}
+
+/* live shows three tiles below 1450px and five from there */
+@media (width >=1450px) {
+  .cards-icon-link .slider-track>li {
+    flex-basis: calc(100% / 5 - 16px);
+  }
+}
+
+@media (width >=1601px) {
+  .cards-icon-link .slider-track>li {
+    padding: 45px;
   }
 }
 

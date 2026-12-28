@@ -439,7 +439,18 @@ header .nav-card .nav-card-button {
 
 /* language choices */
 header .nav-popup-choices {
+  top: 60px;
+  left: auto;
+  width: 400px;
   padding: 28px 28px 3px;
+}
+
+@media (width <= 760px) {
+  header .nav-popup-choices {
+    top: 69px;
+    right: 51px;
+    width: 300px;
+  }
 }
 
 header .nav-choice-list li {

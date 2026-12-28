@@ -1,6 +1,6 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
-import initSlider from '../../scripts/slider.js';
+import initSlider, { createSlideAnimation } from '../../scripts/slider.js';
 import { buildCardTabs } from '../../scripts/utilities.js';
 
 function buildList(rows) {
@@ -37,6 +37,13 @@ function buildList(rows) {
   return ul;
 }
 
+function addSlider(container, list, label) {
+  const { slideTo } = createSlideAnimation(list);
+  initSlider(container, list, {
+    label, dots: true, paginationOnly: true, dragStep: true, slideTo,
+  });
+}
+
 /** Group document cards by their optional third cell, preserving authored order. */
 export default function decorate(block) {
   const intro = block.parentElement?.previousElementSibling;
@@ -52,7 +59,7 @@ export default function decorate(block) {
   if (!fallback) {
     const list = buildList(rows);
     block.replaceChildren(list);
-    initSlider(block, list, { label: 'Documents' });
+    addSlider(block, list, 'Documents');
     return;
   }
 
@@ -70,6 +77,6 @@ export default function decorate(block) {
   }, (panel, cards, label) => {
     const list = buildList(cards);
     panel.append(list);
-    initSlider(panel, list, { label });
+    addSlider(panel, list, label);
   });
 }
