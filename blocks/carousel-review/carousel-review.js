@@ -1,7 +1,7 @@
 import { buildCardTabs } from '../../scripts/utilities.js';
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
-import initSlider, { initAutoplay, initCardScaling } from '../../scripts/slider.js';
+import initSlider, { createSlideAnimation, initCardScaling } from '../../scripts/slider.js';
 
 /**
  * Tags the paragraphs of a review text cell (quote, name, city, rating, date)
@@ -60,15 +60,14 @@ function buildCarousel(panel, rows, label) {
   });
 
   panel.append(slides);
-  let slideTo;
-  const controls = initSlider(panel, slides, {
+  const { slideTo } = createSlideAnimation(slides);
+  initSlider(panel, slides, {
     label,
     loop: true,
     dots: true,
-    slideTo: (left) => slideTo(left),
+    slideTo,
     progressStep: reviewStep,
   });
-  slideTo = initAutoplay(slides, controls, reviewStep);
   initCardScaling(slides, 600);
 }
 

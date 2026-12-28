@@ -181,7 +181,7 @@ export default async function decorate(block) {
     const track = panel.querySelector('.tabs-tools-items');
     const { slideTo } = createSlideAnimation(track);
     initSlider(panel, track, {
-      label, dots: true, paginationOnly: true, slideTo,
+      label, dots: true, paginationOnly: true, dragStep: true, slideTo,
     });
   });
   if (panels.length) selectTab(tablist, panels, 0);

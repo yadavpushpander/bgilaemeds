@@ -311,6 +311,7 @@ export default async function decorate(block) {
         label,
         dots: true,
         paginationOnly: true,
+        dragStep: true,
         singleStep: true,
         slideTo,
       });

@@ -423,3 +423,21 @@ main .section.tabs-video-container > .default-content-wrapper + .tabs-video-wrap
     padding: 6px 14px;
   }
 }
+
+/* live short-video popup is wider and taller than the shared player: 90% wide, 400px (300px on phones) */
+.tabs-video .video-player-dialog:has(iframe) {
+  width: min(800px, 90%);
+  max-width: none;
+}
+
+.tabs-video .video-player-dialog iframe {
+  height: min(400px, 85dvh);
+  max-height: none;
+  aspect-ratio: auto;
+}
+
+@media (width <= 760px) {
+  .tabs-video .video-player-dialog iframe {
+    height: min(300px, 85dvh);
+  }
+}

@@ -103,7 +103,12 @@
 
 .cards-icon-link .slider-progress {
   flex: 1;
+  box-sizing: content-box;
   height: 5px;
+  margin-block: -10px;
+  border-block: 10px solid transparent; /* larger tap area around the thin line */
+  background-clip: padding-box;
+  cursor: pointer;
   border-radius: 90px;
   background-color: var(--bajaj-color-overlay-black-15);
   overflow: hidden;

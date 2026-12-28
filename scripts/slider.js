@@ -29,6 +29,7 @@ function cloneItem(item) {
  * @param {string} [opts.label] accessible label for the slider region
  * @param {boolean} [opts.paginationOnly] navigate by card position without drag or wheel gestures
  * @param {boolean} [opts.singleStep] move one card toward the selected page or swipe direction
+ * @param {boolean} [opts.dragStep] a mouse drag or touch swipe moves one card
  * @param {boolean} [opts.rewind] step one card per gesture and wrap after the last view
  * @param {boolean} [opts.dots] use page buttons instead of arrows and a progress bar
  * @param {boolean} [opts.loop] seamless infinite loop (source sliders with infinite: true):
@@ -43,6 +44,7 @@ function cloneItem(item) {
 export default function initSlider(block, track, {
   label = 'Slider', dots = false, loop = false, swipeStep = 0, progressStep, slideTo,
   rewind = false, singleStep = rewind, paginationOnly = false,
+  dragStep = singleStep && !paginationOnly,
 } = {}) {
   track.classList.add('slider-track');
   track.setAttribute('tabindex', '0');
@@ -122,8 +124,13 @@ export default function initSlider(block, track, {
     const index = Math.round((start - shift) / size);
     const target = Math.min(last, Math.max(0, index)) + direction;
     if (!looping) {
+      const left = Math.min(max, Math.max(0, target * size));
+      if (slideTo) {
+        slideTo(left);
+        return;
+      }
       track.scrollTo({
-        left: Math.min(max, Math.max(0, target * size)),
+        left,
         behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
       });
       return;
@@ -162,9 +169,7 @@ export default function initSlider(block, track, {
           button.setAttribute('aria-controls', track.id);
           button.addEventListener('click', () => {
             if (rewind) {
-              const current = Math.round((track.scrollLeft - shift) / size);
-              const wrap = current === lastStop() && (index === 0 || index === current);
-              stepFrom(track.scrollLeft, wrap ? 1 : Math.sign(index - current));
+              slideTo(shift + index * size);
               return;
             }
             let left = shift + pageStart(index);
@@ -294,6 +299,18 @@ export default function initSlider(block, track, {
     else go(1);
   });
 
+  // a click on the progress bar goes to the page under the pointer
+  const progress = controls.querySelector('.slider-progress');
+  progress?.addEventListener('click', (e) => {
+    if (max <= 1 || !size) return;
+    const pages = Number(controls.dataset.pages);
+    const { left: start, width: length } = progress.getBoundingClientRect();
+    const ratio = (e.clientX - start) / length;
+    const page = Math.min(pages - 1, Math.max(0, Math.floor(ratio * pages)));
+    const offset = page * Math.ceil(count / pages) * size;
+    track.scrollTo({ left: shift + (looping ? offset : Math.min(max, offset)), behavior: 'smooth' });
+  });
+
   // Single-step sliders also handle touch drags to detect a swipe beyond the end.
   let drag = null;
   const endDrag = (event) => {
@@ -302,17 +319,18 @@ export default function initSlider(block, track, {
     drag = null;
     track.classList.remove('is-dragging');
     if (!moved) return;
-    if (singleStep) {
-      const dx = x - event.clientX;
-      const direction = event.type === 'pointerup' && Math.abs(dx) > 24 ? Math.sign(dx) : 0;
+    const dx = x - event.clientX;
+    const direction = event.type === 'pointerup' && Math.abs(dx) > 24 ? Math.sign(dx) : 0;
+    if (dragStep) {
       track.style.scrollSnapType = '';
       track.style.scrollBehavior = '';
       stepFrom(start, direction);
     } else {
-      // glide to the nearest item, then give snapping back (and recentre the loop)
+      // glide on in the drag direction, then give snapping back (and recentre)
       const base = looping ? shift : 0;
       const limit = looping ? track.scrollWidth - width : max;
-      const steps = size > 0 ? Math.round((track.scrollLeft - base) / size) : 0;
+      const settleOn = { 1: Math.ceil, 0: Math.round, '-1': Math.floor }[direction];
+      const steps = size > 0 ? settleOn((track.scrollLeft - base) / size) : 0;
       const left = size > 0 ? base + steps * size : track.scrollLeft;
       track.scrollTo({ left: Math.min(limit, Math.max(0, left)), behavior: 'smooth' });
       setTimeout(() => {
@@ -330,8 +348,8 @@ export default function initSlider(block, track, {
     setTimeout(() => track.removeEventListener('click', suppressClick, true), 0);
   };
   track.addEventListener('pointerdown', (e) => {
-    if (paginationOnly) return;
-    if ((!singleStep && e.pointerType !== 'mouse') || e.button !== 0 || max <= 1) return;
+    if (paginationOnly && !dragStep) return;
+    if ((!dragStep && e.pointerType !== 'mouse') || e.button !== 0 || max <= 1) return;
     drag = { x: e.clientX, left: track.scrollLeft, moved: false };
   });
   track.addEventListener('pointermove', (e) => {
@@ -340,12 +358,13 @@ export default function initSlider(block, track, {
     if (!drag.moved && Math.abs(dx) < 5) return;
     if (!drag.moved) {
       drag.moved = true;
+      drag.left = track.scrollLeft; // a running slide may have moved it since the press
       track.classList.add('is-dragging');
       track.style.scrollSnapType = 'none';
       track.style.scrollBehavior = 'auto';
       track.setPointerCapture(e.pointerId);
     }
-    const distance = singleStep ? Math.max(-size, Math.min(size, dx)) : dx;
+    const distance = dragStep ? Math.max(-size, Math.min(size, dx)) : dx;
     track.scrollLeft = drag.left - distance;
   });
   track.addEventListener('pointerup', endDrag);
@@ -353,7 +372,7 @@ export default function initSlider(block, track, {
   track.addEventListener('dragstart', (e) => e.preventDefault());
 
   // trackpad: one horizontal swipe moves one step, however far the fingers travel
-  if (!paginationOnly && (swipeStep || singleStep)) {
+  if ((!paginationOnly || dragStep) && (swipeStep || singleStep)) {
     let swiping = false;
     let idle = null;
     track.addEventListener('wheel', (e) => {
@@ -391,7 +410,7 @@ export default function initSlider(block, track, {
   return controls;
 }
 
-// Slide animation, autoplay and responsive card scaling.
+// Slide animation and responsive card scaling.
 export function createSlideAnimation(track) {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let frame;
@@ -411,6 +430,10 @@ export function createSlideAnimation(track) {
     const started = performance.now();
     track.classList.add('is-auto-sliding');
     const animate = (now) => {
+      if (track.classList.contains('is-dragging')) {
+        stopSlide(); // the drag takes over
+        return;
+      }
       const progress = Math.min(1, Math.max(0, now - started) / duration);
       const eased = (1 - Math.cos(Math.PI * progress)) / 2;
       track.scrollLeft = start + (target - start) * eased;
@@ -421,73 +444,6 @@ export function createSlideAnimation(track) {
   };
 
   return { slideTo, stopSlide, reducedMotion };
-}
-
-export function initAutoplay(track, controls, getStep = () => 1, interval = 10000) {
-  const next = controls.querySelector('.slider-next');
-  const { slideTo, stopSlide, reducedMotion } = createSlideAnimation(track);
-  let visible = false;
-  let interacting = false;
-  let timer;
-  const advance = () => {
-    if (!track.isConnected) {
-      clearInterval(timer);
-      return;
-    }
-    if (next?.hidden) {
-      if (controls.parentElement.dataset.overflow === 'true') next.click();
-      return;
-    }
-    if (next?.disabled || controls.parentElement.dataset.overflow !== 'true') return;
-    const [first, second] = track.children;
-    if (!second) return;
-    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    if (!step) return;
-    const target = (Math.round(track.scrollLeft / step) + getStep()) * step;
-    slideTo(target);
-  };
-
-  const schedule = () => {
-    clearInterval(timer);
-    if (reducedMotion.matches || !visible || interacting || document.hidden || track.matches(':focus-within')) {
-      stopSlide();
-      return;
-    }
-    timer = setInterval(advance, interval);
-  };
-
-  reducedMotion.addEventListener('change', schedule);
-  controls.addEventListener('click', () => {
-    if (!next) stopSlide();
-    schedule();
-  }, true);
-  track.addEventListener('pointerdown', () => {
-    interacting = true;
-    schedule();
-  });
-  const release = () => {
-    interacting = false;
-    schedule();
-  };
-  track.addEventListener('pointerup', release);
-  track.addEventListener('pointercancel', release);
-  track.addEventListener('pointerleave', release);
-  track.addEventListener('wheel', (event) => {
-    if (!event.defaultPrevented) stopSlide();
-    schedule();
-  }, { passive: true });
-  track.addEventListener('scroll', () => {
-    // Only manual scrolling should restart the countdown.
-    if (!track.classList.contains('is-auto-sliding')) schedule();
-  }, { passive: true });
-  track.addEventListener('focusin', schedule);
-  track.addEventListener('focusout', () => requestAnimationFrame(schedule));
-  document.addEventListener('visibilitychange', schedule);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    schedule();
-  }).observe(track);
-  return slideTo;
 }
 
 export function initCardScaling(track, breakpoint) {

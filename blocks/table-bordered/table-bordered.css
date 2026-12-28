@@ -112,19 +112,10 @@
   background-color: var(--bajaj-color-sky-blue);
 }
 
+/* phones: tables keep a readable width and scroll sideways, as on the live site */
 @media (width < 600px) {
-  .table-bordered .table-bordered-scroll {
-    container-type: inline-size;
-  }
-
-  .table-bordered table {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .table-bordered .table-bordered-scroll :is(th, td) {
-    width: min(50cqi, 126px);
-    overflow-wrap: anywhere;
+  .table-bordered.full-width-table table {
+    min-width: 880px;
   }
 }
 
