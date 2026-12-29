@@ -42,8 +42,10 @@ than login status, link destinations and quote fields.
 Set `product-id` and `product-name` page metadata for the product context.
 The session supplies the user ID and any available login method, profile
 completion and category or user segment. Missing fields use empty strings.
-Event names retain the specified casing. Descriptive values use lowercase.
-IDs, URLs and encrypted values retain their original casing.
+Values use the casing of the tagging specification (UAT audit, 28 December 2026),
+or of the authored copy where the specification is dynamic. Buttons and tabs
+without a destination send the page URL, without its query string, as
+`linkhref`. The hero Get Quote link sends `getQuote`.
 
 The quote form tracks field focus and successful submission. The quote service
 must return `encryptedMobileNumber` and `referenceId` for these fields to be
