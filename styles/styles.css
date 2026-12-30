@@ -177,8 +177,11 @@
   src: local('Arial');
 } */
 
+/* Hidden until scripts.js adds .appear, so the undecorated page never shows and jumps.
+   If the scripts fail to load, the animation shows the page after 3s. */
 body {
-  display: none;
+  visibility: hidden;
+  animation: body-reveal 0s 3s forwards;
   margin: 0;
   background-color: var(--background-color);
   color: var(--text-color);
@@ -189,7 +192,22 @@ body {
 }
 
 body.appear {
-  display: block;
+  visibility: visible;
+  animation: none;
+}
+
+@keyframes body-reveal {
+  to {
+    visibility: visible;
+  }
+}
+
+/* JavaScript turned off in the browser: show the page at once */
+@media (scripting: none) {
+  body {
+    visibility: visible;
+    animation: none;
+  }
 }
 
 ::-webkit-scrollbar {
